@@ -532,17 +532,16 @@ const gsign=tex(640,256,(x,W,H)=>{x.fillStyle='#16171b';x.fillRect(0,0,W,H);cons
 add(new THREE.BoxGeometry(2.2,.88,.08),[M('#222'),M('#222'),M('#222'),M('#222'),new THREE.MeshStandardMaterial({map:gsign,roughness:.6}),M('#222')],GOOD.x,2.62,GOOD.z-.42);
 [-1,1].forEach(o=>add(new THREE.CylinderGeometry(.03,.03,3.05,6),brassM,GOOD.x+o*1.05,1.53,GOOD.z-.42));
 /* moments wall: our photos from the two days */
-const MOM={x:9.5,z:4.4,w:4.4},PC=[['a51','Catching up with design friends','Sat 3 Oct'],['a53','Under the big D','Sat 3 Oct'],['a55','Under the big D','Sat 3 Oct'],['a62','#DUp26','Sat 3 Oct'],['a65','Design at crossroads','Sat 3 Oct'],['a66','I became a designer to…','Sat 3 Oct'],['c-venue','Made it to DesignUp',''],['c-drum','Drum Jam opened the festival',''],['m01','Lights up','Main stage'],['m03','Design is deciding what others live with','Main stage'],
+const MOM={x:8.4,z:9.72,w:6.4},PC=[['a51','Catching up with design friends','Sat 3 Oct'],['a53','Under the big D','Sat 3 Oct'],['a55','Under the big D','Sat 3 Oct'],['a62','#DUp26','Sat 3 Oct'],['a65','Design at crossroads','Sat 3 Oct'],['a66','I became a designer to…','Sat 3 Oct'],['c-venue','Made it to DesignUp',''],['c-drum','Drum Jam opened the festival',''],['m01','Lights up','Main stage'],['m03','Design is deciding what others live with','Main stage'],
  ['a0','The DesignUp Decade','Main stage'],['c-crew','The crew behind DesignUp ’26',''],['c-2036','What’s the designer’s role of the future?',''],['m14','AI is my intern, not my art director','Main stage'],['m16','Making is cheap. Trusted judgment isn’t.','Main stage'],['m19','A wall of illustrations','Main stage'],['m23','Trusted judgment is slow','Main stage'],['m24','My stories for my people','Main stage']],PH=PC.map(c=>`photos/${c[0]}.jpg`);
-add(new THREE.BoxGeometry(MOM.w,2.6,.14),M('#2b2522'),MOM.x,1.85,MOM.z);
-[-1,1].forEach(o=>{add(new THREE.CylinderGeometry(.05,.05,.55,8),brassM,MOM.x+o*1.9,.28,MOM.z);add(new THREE.BoxGeometry(.5,.04,.5),brassM,MOM.x+o*1.9,.02,MOM.z)});
-boxes.push({x0:MOM.x-MOM.w/2,x1:MOM.x+MOM.w/2,z0:MOM.z-.2,z1:MOM.z+.2});
+add(new THREE.BoxGeometry(MOM.w,2.5,.1),M('#2b2522'),MOM.x,2.05,MOM.z);add(new THREE.BoxGeometry(MOM.w+.12,.06,.16),brassM,MOM.x,.82,MOM.z-.02);
+boxes.push({x0:MOM.x-MOM.w/2,x1:MOM.x+MOM.w/2,z0:MOM.z-.25,z1:MOM.z+.1});
 const msign=tex(1024,96,(x,W,H)=>{x.fillStyle='#2b2522';x.fillRect(0,0,W,H);x.fillStyle='#d6b25e';x.font='700 64px "Barlow Condensed", sans-serif';x.fillText('MOMENTS',24,70);x.fillStyle='#c9c2b5';x.font='500 40px "Barlow Condensed", sans-serif';x.fillText('DESIGN UP 2026  ·  WHAT WE SAW',290,68)});
 function photoTex(src,cr){const c=document.createElement('canvas');c.width=512;c.height=324;const x=c.getContext('2d');x.fillStyle='#3a3431';x.fillRect(0,0,512,324);const t=new THREE.CanvasTexture(c);t.anisotropy=MAXA;
  const im=new Image();im.onload=()=>{if(cr){x.drawImage(im,cr[0]*im.width,cr[1]*im.height,cr[2]*im.width,cr[3]*im.height,0,0,512,324)}else{const r=Math.max(512/im.width,324/im.height),w=im.width*r,h=im.height*r;x.drawImage(im,(512-w)/2,(324-h)/2,w,h)}t.needsUpdate=true};im.src=src;return t}
-[[-1,[6,0,1,2,3,4,5,7]],[1,[8,10,11,12,13,14,15,17]]].forEach(([sd,ids])=>{const z=MOM.z+sd*.075,ry=sd<0?Math.PI:0;
- const hd=add(new THREE.PlaneGeometry(4.1,.38),new THREE.MeshStandardMaterial({map:msign,roughness:.8}),MOM.x,2.93,z+sd*.002,false);hd.rotation.y=ry;
- ids.forEach((id,j)=>{const px=MOM.x+((j%4)-1.5)*1.02*(sd<0?-1:1),py=j<4?2.3:1.55;
+[[-1,[6,0,1,2,3,4,5,7,8,10,12,14]]].forEach(([sd,ids])=>{const z=MOM.z+sd*.055,ry=sd<0?Math.PI:0;
+ const hd=add(new THREE.PlaneGeometry(4.1,.38),new THREE.MeshStandardMaterial({map:msign,roughness:.8}),MOM.x,3.08,z+sd*.002,false);hd.rotation.y=ry;
+ ids.forEach((id,j)=>{const px=MOM.x+((j%6)-2.5)*1.02*(sd<0?-1:1),py=j<6?2.42:1.62;
   const tz=((id*53)%5-2)*.035,f=add(new THREE.PlaneGeometry(.94,.72),M('#fbf8f2',{roughness:.6}),px,py,z+sd*.002,false);f.rotation.set(0,ry,tz);
   const ph=add(new THREE.PlaneGeometry(.84,.53).translate(0,.06,0),new THREE.MeshStandardMaterial({map:photoTex(PH[id]),roughness:.7}),px,py,z+sd*.006,false);ph.rotation.set(0,ry,tz)})});
 
@@ -921,7 +920,7 @@ function plan(tx,tz,troom){const p=me.position,z=zoneAt(p.x,p.z),pts=[];
  pts.push({x:tx,z:tz});return pts.map(q=>({x:q.x,z:q.z}))}
 function goToPoint(x,z){if(!partyOn&&inParty(x,z)){toast('The after party opens once you have attended every talk');return}const tr=zoneAt(x,z);path=plan(x,z,tr==='lobby'?null:tr);onArrive=null;walkLabel='';stuck=0}
 function goTo(r){path=plan(r.seat.x,r.seat.z,r);walkLabel=r.name;onArrive=()=>present(r);stuck=0;$('#walkbar').classList.remove('hidden');$('#ghost').classList.add('hidden')}
-const SPOTS={coffee:{x:27,z:-6.75,ry:Math.PI,lx:27,ly:3.9,lz:-8.1,col:'#d6b25e',tag:'Break',name:'Tea & Coffee',sub:'Filter kaapi, chai, cookies'},lunch:{x:33,z:3,ry:Math.PI/2,lx:34.2,ly:3.8,lz:3,col:'#22b383',tag:'1:00 – 2:00',name:'Lunch',sub:'Grab a plate, then take a free chair'},booth:{x:BOOTH.x,z:BOOTH.z,ry:Math.PI,lx:BOOTH.x,ly:3.7,lz:9.5,col:'#e2367a',tag:'Say cheese',name:'Photo booth',sub:'Get your Design Up snap'},goodies:{x:GOOD.x,z:GOOD.z+1.05,ry:Math.PI,lx:GOOD.x,ly:3.5,lz:GOOD.z-.4,col:'#d6b25e',tag:'Thank you',name:'Goodies',sub:'The DesignUp Decade kit'},moments:{x:MOM.x,z:MOM.z-1.3,ry:0,lx:MOM.x,ly:3.85,lz:MOM.z,col:'#3d8af0',tag:'Photos',name:'Moments',sub:'What we saw at Design Up'}};
+const SPOTS={coffee:{x:27,z:-6.75,ry:Math.PI,lx:27,ly:3.9,lz:-8.1,col:'#d6b25e',tag:'Break',name:'Tea & Coffee',sub:'Filter kaapi, chai, cookies'},lunch:{x:33,z:3,ry:Math.PI/2,lx:34.2,ly:3.8,lz:3,col:'#22b383',tag:'1:00 – 2:00',name:'Lunch',sub:'Grab a plate, then take a free chair'},booth:{x:BOOTH.x,z:BOOTH.z,ry:Math.PI,lx:BOOTH.x,ly:3.7,lz:9.5,col:'#e2367a',tag:'Say cheese',name:'Photo booth',sub:'Get your Design Up snap'},goodies:{x:GOOD.x,z:GOOD.z+1.05,ry:Math.PI,lx:GOOD.x,ly:3.5,lz:GOOD.z-.4,col:'#d6b25e',tag:'Thank you',name:'Goodies',sub:'The DesignUp Decade kit'},moments:{x:MOM.x,z:MOM.z-1.3,ry:0,lx:MOM.x,ly:4.1,lz:MOM.z-.2,col:'#3d8af0',tag:'Photos',name:'Moments',sub:'What we saw at Design Up'}};
 let snapping=false,polBlob=null,DL=null;const inClaude=!!(window.claude&&window.claude.use);
 if(inClaude){try{claude.use('downloads').then(d=>{DL=d;$('#polsave').classList.toggle('hidden',!d)}).catch(()=>{})}catch(e){}}else $('#polsave').classList.remove('hidden');
 function polName(){const n=(state.badge&&state.badge.name||'me').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');return 'design-up-2026-'+(n||'me')+'.jpg'}
@@ -1181,7 +1180,7 @@ function frame(){requestAnimationFrame(frame);const dt=Math.min(clock.getDelta()
     else if(Math.hypot(SPOTS.coffee.x-p.x,SPOTS.coffee.z-p.z)<1.8)setPrompt('Grab a coffee',SPOTS.coffee.col,()=>grab('coffee'));
     else if(Math.hypot(SPOTS.lunch.x-p.x,SPOTS.lunch.z-p.z)<2)setPrompt('Grab lunch',SPOTS.lunch.col,()=>grab('lunch'));
     else if(Math.hypot(SPOTS.goodies.x-p.x,SPOTS.goodies.z-p.z)<1.6)setPrompt(state.goodies?'See your goodies':'Collect your goodies',SPOTS.goodies.col,()=>grab('goodies'));
-    else if(Math.hypot(MOM.x-p.x,MOM.z-p.z)<2.6)setPrompt('See the moments',SPOTS.moments.col,()=>openGal(0));
+    else if(Math.abs(MOM.x-p.x)<MOM.w/2&&MOM.z-p.z<2.4&&MOM.z-p.z>0)setPrompt('See the moments',SPOTS.moments.col,()=>openGal(0));
     else if(Math.hypot(DESK.x-p.x,DESK.z+1.5-p.z)<2.6)setPrompt(state.badge?'Update your badge':'Pick up your badge','#e2367a',openBadge);
     else setPrompt(null)}}
   else if(path.length)setPrompt(null);
