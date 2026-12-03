@@ -428,7 +428,7 @@ ROOMS.forEach(r=>{
 /* walls */
 const WH=3.4,walls=[],boxes=[];
 const walnut=M('#6e4b36'),cream=M('#efe7da');
-function addWall(x,z,w,d,mat,h){h=(h||WH)-(walls.length%6)*.004;const m=add(new THREE.BoxGeometry(w,h,d),mat.clone(),x,h/2,z);m.material.transparent=false;m.userData.t=1;walls.push(m);boxes.push({x0:x-w/2,x1:x+w/2,z0:z-d/2,z1:z+d/2})}
+function addWall(x,z,w,d,mat,h){h=(h||WH)-(walls.length%6)*.004;const m=add(new THREE.BoxGeometry(w,h,d),mat,x,h/2,z);walls.push(m);boxes.push({x0:x-w/2,x1:x+w/2,z0:z-d/2,z1:z+d/2})}
 const wallLines={};
 function line(ax,c,a0,a1,gaps,mat){let segs=[[a0,a1]];gaps.forEach(g=>{segs=segs.flatMap(([s,e])=>g-1.4>s&&g+1.4<e?[[s,g-1.4],[g+1.4,e]]:[[s,e]])});
  const key=ax+':'+c,done=wallLines[key]||(wallLines[key]=[]);
@@ -441,8 +441,8 @@ ROOMS.forEach(r=>{const s=r.side;
  if(s!=='S')line('x',r.z0,r.x0,r.x1,[],cream);if(s!=='N')line('x',r.z1,r.x0,r.x1,[],cream);
  /* door frame + lit lintel */
  const ns=s==='N'||s==='S',brass=M('#c9a24c',{metalness:.6,roughness:.35});
- [-1.45,1.45].forEach(p=>{const q=r.at(0,p);add(new THREE.BoxGeometry(.36,WH+.1,.36),brass,q.x,WH/2,q.z)});
- const lt=add(ns?new THREE.BoxGeometry(2.9,.5,.34):new THREE.BoxGeometry(.34,.5,2.9),new THREE.MeshStandardMaterial({color:r.col,emissive:r.col,emissiveIntensity:.7,transparent:true}),r.door.x,WH-.27,r.door.z);lt.userData.t=1;walls.push(lt);
+ [-1.45,1.45].forEach(p=>{const q=r.at(0,p);walls.push(add(new THREE.BoxGeometry(.36,WH+.1,.36),brass,q.x,WH/2,q.z))});
+ const lt=add(ns?new THREE.BoxGeometry(2.9,.5,.34):new THREE.BoxGeometry(.34,.5,2.9),new THREE.MeshStandardMaterial({color:r.col,emissive:r.col,emissiveIntensity:.7}),r.door.x,WH-.27,r.door.z);walls.push(lt);
  /* sliding glass doors */
  const DH=WH-.56,gl=new THREE.MeshStandardMaterial({color:'#cfe6f0',transparent:true,opacity:.28,roughness:.08,metalness:.1,depthWrite:false}),fm=M('#2a2c31',{metalness:.5,roughness:.4});
  r.doors=[-1,1].map(sd=>{const g=new THREE.Group();const pane=new THREE.Mesh(new THREE.BoxGeometry(ns?1.3:.04,DH,ns?.04:1.3),gl);pane.position.y=DH/2;g.add(pane);
@@ -850,7 +850,15 @@ const SFX={
   o.connect(lp).connect(g).connect(AC.destination);o.start(t);lfo.start(t);o.stop(t+.8);lfo.stop(t+.8);nz(t+.82,.03,.05,'highpass',2400,.7,1.3);nz(t+.9,.03,.04,'highpass',2600,.7,1.3)},
  slide(){const t=now();nz(t,.5,.022,'bandpass',500,.8,.9,1500);nz(t+.42,.04,.012,'lowpass',700,.7,.9)},
  popper(){if(!sndOn||!AC||AC.state!=='running')return;const t=now();nz(t,.06,.07,'lowpass',1400,.7,.9);nz(t+.005,.03,.05,'bandpass',2600,1.5,1.4);for(let i=0;i<26;i++){const tt=.05+Math.pow(Math.random(),1.6)*1.1;nz(t+tt,.012+Math.random()*.02,.018*(1-tt/1.2),'highpass',3000+Math.random()*3500,.7,1.3)}},
- applause(){if(!sndOn||!AC||AC.state!=='running')return;const t0=now(),dur=2.8;for(let i=0;i<70;i++){const u=Math.random(),tt=dur*Math.pow(u,1.35),env=Math.min(1,tt/.35)*Math.max(0,1-tt/dur);if(env<.05)continue;nz(t0+tt,.018+Math.random()*.02,.03*env*(.6+Math.random()*.6),'bandpass',1100+Math.random()*1500,1.1,.9+Math.random()*.5)}},
+ applause(){if(!sndOn||!AC||AC.state!=='running')return;
+  if(!AC._wn){const n=AC.sampleRate*.5|0,bf=AC.createBuffer(1,n,AC.sampleRate),d=bf.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;AC._wn=bf}
+  const t0=now(),dur=3.2,out=AC.createGain();out.gain.value=.55;out.connect(AC.destination);
+  const clap=(tt,v,f,pan)=>{const src=AC.createBufferSource();src.buffer=AC._wn;const bp=AC.createBiquadFilter();bp.type='bandpass';bp.frequency.value=f;bp.Q.value=1.4;const hp=AC.createBiquadFilter();hp.type='highpass';hp.frequency.value=700;
+   const g=AC.createGain(),gg=g.gain;gg.setValueAtTime(0,tt);[0,.009,.017].forEach((o,k)=>{gg.setValueAtTime(v*(k?.7:1),tt+o);gg.exponentialRampToValueAtTime(v*.12,tt+o+.007)});gg.setValueAtTime(v*.55,tt+.024);gg.exponentialRampToValueAtTime(.0003,tt+.11);
+   const p=AC.createStereoPanner?AC.createStereoPanner():null;src.connect(bp).connect(hp).connect(g);if(p){p.pan.value=pan;g.connect(p).connect(out)}else g.connect(out);src.start(tt,Math.random()*.4);src.stop(tt+.13)};
+  for(let c=0;c<16;c++){const per=.2+Math.random()*.09,f=1000+Math.random()*1400,pan=Math.random()*1.6-.8,amp=.05+Math.random()*.05,end=dur*(.65+Math.random()*.35);
+   for(let tt=Math.random()*.35;tt<end;tt+=per*(.92+Math.random()*.16)){const env=Math.min(1,tt/.4)*Math.pow(Math.max(0,1-tt/end),.6);if(env>.04)clap(t0+tt,amp*env,f,pan)}}
+ },
  clink(){if(!sndOn||!AC||AC.state!=='running')return;const t=now(),base=2300+Math.random()*900;[1,2.76,5.4].forEach((m,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=base*m;
   const v=[.006,.003,.0015][i];g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.004);g.gain.exponentialRampToValueAtTime(.00005,t+.5-i*.12);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+.55)})}
 };
@@ -863,7 +871,7 @@ function ambTick(){if(!AC||AC.state!=='running')return;const ov=!!document.query
  
  if(sndOn&&cafe&&mode==='walk'&&!ov&&AC.currentTime>nextClink){if(nextClink)SFX.clink();nextClink=AC.currentTime+3+Math.random()*6}}
 function doorsTick(dt){ROOMS.forEach(r=>{if(!r.doors)return;const ns=r.side==='N'||r.side==='S';
- const near=mode!=='landing'&&!(mode==='present'&&cur===r)&&Math.hypot(me.position.x-r.door.x,me.position.z-r.door.z)<3.6;
+ const near=mode!=='landing'&&!(mode==='present'&&cur===r)&&(()=>{const dx=me.position.x-r.door.x,dz=me.position.z-r.door.z,ns=r.side==='N'||r.side==='S',lat=Math.abs(ns?dx:dz),nor=Math.abs(ns?dz:dx);return lat<1.25&&nor<1.7})();
  const want=near?1:0;if(want&&!r.dwant)SFX.slide();r.dwant=want;r.dopen+=(want-r.dopen)*Math.min(1,dt*(want?6:3.5));
  r.doors.forEach(g=>{const off=g.userData.sd*(.65+1.28*r.dopen);g.position.set(r.door.x+(ns?off:0),0,r.door.z+(ns?0:off))})})}
 function setSnd(on){sndOn=on;try{localStorage.setItem('du-snd',on?'on':'off')}catch(e){}const b=document.getElementById('bsnd');if(b){b.textContent=on?'🔊':'🔇';b.title=on?'Mute sounds':'Unmute sounds'}}
@@ -958,7 +966,6 @@ addEventListener('resize',resize);resize();
 const rc=new THREE.Raycaster(),clock=new THREE.Clock(),camTarget=new THREE.Vector3(),look=new THREE.Vector3(0,1,0),lookT=new THREE.Vector3();
 let t=0,lastPlace='';
 cam.position.set(0,26,34);
-walls.forEach(a=>{a.geometry.computeBoundingBox();const A=new THREE.Box3().setFromObject(a).expandByScalar(.02);a.userData.nb=walls.filter(b=>b!==a&&b.geometry.type==='BoxGeometry'&&Math.max(b.geometry.parameters.width,b.geometry.parameters.depth)<6&&A.intersectsBox(new THREE.Box3().setFromObject(b)))});
 function frame(){requestAnimationFrame(frame);const dt=Math.min(clock.getDelta(),.1);t+=dt;ambTick();doorsTick(dt);const k=1-Math.exp(-dt*5);
  npcs.forEach(n=>{const u=n.userData;let mv=false;if(u.route){const q=u.route[u.ri];let dx=q[0]-n.position.x,dz=q[1]-n.position.z;const d=Math.hypot(dx,dz);
   if(d<.4)u.ri=(u.ri+1)%u.route.length;else{let vx=dx/d,vz=dz/d,ax=0,az=0,block=false;
@@ -1006,10 +1013,9 @@ function frame(){requestAnimationFrame(frame);const dt=Math.min(clock.getDelta()
   updYou()}
  cam.position.lerp(camTarget,mode==='walk'?1-Math.exp(-dt*6):k*.6);look.lerp(lookT,mode==='walk'?1-Math.exp(-dt*8):k*.6);cam.lookAt(look);
  /* fade walls between camera and player */
- if(mode==='walk'){const hit=new Set();[.25,1.2,1.95].forEach(hy=>{const hp=new THREE.Vector3(me.position.x,hy,me.position.z),dir=hp.clone().sub(cam.position),len=dir.length();rc.set(cam.position,dir.normalize());rc.far=len-.35;rc.intersectObjects(walls).forEach(h=>hit.add(h.object))});
- hit.forEach(w=>{w.userData.seen=t;(w.userData.nb||[]).forEach(n=>n.userData.seen=t)});walls.forEach(w=>w.userData.t=t-(w.userData.seen||-9)<.45?.04:1)}
- else walls.forEach(w=>w.userData.t=1);
- walls.forEach(w=>{const m=w.material;m.opacity+=(w.userData.t-m.opacity)*Math.min(1,dt*8);if(m.opacity>.995)m.opacity=1;const tr=m.opacity<1;if(m.transparent!==tr){m.transparent=tr;m.needsUpdate=true}m.depthWrite=m.opacity>.9});
+ if(mode==='walk'){const o=new THREE.Vector3(me.position.x,1.6,me.position.z),off=cam.position.clone().sub(o);let f=1;
+  [.15,.9,1.6].forEach(hy=>{const q=new THREE.Vector3(me.position.x,hy,me.position.z),d=cam.position.clone().sub(q),L=d.length();d.normalize();rc.set(q,d);rc.far=L+.6;const h=rc.intersectObjects(walls)[0];if(h)f=Math.min(f,Math.max(0,h.distance-.6)/L)});
+  if(f<1)cam.position.copy(o).addScaledVector(off,Math.max(.12,f))}
  ren.render(scene,cam)}
 document.getElementById('bsnd').onclick=e=>{e.stopPropagation();setSnd(!sndOn)};setSnd(sndOn);
 frame();
