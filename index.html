@@ -672,6 +672,8 @@ boxes.push({x0:-8.15,x1:-7.65,z0:6.75,z1:7.25});
 add(new THREE.BoxGeometry(.7,.45,.45),walnut,-12.3,.23,7.4);
 [['#d6b25e',-12.5],['#3d8af0',-12.3],['#22b383',-12.1]].forEach(([c,px],i)=>{const h=add(new THREE.CylinderGeometry(.07,.1,.22,10),M(c),px,.55,7.4+(i-1)*.08);h.rotation.z=(i-1)*.3});
 boxes.push({x0:-12.65,x1:-11.95,z0:7.17,z1:7.63});
+/* registration desk organisers */
+npc(DESK.x-.85,DESK.z+.66,Math.PI,'talk',{shirt:'#16171b',style:'tee'});npc(DESK.x+.85,DESK.z+.66,Math.PI,'stand',{shirt:'#16171b',style:'tee',hs:'long'});
 /* goodies volunteer */
 npc(GOOD.x-.2,GOOD.z+.72,Math.PI,'talk',{shirt:'#e2367a',style:'tee'});
 /* people at the café */
