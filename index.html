@@ -428,7 +428,7 @@ ROOMS.forEach(r=>{
 /* walls */
 const WH=3.4,walls=[],boxes=[];
 const walnut=M('#6e4b36'),cream=M('#efe7da');
-function addWall(x,z,w,d,mat,h){h=h||WH;const m=add(new THREE.BoxGeometry(w,h,d),mat.clone(),x,h/2,z);m.material.transparent=false;m.userData.t=1;walls.push(m);boxes.push({x0:x-w/2,x1:x+w/2,z0:z-d/2,z1:z+d/2})}
+function addWall(x,z,w,d,mat,h){h=(h||WH)-(walls.length%6)*.004;const m=add(new THREE.BoxGeometry(w,h,d),mat.clone(),x,h/2,z);m.material.transparent=false;m.userData.t=1;walls.push(m);boxes.push({x0:x-w/2,x1:x+w/2,z0:z-d/2,z1:z+d/2})}
 const wallLines={};
 function line(ax,c,a0,a1,gaps,mat){let segs=[[a0,a1]];gaps.forEach(g=>{segs=segs.flatMap(([s,e])=>g-1.4>s&&g+1.4<e?[[s,g-1.4],[g+1.4,e]]:[[s,e]])});
  const key=ax+':'+c,done=wallLines[key]||(wallLines[key]=[]);
@@ -958,6 +958,7 @@ addEventListener('resize',resize);resize();
 const rc=new THREE.Raycaster(),clock=new THREE.Clock(),camTarget=new THREE.Vector3(),look=new THREE.Vector3(0,1,0),lookT=new THREE.Vector3();
 let t=0,lastPlace='';
 cam.position.set(0,26,34);
+walls.forEach(a=>{a.geometry.computeBoundingBox();const A=new THREE.Box3().setFromObject(a).expandByScalar(.02);a.userData.nb=walls.filter(b=>b!==a&&b.geometry.type==='BoxGeometry'&&Math.max(b.geometry.parameters.width,b.geometry.parameters.depth)<6&&A.intersectsBox(new THREE.Box3().setFromObject(b)))});
 function frame(){requestAnimationFrame(frame);const dt=Math.min(clock.getDelta(),.1);t+=dt;ambTick();doorsTick(dt);const k=1-Math.exp(-dt*5);
  npcs.forEach(n=>{const u=n.userData;let mv=false;if(u.route){const q=u.route[u.ri];let dx=q[0]-n.position.x,dz=q[1]-n.position.z;const d=Math.hypot(dx,dz);
   if(d<.4)u.ri=(u.ri+1)%u.route.length;else{let vx=dx/d,vz=dz/d,ax=0,az=0,block=false;
@@ -1006,7 +1007,7 @@ function frame(){requestAnimationFrame(frame);const dt=Math.min(clock.getDelta()
  cam.position.lerp(camTarget,mode==='walk'?1-Math.exp(-dt*6):k*.6);look.lerp(lookT,mode==='walk'?1-Math.exp(-dt*8):k*.6);cam.lookAt(look);
  /* fade walls between camera and player */
  if(mode==='walk'){const hit=new Set();[.25,1.2,1.95].forEach(hy=>{const hp=new THREE.Vector3(me.position.x,hy,me.position.z),dir=hp.clone().sub(cam.position),len=dir.length();rc.set(cam.position,dir.normalize());rc.far=len-.35;rc.intersectObjects(walls).forEach(h=>hit.add(h.object))});
- walls.forEach(w=>w.userData.t=hit.has(w)?.04:1)}
+ hit.forEach(w=>{w.userData.seen=t;(w.userData.nb||[]).forEach(n=>n.userData.seen=t)});walls.forEach(w=>w.userData.t=t-(w.userData.seen||-9)<.45?.04:1)}
  else walls.forEach(w=>w.userData.t=1);
  walls.forEach(w=>{const m=w.material;m.opacity+=(w.userData.t-m.opacity)*Math.min(1,dt*8);if(m.opacity>.995)m.opacity=1;const tr=m.opacity<1;if(m.transparent!==tr){m.transparent=tr;m.needsUpdate=true}m.depthWrite=m.opacity>.9});
  ren.render(scene,cam)}
