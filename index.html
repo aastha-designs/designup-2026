@@ -40,22 +40,19 @@ button{font:inherit;color:inherit;cursor:pointer}
 #ghost p b{color:var(--ink)}
 .cta{background:var(--mag);color:#fff;border:0;border-radius:8px;padding:9px 14px;font:700 16px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.03em;display:inline-flex;gap:8px;align-items:center;white-space:nowrap}
 .cta:hover{filter:brightness(1.1)}
-#finale{position:fixed;z-index:12;inset:calc(20px + var(--st)) calc(16px + var(--sr)) calc(20px + var(--sb)) calc(16px + var(--sl));margin:auto;height:fit-content;max-height:calc(100% - 40px - var(--st) - var(--sb));width:min(480px,calc(100vw - 32px));overflow:auto;text-align:center;padding:26px 26px 22px;color:var(--ink);animation:finin 1.6s ease both}
-@keyframes finin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-#finale small{display:block;color:var(--brass);font:600 15px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.08em}
-#finale h2{font:700 54px/.95 "Barlow Condensed",sans-serif;margin:10px 0 10px;text-transform:uppercase}
-#finale p{color:var(--mute);line-height:1.5;margin:0 0 16px}
-#finale .fst{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0}
-#finale .fst b{display:block;font:700 34px/1 "Barlow Condensed",sans-serif;color:var(--ink)}#finale .fst span{font:500 13px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
-#finale h3{font:600 15px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:0 0 8px}
-#finale ul{list-style:none;margin:0 auto 18px;width:fit-content;text-align:left;padding:0;display:grid;gap:7px}#finale li{display:grid;grid-template-columns:10px auto 1fr;gap:9px;align-items:baseline;line-height:1.3}
-#finale li i{width:10px;height:10px;border-radius:50%;transform:translateY(1px)}#finale li b{font:600 15px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.04em}#finale li span{color:var(--ink)}
-#finale .fph{display:flex;justify-content:center;margin:4px 0 20px;padding:0 6px}
-#finale .fph img{width:25%;aspect-ratio:1;object-fit:cover;background:#3a3431;border:5px solid #fbf8f2;border-bottom-width:14px;box-shadow:0 6px 16px rgba(0,0,0,.45);margin:0 -4px}
-#finale blockquote{margin:0 0 6px;font:italic 400 19px/1.4 Inter,sans-serif;color:var(--ink)}#finale .fsig{color:var(--mute);margin:0 0 4px}#finale .fnext{font:700 24px "Barlow Condensed",sans-serif;text-transform:uppercase;color:var(--mag);margin:12px 0 18px}
-#finale .ptb{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-@media(max-width:700px){#finale{width:auto;padding:20px 18px 18px}#finale h2{font-size:42px}#finale .fst b{font-size:28px}}
-@media(prefers-reduced-motion:reduce){#finale{animation:none}}
+#finale{position:fixed;inset:0;z-index:12;display:grid;place-items:center;padding:calc(24px + var(--st)) calc(16px + var(--sr)) calc(24px + var(--sb)) calc(16px + var(--sl));text-align:center;color:var(--ink);pointer-events:none;background:radial-gradient(ellipse 55% 48% at 50% 50%,rgba(10,11,14,.82),rgba(10,11,14,0))}
+#finale>div{display:grid;justify-items:center;gap:14px;max-width:560px}
+#finale>div>*{margin:0;opacity:0;animation:finin 1.4s ease forwards}
+#finale>div>:nth-child(2){animation-delay:.5s}#finale>div>:nth-child(3){animation-delay:1.3s}#finale>div>:nth-child(4){animation-delay:2.1s}#finale>div>:nth-child(5){animation-delay:2.9s}#finale>div>:nth-child(6){animation-delay:3.6s}
+@keyframes finin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#finale small{color:var(--brass);font:600 15px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.14em}
+#finale h2{font:700 clamp(56px,11vw,104px)/.9 "Barlow Condensed",sans-serif;text-transform:uppercase;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+#finale p{color:#d9dbe0;font-size:17px;line-height:1.5;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+#finale .ftr{font:600 15px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.08em;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px}
+#finale .fnext{font:700 24px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--mag);margin-top:6px}
+#finale .ptb{display:flex;gap:18px;justify-content:center;pointer-events:auto;margin-top:8px}
+#finale .ptb button{background:none;border:0;padding:6px 2px;color:var(--mute);font:600 16px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.08em;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.25)}#finale .ptb button:hover,#finale .ptb button:focus-visible{color:var(--ink);border-color:var(--ink);outline:none}
+@media(prefers-reduced-motion:reduce){#finale>div>*{animation:none;opacity:1}}
 #partyov .pt{width:min(520px,100%);padding:26px 28px 24px;color:var(--ink)}#partyov small{color:var(--mag);font:600 15px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.06em}#partyov h2{font:700 40px/1 "Barlow Condensed",sans-serif;margin:8px 0 12px;text-transform:uppercase}#partyov p{color:var(--mute);line-height:1.5;margin:0 0 20px}#partyov .ptb{display:flex;gap:10px;flex-wrap:wrap}
 #walkbar{top:calc(86px + var(--st));left:50%;transform:translateX(-50%);padding:9px 16px;font:600 17px "Barlow Condensed",sans-serif;text-transform:uppercase;white-space:nowrap}
 #walkbar em{font-style:normal;color:var(--brass);margin:0 6px}
@@ -225,7 +222,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 <div id="photo" class="ov hidden"><div class="pol" role="dialog" aria-label="Your photo"><div class="gstack"><img id="polimg" alt="Your Design Up 2026 photo booth picture"></div><div class="polbar"><button id="polsave" class="cta x hidden">Save photo</button><button class="cta x" data-close style="background:#2b2e36">Back to the lobby</button></div></div></div>
 <div id="flash"></div>
-<div id="finale" class="panel hidden" role="dialog" aria-label="Design Up 2026 wrap-up"></div>
+<div id="finale" class="hidden" role="dialog" aria-label="Design Up 2026 wrap-up"></div>
 <div id="partyov" class="ov hidden"><div class="pt panel" role="dialog" aria-label="After party"><small>Design Up 2026 · That’s a wrap</small><h2>Two days. Sixteen talks. One party.</h2><p>You made it through every session. Everyone is heading to the terrace for the after party: a DJ set, dinner and time to meet the people behind the talks.</p><div class="ptb"><button class="cta" id="ptgo">Take me to the party</button><button class="cta x" data-close style="background:#2b2e36">Later</button></div></div></div>
 <div id="goody" class="ov hidden"><div class="gk panel" role="dialog" aria-label="Your goodies">
  <div class="gkm" id="gkm">
@@ -1141,15 +1138,11 @@ function checkParty(){if(!partyOn&&mode==='walk'&&state.visited.length>=ROOMS.le
 let partyTime=0,finaleShown=false;
 function finale(){finaleShown=true;mode='finale';stopWalk();setPrompt(null);for(const k in keys)keys[k]=false;['#hud','#labels'].forEach(s=>$(s).classList.add('hidden'));
  const es=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
- const nm=state.badge&&state.badge.name?es(state.badge.name.split(' ')[0]):'',talks=ROOMS.reduce((a,r)=>a+r.speakers.length,0);
- $('#finale').innerHTML=`<small>Design Up 2026 · Bengaluru · 3–4 October</small><h2>That’s a wrap.</h2><p>Thanks for walking the venue with us${nm?', '+nm:''}. Two days of talks, endless coffee and one good night on the terrace.</p>
- <div class="fst"><div><b>2</b><span>days</span></div><div><b>${talks}</b><span>talks</span></div><div><b>${ROOMS.length}</b><span>rooms</span></div><div><b>1</b><span>after party</span></div></div>
- <div class="fph">${[1,11,13,0].map((i,j)=>`<img src="${PH[i]}" alt="${es(PC[i][1])}" style="transform:rotate(${[-5,3,-2,4][j]}deg)">`).join('')}</div>
- <h3>What we’re taking home</h3><ul>${ROOMS.map(r=>`<li><i style="background:${r.col}"></i><b style="color:${r.col}">${es(r.track)}</b><span>${es(r.title)}</span></li>`).join('')}</ul>
- <blockquote>“Design is deciding what other people have to live with.”</blockquote><p class="fsig">Tey Bannerman, on the main stage</p>
- <div class="fnext">See you at Design Up 2027</div><p class="fsig" style="margin-bottom:18px">— Multiplier Design Team</p>
- <div class="ptb"><button class="cta" id="fin-party">Back to the party</button><button class="cta x" id="fin-again" style="background:#2b2e36">Walk the venue again</button></div>`;
- $('#finale').classList.remove('hidden');$('#finale').scrollTop=0;$('#fin-party').onclick=()=>endFinale('party');$('#fin-again').onclick=()=>endFinale('again');SFX.applause()}
+ const nm=state.badge&&state.badge.name?es(state.badge.name.split(' ')[0]):'';
+ $('#finale').innerHTML=`<div><small>Design Up 2026 · Bengaluru</small><h2>That’s a wrap.</h2><p>Thanks for walking the venue with us${nm?', '+nm:''}.</p>
+ <div class="ftr">${ROOMS.map(r=>`<span style="color:${r.col}">${es(r.track)}</span>`).join('')}</div><div class="fnext">See you in 2027</div>
+ <div class="ptb"><button id="fin-party">Back to the party</button><button id="fin-again">Walk the venue again</button></div></div>`;
+ $('#finale').classList.remove('hidden');$('#fin-party').onclick=()=>endFinale('party');$('#fin-again').onclick=()=>endFinale('again');SFX.applause()}
 function endFinale(to){$('#finale').classList.add('hidden');mode='walk';partyTime=0;finaleShown=false;
  if(to==='party'){me.position.set(38.4,0,-1.6);me.rotation.y=Math.PI/2;yaw=-Math.PI/2}else if(to==='again'){me.position.set(0,0,19);me.rotation.y=Math.PI;yaw=0}
  ['#hud','#labels'].forEach(s=>$(s).classList.remove('hidden'));applyBadge();cv.focus&&cv.focus()}
