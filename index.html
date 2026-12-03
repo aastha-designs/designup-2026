@@ -966,7 +966,11 @@ const SFX={
   o.type='sawtooth';o.frequency.value=95;lp.type='lowpass';lp.frequency.value=520;lfo.frequency.value=14;lg.gain.value=.006;lfo.connect(lg).connect(g.gain);
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.014,t+.06);g.gain.setValueAtTime(.014,t+.6);g.gain.linearRampToValueAtTime(0,t+.75);
   o.connect(lp).connect(g).connect(AC.destination);o.start(t);lfo.start(t);o.stop(t+.8);lfo.stop(t+.8);nz(t+.82,.03,.05,'highpass',2400,.7,1.3);nz(t+.9,.03,.04,'highpass',2600,.7,1.3)},
- slide(){const t=now();nz(t,.5,.022,'bandpass',500,.8,.9,1500);nz(t+.42,.04,.012,'lowpass',700,.7,.9)},
+ slide(){if(!sndOn||!AC||AC.state!=='running')return;const t=now(),src=AC.createBufferSource();src.buffer=noiseB;src.loop=true;src.playbackRate.value=.7;
+  const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.setValueAtTime(380,t);lp.frequency.linearRampToValueAtTime(620,t+.35);lp.frequency.linearRampToValueAtTime(300,t+.7);lp.Q.value=.4;
+  const g=AC.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05,t+.18);g.gain.setValueAtTime(.05,t+.45);g.gain.linearRampToValueAtTime(0,t+.75);
+  src.connect(lp).connect(g).connect(AC.destination);src.start(t);src.stop(t+.8);
+  const o=AC.createOscillator(),og=AC.createGain();o.frequency.setValueAtTime(95,t+.7);o.frequency.exponentialRampToValueAtTime(60,t+.8);og.gain.setValueAtTime(0,t+.7);og.gain.linearRampToValueAtTime(.035,t+.705);og.gain.exponentialRampToValueAtTime(.0005,t+.85);o.connect(og).connect(AC.destination);o.start(t+.7);o.stop(t+.9)},
  popper(){if(!sndOn||!AC||AC.state!=='running')return;const t=now();nz(t,.06,.07,'lowpass',1400,.7,.9);nz(t+.005,.03,.05,'bandpass',2600,1.5,1.4);for(let i=0;i<26;i++){const tt=.05+Math.pow(Math.random(),1.6)*1.1;nz(t+tt,.012+Math.random()*.02,.018*(1-tt/1.2),'highpass',3000+Math.random()*3500,.7,1.3)}},
  applause(){if(!sndOn||!AC||AC.state!=='running')return;
   if(!AC._clap){const sr=AC.sampleRate,D=3.6,N=sr*D|0,buf=AC.createBuffer(2,N,sr),L=buf.getChannelData(0),R=buf.getChannelData(1);
@@ -1154,7 +1158,7 @@ function frame(){requestAnimationFrame(frame);const dt=Math.min(clock.getDelta()
  ren.render(scene,cam)}
 document.getElementById('bsnd').onclick=e=>{e.stopPropagation();setSnd(!sndOn)};setSnd(sndOn);
 frame();
-const ready=()=>{ROOMS.forEach(drawSlide);texs.forEach(t=>{seed=7;t.redraw()});const b=$('#enter');b.disabled=false;b.textContent='Enter the lobby ▸'};
+const ready=()=>{ROOMS.forEach(drawSlide);texs.forEach(t=>{seed=7;t.redraw()});const b=$('#enter');b.disabled=false;b.textContent='Enter Design Up ▸'};
 (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(ready,300));
 }
 </script>
