@@ -622,7 +622,7 @@ add(new THREE.PlaneGeometry(8,22).rotateX(-Math.PI/2),M('#4d7a45'),40,-.01,0,fal
 for(let zz=-9;zz<=9;zz+=2.6){add(new THREE.IcosahedronGeometry(.9+rnd()*.5,0),M(rnd()<.5?'#3f7a4a':'#4d8f57',{flatShading:true}),37.6+rnd()*1.2,.8,zz);}
 /* opening sign */
 const csign=tex(1024,256,(x,W,H)=>{x.fillStyle='#14161b';x.fillRect(0,0,W,H);x.fillStyle='#d6b25e';x.font='700 120px "Barlow Condensed", sans-serif';x.textAlign='center';x.fillText('CAFÉ  ·  LUNCH',W/2,165);x.textAlign='left'});
-const cs=add(new THREE.PlaneGeometry(5,1.25),new THREE.MeshStandardMaterial({map:csign}),19.8,2.75,0,false);cs.rotation.y=-Math.PI/2;
+add(new THREE.BoxGeometry(.3,.9,13.3),walnut,20,WH-.45,0);const cs=add(new THREE.PlaneGeometry(3.4,.85),new THREE.MeshStandardMaterial({map:csign}),19.84,WH-.45,0,false);cs.rotation.y=-Math.PI/2;
 /* coffee counter */
 const CNT={x:27,z:-8.1,w:8,d:.9};
 add(new THREE.BoxGeometry(CNT.w,1.05,CNT.d),walnut,CNT.x,.525,CNT.z);
@@ -970,7 +970,7 @@ $('#enter').onclick=()=>{mode='walk';$('#landing').classList.add('hidden');$('#h
 /* loop */
 function resize(){ren.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
 addEventListener('resize',resize);resize();
-let camOcc=null,camF=1;const rc=new THREE.Raycaster(),clock=new THREE.Clock(),camTarget=new THREE.Vector3(),look=new THREE.Vector3(0,1,0),lookT=new THREE.Vector3();
+let camOcc=null,camF=1,camPh=Math.atan(.82);const rc=new THREE.Raycaster(),clock=new THREE.Clock(),camTarget=new THREE.Vector3(),look=new THREE.Vector3(0,1,0),lookT=new THREE.Vector3();
 let t=0,lastPlace='';
 cam.position.set(0,26,34);
 function frame(){requestAnimationFrame(frame);const dt=Math.min(clock.getDelta(),.1);t+=dt;ambTick();doorsTick(dt);const k=1-Math.exp(-dt*5);
@@ -997,8 +997,12 @@ function frame(){requestAnimationFrame(frame);const dt=Math.min(clock.getDelta()
   pose(me,t,moving,sp>5?14:10);footTick(t,moving,sp>5?14:10);me.position.y=me.userData.seated?-.42:0;
   ring.position.set(p.x,.02,p.z);
   camTarget.set(p.x+Math.sin(yaw)*camDist,camDist*.82,p.z+Math.cos(yaw)*camDist);lookT.set(p.x,1.3,p.z);
-  {camOcc=camOcc||walls.filter(w=>!w.userData.noCam);const o=new THREE.Vector3(p.x,1.6,p.z),d=camTarget.clone().sub(o),L=d.length();d.normalize();rc.set(o,d);rc.far=L;const h=rc.intersectObjects(camOcc)[0];
-   const fT=h?Math.max(.34,(h.distance-.5)/L):1;camF+=(fT-camF)*(1-Math.exp(-dt*(fT<camF?7:2.5)));camTarget.copy(o).addScaledVector(d,L*camF)}
+  {camOcc=camOcc||walls.filter(w=>!w.userData.noCam);const o=new THREE.Vector3(p.x,1.6,p.z),Rr=camDist*Math.hypot(1,.82),ph0=Math.atan(.82),q=new THREE.Vector3();
+   const at=ph=>q.set(p.x+Math.sin(yaw)*Math.cos(ph)*Rr,Math.sin(ph)*Rr,p.z+Math.cos(yaw)*Math.cos(ph)*Rr),ft=new THREE.Vector3(p.x,.1,p.z),hit=(v,org)=>{org=org||o;const d=v.clone().sub(org),L=d.length();rc.set(org,d.normalize());rc.far=L;return rc.intersectObjects(camOcc)[0]};
+   const bk=new THREE.Vector3(Math.sin(yaw),0,Math.cos(yaw));rc.set(new THREE.Vector3(p.x,.9,p.z),bk);rc.far=2.4;const bw=rc.intersectObjects(camOcc)[0],bd=bw?Math.max(0,bw.distance-.35):2.1,fb=new THREE.Vector3(p.x+bk.x*bd,.9,p.z+bk.z*bd);
+   let phT=1.4;for(let ph=ph0;ph<=1.4;ph+=.07){at(ph);if(!hit(q,ft)&&!hit(q,fb)){phT=ph;break}}
+   camPh+=(phT-camPh)*(1-Math.exp(-dt*(phT>camPh?6:2)));at(camPh);const h=hit(q);let f=1;if(h){const L=q.distanceTo(o);f=Math.max(.15,(h.distance-.4)/L)}
+   camF+=(f-camF)*(1-Math.exp(-dt*(f<camF?8:2.5)));camTarget.copy(o).add(q.sub(o).multiplyScalar(camF))}
   /* zone + prompt */
   const z=zoneAt(p.x,p.z),nm=z==='lobby'?(inCafe(p.x,p.z)?'Café & Lunch':'Lobby'):z?z.name:'Lobby';
   if(nm!==lastPlace){lastPlace=nm;$('#pname').textContent=nm;const tr=$('#ptrack');if(z&&z!=='lobby'){tr.textContent=z.track;tr.style.background=z.col;tr.classList.remove('hidden')}else tr.classList.add('hidden')}
