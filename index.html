@@ -851,14 +851,21 @@ const SFX={
  slide(){const t=now();nz(t,.5,.022,'bandpass',500,.8,.9,1500);nz(t+.42,.04,.012,'lowpass',700,.7,.9)},
  popper(){if(!sndOn||!AC||AC.state!=='running')return;const t=now();nz(t,.06,.07,'lowpass',1400,.7,.9);nz(t+.005,.03,.05,'bandpass',2600,1.5,1.4);for(let i=0;i<26;i++){const tt=.05+Math.pow(Math.random(),1.6)*1.1;nz(t+tt,.012+Math.random()*.02,.018*(1-tt/1.2),'highpass',3000+Math.random()*3500,.7,1.3)}},
  applause(){if(!sndOn||!AC||AC.state!=='running')return;
-  if(!AC._wn){const n=AC.sampleRate*.5|0,bf=AC.createBuffer(1,n,AC.sampleRate),d=bf.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;AC._wn=bf}
-  const t0=now(),dur=3.2,out=AC.createGain();out.gain.value=.55;out.connect(AC.destination);
-  const clap=(tt,v,f,pan)=>{const src=AC.createBufferSource();src.buffer=AC._wn;const bp=AC.createBiquadFilter();bp.type='bandpass';bp.frequency.value=f;bp.Q.value=1.4;const hp=AC.createBiquadFilter();hp.type='highpass';hp.frequency.value=700;
-   const g=AC.createGain(),gg=g.gain;gg.setValueAtTime(0,tt);[0,.009,.017].forEach((o,k)=>{gg.setValueAtTime(v*(k?.7:1),tt+o);gg.exponentialRampToValueAtTime(v*.12,tt+o+.007)});gg.setValueAtTime(v*.55,tt+.024);gg.exponentialRampToValueAtTime(.0003,tt+.11);
-   const p=AC.createStereoPanner?AC.createStereoPanner():null;src.connect(bp).connect(hp).connect(g);if(p){p.pan.value=pan;g.connect(p).connect(out)}else g.connect(out);src.start(tt,Math.random()*.4);src.stop(tt+.13)};
-  for(let c=0;c<16;c++){const per=.2+Math.random()*.09,f=1000+Math.random()*1400,pan=Math.random()*1.6-.8,amp=.05+Math.random()*.05,end=dur*(.65+Math.random()*.35);
-   for(let tt=Math.random()*.35;tt<end;tt+=per*(.92+Math.random()*.16)){const env=Math.min(1,tt/.4)*Math.pow(Math.max(0,1-tt/end),.6);if(env>.04)clap(t0+tt,amp*env,f,pan)}}
+  if(!AC._clap){const sr=AC.sampleRate,D=3.6,N=sr*D|0,buf=AC.createBuffer(2,N,sr),L=buf.getChannelData(0),R=buf.getChannelData(1);
+   for(let c=0;c<36;c++){const pan=Math.random()*1.6-.8,gl=Math.cos((pan+1)*Math.PI/4),gr=Math.sin((pan+1)*Math.PI/4),amp=.5+Math.random()*.7,
+     lpA=1-Math.exp(-2*Math.PI*(2200+Math.random()*2600)/sr),hpA=1-Math.exp(-2*Math.PI*(500+Math.random()*700)/sr),per=.15+Math.random()*.08,
+     st=Math.random()*.45,end=2+Math.random()*1.3,dec=.006+Math.random()*.006;
+    for(let tt=st;tt<end;tt+=per*(.82+Math.random()*.36)){const ge=Math.min(1,tt/.35)*Math.pow(Math.max(0,1-(tt-1.2)/(end-1.2)),1.5)*(tt<1.2?1:1);if(ge<.03)continue;
+     const i0=tt*sr|0,n=Math.min(N-i0,sr*.07|0),v=amp*ge*(.7+Math.random()*.6);let lp=0,lp2=0;
+     for(let i=0;i<n;i++){const t=i/sr,e=(t<.0006?t/.0006:Math.exp(-(t-.0006)/dec))+.35*(t>.003?Math.exp(-(t-.003)/(dec*2.2)):0);
+      const x=Math.random()*2-1;lp+=lpA*(x-lp);lp2+=hpA*(lp-lp2);const y=(lp-lp2)*e*v;L[i0+i]+=y*gl;R[i0+i]+=y*gr}}}
+   let pk=0;for(let i=0;i<N;i++)pk=Math.max(pk,Math.abs(L[i]),Math.abs(R[i]));const k=.9/(pk||1);for(let i=0;i<N;i++){L[i]*=k;R[i]*=k}
+   const ir=AC.createBuffer(2,sr*.7|0,sr);for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/sr/.16)}
+   AC._clap=buf;AC._clapIR=ir}
+  const src=AC.createBufferSource();src.buffer=AC._clap;const out=AC.createGain();out.gain.value=.32;const cv=AC.createConvolver();cv.buffer=AC._clapIR;const wet=AC.createGain();wet.gain.value=.12;
+  src.connect(out);src.connect(cv).connect(wet).connect(out);out.connect(AC.destination);src.start(now())
  },
+
  clink(){if(!sndOn||!AC||AC.state!=='running')return;const t=now(),base=2300+Math.random()*900;[1,2.76,5.4].forEach((m,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=base*m;
   const v=[.006,.003,.0015][i];g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.004);g.gain.exponentialRampToValueAtTime(.00005,t+.5-i*.12);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+.55)})}
 };
