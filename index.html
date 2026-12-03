@@ -377,7 +377,7 @@ ROOMS.forEach(r=>{
  r.slides.push(...extra);
  r.slide=0;
 });
-const DESK={x:5.7,z:9,w:3.4,d:1};
+const DESK={x:-3.5,z:15,w:3.4,d:1};
 let state={badge:null,visited:[]};
 try{const s=JSON.parse(localStorage.getItem('du26')||'null');if(s)state=Object.assign(state,s)}catch(e){}
 state.visited=(state.visited||[]).filter(id=>ROOMS.some(r=>r.id===id));
@@ -452,8 +452,8 @@ ROOMS.forEach(r=>{const s=r.side;
  const mat=add(ns?new THREE.PlaneGeometry(2.6,1.6):new THREE.PlaneGeometry(1.6,2.6),M(r.col,{roughness:1}),r.outer.x+r.dir.x*1.2,.012,r.outer.z+r.dir.z*1.2);mat.rotation.x=-Math.PI/2;mat.castShadow=false;
 });
 /* entrance glass */
-add(new THREE.BoxGeometry(2.8,WH-.2,.12),new THREE.MeshStandardMaterial({color:'#bcd8e6',transparent:true,opacity:.35,roughness:.1}),0,WH/2,10,false);
-boxes.push({x0:-1.4,x1:1.4,z0:9.85,z1:10.15});
+const entDoors=[-1,1].map(sd=>{const g=new THREE.Group(),DH=WH-.2;const pn=new THREE.Mesh(new THREE.BoxGeometry(1.4,DH,.05),new THREE.MeshStandardMaterial({color:'#cfe6f0',transparent:true,opacity:.3,roughness:.08,metalness:.1,depthWrite:false}));pn.position.y=DH/2;g.add(pn);
+ [-.67,.67].forEach(e=>{const st=new THREE.Mesh(new THREE.BoxGeometry(.06,DH,.07),M('#2a2c31',{metalness:.5,roughness:.4}));st.position.set(e,DH/2,0);g.add(st)});g.userData.sd=sd;g.position.set(sd*.7,0,10);scene.add(g);return g});let entOpen=0;
 /* arrival court outside the entrance */
 {const pave=tex(512,512,(x,W,H)=>{x.fillStyle='#7f7c76';x.fillRect(0,0,W,H);const n=8;for(let j=0;j<n;j++)for(let i=0;i<n;i++){x.fillStyle=['#a19d96','#9a968f','#a7a39c','#95918a'][(i*3+j*5)%4];x.fillRect(i*W/n+3,j*H/n+3,W/n-6,H/n-6)}});
  pave.wrapS=pave.wrapT=THREE.RepeatWrapping;pave.repeat.set(5,4.5);
@@ -464,7 +464,7 @@ boxes.push({x0:-1.4,x1:1.4,z0:9.85,z1:10.15});
  add(new THREE.BoxGeometry(13.74,.9,.8),M('#3f7a4a',{flatShading:true}),0,.45,21.55);
  const palm=(px,pz)=>{const tr=add(new THREE.CylinderGeometry(.11,.19,3,7),M('#8a6a4a'),px,1.5,pz);tr.rotation.z=.06;
   for(let i=0;i<7;i++){const a=i/7*Math.PI*2+.3,f=add(new THREE.BoxGeometry(1.6,.04,.34),M(i%2?'#3f7a4a':'#4d8f57',{flatShading:true}),px+Math.cos(a)*.72,2.92,pz+Math.sin(a)*.72);f.rotation.set(0,-a,-.42)}};
- [[-5.3,12.6],[5.3,12.6],[-5.3,17.2],[5.3,17.2]].forEach(([x,z])=>palm(x,z));
+ [[-5.3,12.6],[5.3,12.6],[-5.3,17.2],[5.3,17.2]].forEach(([x,z])=>{palm(x,z);boxes.push({x0:x-.25,x1:x+.25,z0:z-.25,z1:z+.25})});boxes.push({x0:-7,x1:7,z0:21.1,z1:22},{x0:-2.5,x1:-2.3,z0:11.3,z1:11.5},{x0:2.3,x1:2.5,z0:11.3,z1:11.5});
  [-2.4,2.4].forEach(x=>{add(new THREE.CylinderGeometry(.05,.07,2.6,8),M('#2a2c31'),x,1.3,11.4);add(new THREE.SphereGeometry(.17,12,8),new THREE.MeshStandardMaterial({color:'#fff4dc',emissive:'#ffe2a8',emissiveIntensity:.9}),x,2.7,11.4,false)});
  const es=tex(1024,192,(x,W,H)=>{x.fillStyle='#14161b';x.fillRect(0,0,W,H);x.fillStyle='#d6b25e';x.font='700 96px "Barlow Condensed", sans-serif';x.textAlign='center';x.fillText('WELCOME TO DESIGN UP 2026',W/2,128)});
  const eb=add(new THREE.PlaneGeometry(4.2,.78).rotateY(Math.PI),new THREE.MeshStandardMaterial({map:es,roughness:.6}),0,WH+.5,9.93,false);
@@ -510,7 +510,7 @@ standee(6.75,-9.3,(x,W,H)=>{x.fillStyle='#14161b';x.fillRect(0,0,W,H);x.fillStyl
 [[-14,-1.6],[14,1.6]].forEach(([x,z],i)=>{const g=add(new THREE.BoxGeometry(4,.5,1.2),M('#7d2b3d'),x,.35,z);add(new THREE.BoxGeometry(4,.8,.3),M('#6a2433'),x,.75,z+(i?.5:-.5))});
 
 /* goodies table */
-const GOOD={x:8.95,z:9,w:2.4,d:.8};
+const GOOD={x:3.6,z:15,w:2.4,d:.8};
 add(new THREE.BoxGeometry(GOOD.w,.95,GOOD.d),M('#3b2a20'),GOOD.x,.475,GOOD.z);
 add(new THREE.BoxGeometry(GOOD.w+.15,.06,GOOD.d+.15),M('#d6b25e',{metalness:.3,roughness:.5}),GOOD.x,.98,GOOD.z);
 boxes.push({x0:GOOD.x-GOOD.w/2,x1:GOOD.x+GOOD.w/2,z0:GOOD.z-GOOD.d/2,z1:GOOD.z+GOOD.d/2});
@@ -755,8 +755,8 @@ ROOMS.forEach(drawSlide);
 const R=.36;
 function collide(p){for(const b of boxes){const cx=Math.max(b.x0,Math.min(p.x,b.x1)),cz=Math.max(b.z0,Math.min(p.z,b.z1)),dx=p.x-cx,dz=p.z-cz,d=Math.hypot(dx,dz);
  if(d<R){if(d<1e-4){p.z+=R}else{p.x=cx+dx/d*R;p.z=cz+dz/d*R}}}}
-const inCafe=(x,z)=>x>20&&x<=36&&z>=-10&&z<=10;
-const zoneAt=(x,z)=>ROOMS.find(r=>x>r.x0&&x<r.x1&&z>r.z0&&z<r.z1)||((x>=LOBBY.x0&&x<=LOBBY.x1&&z>=LOBBY.z0&&z<=LOBBY.z1)||inCafe(x,z)?'lobby':null);
+const inCafe=(x,z)=>x>20&&x<=36&&z>=-10&&z<=10,inCourt=(x,z)=>x>=-6.6&&x<=6.6&&z>10.2&&z<=20.8;
+const zoneAt=(x,z)=>ROOMS.find(r=>x>r.x0&&x<r.x1&&z>r.z0&&z<r.z1)||((x>=LOBBY.x0&&x<=LOBBY.x1&&z>=LOBBY.z0&&z<=LOBBY.z1)||inCafe(x,z)||inCourt(x,z)?'lobby':null);
 
 /* input */
 const keys={};let yaw=0,camDist=9,mode='landing',path=[],onArrive=null,walkLabel='',stuck=0,lastD=0,cur=null;
@@ -787,6 +787,7 @@ function plan(tx,tz,troom){const p=me.position,z=zoneAt(p.x,p.z),pts=[];
  if(fc&&!dc)pts.push({x:from.x,z:.5},{x:21.2,z:.5},{x:18.8,z:-.2});
  else if(!fc&&dc)pts.push({x:18.8,z:-.2},{x:21.2,z:.5},{x:dest.x,z:.5});
  if(troom&&z!==troom){pts.push(troom.outer,troom.inner)}
+ {const pc=inCourt(p.x,p.z),dc=inCourt(tx,tz);if(pc&&!dc)pts.unshift({x:0,z:11.2},{x:0,z:8.8});else if(!pc&&dc)pts.push({x:0,z:8.8},{x:0,z:11.2})}
  pts.push({x:tx,z:tz});return pts.map(q=>({x:q.x,z:q.z}))}
 function goToPoint(x,z){const tr=zoneAt(x,z);path=plan(x,z,tr==='lobby'?null:tr);onArrive=null;walkLabel='';stuck=0}
 function goTo(r){path=plan(r.seat.x,r.seat.z,r);walkLabel=r.name;onArrive=()=>present(r);stuck=0;$('#walkbar').classList.remove('hidden');$('#ghost').classList.add('hidden')}
@@ -877,7 +878,7 @@ function ambStart(){if(ambG||!AC)return;const n=AC.sampleRate*6,b=AC.createBuffe
 function ambTick(){if(!AC||AC.state!=='running')return;const ov=!!document.querySelector('.ov:not(.hidden)'),cafe=lastPlace==='Café & Lunch';
  
  if(sndOn&&cafe&&mode==='walk'&&!ov&&AC.currentTime>nextClink){if(nextClink)SFX.clink();nextClink=AC.currentTime+3+Math.random()*6}}
-function doorsTick(dt){ROOMS.forEach(r=>{if(!r.doors)return;const ns=r.side==='N'||r.side==='S';
+function doorsTick(dt){{const near=mode==='walk'&&Math.abs(me.position.x)<1.3&&Math.abs(me.position.z-10)<1.8;if(near&&entOpen<.05)SFX.slide();entOpen+=((near?1:0)-entOpen)*Math.min(1,dt*5);entDoors.forEach(g=>g.position.x=g.userData.sd*(.7+1.3*entOpen))}ROOMS.forEach(r=>{if(!r.doors)return;const ns=r.side==='N'||r.side==='S';
  const near=mode!=='landing'&&!(mode==='present'&&cur===r)&&(()=>{const dx=me.position.x-r.door.x,dz=me.position.z-r.door.z,ns=r.side==='N'||r.side==='S',lat=Math.abs(ns?dx:dz),nor=Math.abs(ns?dz:dx);return lat<1.25&&nor<1.7})();
  const want=near?1:0;if(want&&!r.dwant)SFX.slide();r.dwant=want;r.dopen+=(want-r.dopen)*Math.min(1,dt*(want?6:3.5));
  r.doors.forEach(g=>{const off=g.userData.sd*(.65+1.28*r.dopen);g.position.set(r.door.x+(ns?off:0),0,r.door.z+(ns?0:off))})})}
@@ -1004,7 +1005,7 @@ function frame(){requestAnimationFrame(frame);const dt=Math.min(clock.getDelta()
    camPh+=(phT-camPh)*(1-Math.exp(-dt*(phT>camPh?6:2)));at(camPh);const h=hit(q);let f=1;if(h){const L=q.distanceTo(o);f=Math.max(.15,(h.distance-.4)/L)}
    camF+=(f-camF)*(1-Math.exp(-dt*(f<camF?8:2.5)));camTarget.copy(o).add(q.sub(o).multiplyScalar(camF))}
   /* zone + prompt */
-  const z=zoneAt(p.x,p.z),nm=z==='lobby'?(inCafe(p.x,p.z)?'Café & Lunch':'Lobby'):z?z.name:'Lobby';
+  const z=zoneAt(p.x,p.z),nm=z==='lobby'?(inCafe(p.x,p.z)?'Café & Lunch':inCourt(p.x,p.z)?'Entrance':'Lobby'):z?z.name:'Lobby';
   if(nm!==lastPlace){lastPlace=nm;$('#pname').textContent=nm;const tr=$('#ptrack');if(z&&z!=='lobby'){tr.textContent=z.track;tr.style.background=z.col;tr.classList.remove('hidden')}else tr.classList.add('hidden')}
   if(document.querySelector('.ov:not(.hidden)'))setPrompt(null);
   else if(mode==='walk'&&!path.length){
