@@ -752,7 +752,7 @@ LT.forEach(([tx,tz],ti)=>{let free=0;add(new THREE.CylinderGeometry(.8,.84,.72,2
   const px=tx+Math.cos(a)*.55,pz=tz+Math.sin(a)*.55;add(new THREE.CylinderGeometry(.15,.12,.02,16),M('#ffffff'),px,.79,pz,false);
   const sx=tx+Math.cos(a)*1.12,sz=tz+Math.sin(a)*1.12,busy=(c<4||free)?rnd()<.7:false;if(!busy)free++;chairs.push({x:sx,z:sz,ox:Math.cos(a),oz:Math.sin(a),face,taken:busy});if(busy)npc(sx,sz,face,'eat')}});
 /* photo booth */
-const BOOTH={x:-9.7,z:8.55};
+const BOOTH={x:-8.1,z:8.55};
 const bdT=new THREE.TextureLoader().load('photos/booth-bd.jpg');bdT.anisotropy=8;
 const BW=5,BH=BW*584/1400,BY=.28+BH/2,BZ=9.55;
 add(new THREE.BoxGeometry(BW+.12,BH+.12,.12),M('#141416'),BOOTH.x,BY,BZ+.02);
@@ -771,10 +771,10 @@ add(new THREE.BoxGeometry(.32,.22,.18),M('#17181c'),BOOTH.x,1.55,6.05);const len
 add(new THREE.BoxGeometry(.1,.05,.06),M('#e2367a'),BOOTH.x+.1,1.69,6.05);
 boxes.push({x0:BOOTH.x-.3,x1:BOOTH.x+.3,z0:5.8,z1:6.3});
 /* ring light */
-add(new THREE.CylinderGeometry(.025,.025,1.7,6),M('#222'),-7.9,.85,7);add(new THREE.CylinderGeometry(.25,.28,.04,12),M('#222'),-7.9,.02,7);
-const rl=add(new THREE.TorusGeometry(.32,.045,10,32),new THREE.MeshStandardMaterial({color:'#fff',emissive:'#fff6e8',emissiveIntensity:1.2}),-7.9,1.75,7,false);rl.rotation.y=Math.atan2(BOOTH.x+7.9,BOOTH.z-7);
-const pl=new THREE.PointLight('#fff2e0',.55,7);pl.position.set(-8.2,1.8,7.2);scene.add(pl);
-boxes.push({x0:-8.15,x1:-7.65,z0:6.75,z1:7.25});
+add(new THREE.CylinderGeometry(.025,.025,1.7,6),M('#222'),BOOTH.x+1.8,.85,7);add(new THREE.CylinderGeometry(.25,.28,.04,12),M('#222'),BOOTH.x+1.8,.02,7);
+const rl=add(new THREE.TorusGeometry(.32,.045,10,32),new THREE.MeshStandardMaterial({color:'#fff',emissive:'#fff6e8',emissiveIntensity:1.2}),BOOTH.x+1.8,1.75,7,false);rl.rotation.y=Math.atan2(-1.8,BOOTH.z-7);
+const pl=new THREE.PointLight('#fff2e0',.55,7);pl.position.set(BOOTH.x+1.5,1.8,7.2);scene.add(pl);
+boxes.push({x0:BOOTH.x+1.55,x1:BOOTH.x+2.05,z0:6.75,z1:7.25});
 /* props crate */
 add(new THREE.BoxGeometry(.7,.45,.45),walnut,-12.3,.23,6.3);
 [['#d6b25e',-12.5],['#3d8af0',-12.3],['#22b383',-12.1]].forEach(([c,px],i)=>{const h=add(new THREE.CylinderGeometry(.07,.1,.22,10),M(c),px,.55,6.3+(i-1)*.08);h.rotation.z=(i-1)*.3});
@@ -971,7 +971,7 @@ function goTo(r){path=plan(r.seat.x,r.seat.z,r);walkLabel=r.name;onArrive=()=>pr
 const SPOTS={coffee:{x:27,z:-6.75,ry:Math.PI,lx:27,ly:3.9,lz:-8.1,col:'#d6b25e',tag:'Break',name:'Tea & Coffee',sub:'Filter kaapi, chai, cookies'},lunch:{x:33,z:3,ry:Math.PI/2,lx:34.2,ly:3.8,lz:3,col:'#22b383',tag:'1:00 – 2:00',name:'Lunch',sub:'Grab a plate, then take a free chair'},booth:{x:BOOTH.x,z:BOOTH.z,ry:Math.PI,lx:BOOTH.x,ly:3.7,lz:9.5,col:'#e2367a',tag:'Say cheese',name:'Photo booth',sub:'Get your Design Up snap'},goodies:{x:GOOD.x,z:GOOD.z+1.05,ry:Math.PI,lx:GOOD.x,ly:3.5,lz:GOOD.z-.4,col:'#d6b25e',tag:'Thank you',name:'Goodies',sub:'The DesignUp Decade kit'},moments:{x:MOM.x,z:MOM.z-1.3,ry:0,lx:MOM.x,ly:4.1,lz:MOM.z-.2,col:'#3d8af0',tag:'Photos',name:'Moments',sub:'What we saw at Design Up'}};
 /* action areas: anywhere inside the box shows the prompt */
 const AREA={coffee:[CNT.x-CNT.w/2-.4,CNT.x+CNT.w/2+.4,CNT.z+CNT.d/2-.1,CNT.z+3.1],lunch:[BUF.x-BUF.w/2-2.7,BUF.x-BUF.w/2+.05,BUF.z-BUF.d/2-.4,BUF.z+BUF.d/2+.4],
- booth:[BOOTH.x-2.6,BOOTH.x+2.6,BOOTH.z-2.2,9.5],goodies:[GOOD.x-GOOD.w/2-.5,GOOD.x+GOOD.w/2+.5,GOOD.z+GOOD.d/2-.05,GOOD.z+2.7],desk:[DESK.x-DESK.w/2-.5,DESK.x+DESK.w/2+.5,DESK.z+DESK.d/2-.05,DESK.z+2.7],bar:[39.6,46.4,-8.35,-5.6]};
+ booth:[BOOTH.x-2.5,BOOTH.x+2.4,BOOTH.z-2.2,9.5],goodies:[GOOD.x-GOOD.w/2-.5,GOOD.x+GOOD.w/2+.5,GOOD.z+GOOD.d/2-.05,GOOD.z+2.7],desk:[DESK.x-DESK.w/2-.5,DESK.x+DESK.w/2+.5,DESK.z+DESK.d/2-.05,DESK.z+2.7],bar:[39.6,46.4,-8.35,-5.6]};
 const IN=a=>{const p=me.position;return p.x>a[0]&&p.x<a[1]&&p.z>a[2]&&p.z<a[3]};
 let snapping=false,polBlob=null,DL=null;const inClaude=!!(window.claude&&window.claude.use);
 if(inClaude){try{claude.use('downloads').then(d=>{DL=d;$('#polsave').classList.toggle('hidden',!d)}).catch(()=>{})}catch(e){}}else $('#polsave').classList.remove('hidden');
@@ -1077,14 +1077,16 @@ const SFX={
  popper(){if(!sndOn||!AC||AC.state!=='running')return;const t=now();nz(t,.06,.07,'lowpass',1400,.7,.9);nz(t+.005,.03,.05,'bandpass',2600,1.5,1.4);for(let i=0;i<26;i++){const tt=.05+Math.pow(Math.random(),1.6)*1.1;nz(t+tt,.012+Math.random()*.02,.018*(1-tt/1.2),'highpass',3000+Math.random()*3500,.7,1.3)}},
  applause(){if(!sndOn||!AC||AC.state!=='running')return;
   if(!AC._clap){const sr=AC.sampleRate,D=3.6,N=sr*D|0,buf=AC.createBuffer(2,N,sr),L=buf.getChannelData(0),R=buf.getChannelData(1);
-   for(let c=0;c<36;c++){const pan=Math.random()*1.6-.8,gl=Math.cos((pan+1)*Math.PI/4),gr=Math.sin((pan+1)*Math.PI/4),amp=.5+Math.random()*.7,
-     lpA=1-Math.exp(-2*Math.PI*(2200+Math.random()*2600)/sr),hpA=1-Math.exp(-2*Math.PI*(500+Math.random()*700)/sr),per=.15+Math.random()*.08,
-     st=Math.random()*.45,end=2+Math.random()*1.3,dec=.006+Math.random()*.006;
-    for(let tt=st;tt<end;tt+=per*(.82+Math.random()*.36)){const ge=Math.min(1,tt/.35)*Math.pow(Math.max(0,1-(tt-1.2)/(end-1.2)),1.5)*(tt<1.2?1:1);if(ge<.03)continue;
-     const i0=tt*sr|0,n=Math.min(N-i0,sr*.07|0),v=amp*ge*(.7+Math.random()*.6);let lp=0,lp2=0;
-     for(let i=0;i<n;i++){const t=i/sr,e=(t<.0006?t/.0006:Math.exp(-(t-.0006)/dec))+.35*(t>.003?Math.exp(-(t-.003)/(dec*2.2)):0);
-      const x=Math.random()*2-1;lp+=lpA*(x-lp);lp2+=hpA*(lp-lp2);const y=(lp-lp2)*e*v;L[i0+i]+=y*gl;R[i0+i]+=y*gr}}}
-   let pk=0;for(let i=0;i<N;i++)pk=Math.max(pk,Math.abs(L[i]),Math.abs(R[i]));const k=.9/(pk||1);for(let i=0;i<N;i++){L[i]*=k;R[i]*=k}
+   const genv=tt=>Math.min(1,tt/.4)*(tt<1.5?1:Math.pow(Math.max(0,1-(tt-1.5)/1.9),1.3));
+   for(let c=0;c<90;c++){const pan=Math.random()*1.6-.8,gl=Math.cos((pan+1)*Math.PI/4),gr=Math.sin((pan+1)*Math.PI/4),amp=.6+Math.random()*.4,
+     fc=850+Math.random()*1500,q=1/(1.2+Math.random()*1.8),fF=2*Math.sin(Math.PI*fc/sr),per=.2+Math.random()*.09,st=Math.random()*.5,end=1.8+Math.random()*1.6,dec=.008+Math.random()*.009;
+    for(let tt=st;tt<end;tt+=per*(.9+Math.random()*.2)){const ge=genv(tt)*Math.min(1,Math.max(0,(end-tt)/.4));if(ge<.03)continue;
+     const i0=tt*sr|0,n=Math.min(N-i0,sr*.06|0),v=amp*ge*(.8+Math.random()*.4);let lo=0,bd=0;
+     for(let i=0;i<n;i++){const t=i/sr,e=t<.0015?t/.0015:Math.exp(-(t-.0015)/dec),x=Math.random()*2-1,hi=x-lo-q*bd;bd+=fF*hi;lo+=fF*bd;
+      const y=(bd*.8+x*.12)*e*v;L[i0+i]+=y*gl;R[i0+i]+=y*gr}}}
+   {let a1=0,a2=0,b1=0,b2=0;const lpA=1-Math.exp(-2*Math.PI*2600/sr),hpA=1-Math.exp(-2*Math.PI*450/sr);
+    for(let i=0;i<N;i++){const g=genv(i/sr)*.5;let x=Math.random()*2-1;a1+=lpA*(x-a1);a2+=hpA*(a1-a2);x=Math.random()*2-1;b1+=lpA*(x-b1);b2+=hpA*(b1-b2);L[i]+=(a1-a2)*g;R[i]+=(b1-b2)*g}}
+   let ss=0;for(let i=0;i<N;i++)ss+=L[i]*L[i]+R[i]*R[i];const k=.2/Math.sqrt(ss/(2*N)||1);for(let i=0;i<N;i++){L[i]=Math.tanh(L[i]*k*1.2)/1.2;R[i]=Math.tanh(R[i]*k*1.2)/1.2}
    const ir=AC.createBuffer(2,sr*.7|0,sr);for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/sr/.16)}
    AC._clap=buf;AC._clapIR=ir}
   const src=AC.createBufferSource();src.buffer=AC._clap;const out=AC.createGain();out.gain.value=.32;const cv=AC.createConvolver();cv.buffer=AC._clapIR;const wet=AC.createGain();wet.gain.value=.12;
@@ -1142,7 +1144,7 @@ function place(el,x,y,z){pv.set(x,y,z);const dist=pv.distanceTo(cam.position);pv
 function planSVG(big){const rm=ROOMS.map(r=>{const v=state.visited.includes(r.id),cx=(r.x0+r.x1)/2,cz=(r.z0+r.z1)/2;
  return `<g class="rm" data-id="${r.id}"><rect x="${r.x0}" y="${r.z0}" width="${r.x1-r.x0}" height="${r.z1-r.z0}" fill="${r.carpet}" stroke="${r.col}" stroke-width=".3"/>`+(big?`<text x="${cx}" y="${cz-.4}" text-anchor="middle" fill="#fff" font-family="Barlow Condensed" font-weight="700" font-size="1.9">${r.track.toUpperCase()}</text><text x="${cx}" y="${cz+1.8}" text-anchor="middle" fill="${r.col}" font-family="Barlow Condensed" font-weight="600" font-size="1.4">${(v?'✓ ':'')+r.name.toUpperCase()}</text>`:'')+`</g>`}).join('');
  return `<svg viewBox="${big?'-33 -27 88 50':'-33 -27 70 50'}" ${big?'id="mapsvg"':''} xmlns="http://www.w3.org/2000/svg"><rect x="-20" y="-10" width="40" height="20" fill="#e9e1d3"/><g class="rm" data-id="party"><rect x="36" y="-10" width="18" height="20" fill="${partyOn?'#3a2c33':'#2b2e36'}" stroke="#e2367a" stroke-width=".3" stroke-dasharray="${partyOn?'':'1 .6'}"/>${big?`<text x="45" y="-.4" text-anchor="middle" fill="#fff" font-family="Barlow Condensed" font-weight="700" font-size="1.9">AFTER PARTY</text><text x="45" y="1.8" text-anchor="middle" fill="#e2367a" font-family="Barlow Condensed" font-weight="600" font-size="1.4">${partyOn?'DJ · DINNER · NETWORKING':'OPENS AFTER ALL TALKS'}</text>`:''}</g><g class="rm" data-id="cafe"><rect x="20" y="-10" width="16" height="20" fill="#a5744b" stroke="#d6b25e" stroke-width=".3"/>${big?'<text x="28" y="-.4" text-anchor="middle" fill="#fff" font-family="Barlow Condensed" font-weight="700" font-size="1.9">CAFÉ &amp; LUNCH</text><text x="28" y="1.8" text-anchor="middle" fill="#14161b" font-family="Barlow Condensed" font-weight="600" font-size="1.4">BREAKS</text>':''}</g>${rm}`+
- `<rect x="${DESK.x-DESK.w/2}" y="${DESK.z-DESK.d/2}" width="${DESK.w}" height="${DESK.d}" fill="#e2367a"/><rect x="-11.5" y="9.3" width="3.6" height=".5" fill="#e2367a"/><rect x="${GOOD.x-GOOD.w/2}" y="${GOOD.z-GOOD.d/2}" width="${GOOD.w}" height="${GOOD.d}" fill="#d6b25e"/><rect x="${MOM.x-MOM.w/2}" y="${MOM.z-.2}" width="${MOM.w}" height=".4" fill="#3d8af0"/>`+(big?`<text x="${GOOD.x}" y="${GOOD.z-1}" text-anchor="middle" fill="#6e4b36" font-family="Barlow Condensed" font-size="1.3">GOODIES</text><text x="${MOM.x}" y="${MOM.z-.8}" text-anchor="middle" fill="#6e4b36" font-family="Barlow Condensed" font-size="1.3">MOMENTS</text><text x="-9.7" y="8.4" text-anchor="middle" fill="#6e4b36" font-family="Barlow Condensed" font-size="1.3">PHOTO BOOTH</text><text x="0" y="1" text-anchor="middle" fill="#6e4b36" font-family="Barlow Condensed" font-weight="700" font-size="2">LOBBY</text><text x="${DESK.x}" y="${DESK.z-1}" text-anchor="middle" fill="#6e4b36" font-family="Barlow Condensed" font-size="1.3">REGISTRATION</text><text x="0" y="12.2" text-anchor="middle" fill="#a9adb7" font-family="Barlow Condensed" font-size="1.3">MAIN ENTRANCE</text>`:'')+
+ `<rect x="${DESK.x-DESK.w/2}" y="${DESK.z-DESK.d/2}" width="${DESK.w}" height="${DESK.d}" fill="#e2367a"/><rect x="${BOOTH.x-1.8}" y="9.3" width="3.6" height=".5" fill="#e2367a"/><rect x="${GOOD.x-GOOD.w/2}" y="${GOOD.z-GOOD.d/2}" width="${GOOD.w}" height="${GOOD.d}" fill="#d6b25e"/><rect x="${MOM.x-MOM.w/2}" y="${MOM.z-.2}" width="${MOM.w}" height=".4" fill="#3d8af0"/>`+(big?`<text x="${GOOD.x}" y="${GOOD.z-1}" text-anchor="middle" fill="#6e4b36" font-family="Barlow Condensed" font-size="1.3">GOODIES</text><text x="${MOM.x}" y="${MOM.z-.8}" text-anchor="middle" fill="#6e4b36" font-family="Barlow Condensed" font-size="1.3">MOMENTS</text><text x="-9.7" y="8.4" text-anchor="middle" fill="#6e4b36" font-family="Barlow Condensed" font-size="1.3">PHOTO BOOTH</text><text x="0" y="1" text-anchor="middle" fill="#6e4b36" font-family="Barlow Condensed" font-weight="700" font-size="2">LOBBY</text><text x="${DESK.x}" y="${DESK.z-1}" text-anchor="middle" fill="#6e4b36" font-family="Barlow Condensed" font-size="1.3">REGISTRATION</text><text x="0" y="12.2" text-anchor="middle" fill="#a9adb7" font-family="Barlow Condensed" font-size="1.3">MAIN ENTRANCE</text>`:'')+
  `<g class="you"><circle r="${big?1.4:1.8}" fill="#fff" opacity=".25"/><path d="M0 ${big?1.4:1.9} L${big?-1:-1.3} ${big?-1:-1.3} L0 -.4 L${big?1:1.3} ${big?-1:-1.3}Z" fill="#e2367a" stroke="#fff" stroke-width=".25"/></g></svg>`}
 function drawMini(){$('#mini').innerHTML=planSVG(false)}
 drawMini();
@@ -1327,7 +1329,7 @@ function frame(){requestAnimationFrame(frame);const dt=Math.min(clock.getDelta()
   else if(mode==='walk'&&!path.length){
    if(me.userData.seated)setPrompt('Stand up',SPOTS.lunch.col,standUp);
    else if(z&&z!=='lobby')setPrompt('Take a seat · watch '+z.name,z.col,()=>goTo(z));
-   else{let best=null,bd=3.4;ROOMS.forEach(r=>{const d=Math.hypot(r.outer.x-p.x,r.outer.z-p.z);if(d<bd){bd=d;best=r}});
+   else{let best=null,bd=IN(AREA.booth)?0:3.4;ROOMS.forEach(r=>{const d=Math.hypot(r.outer.x-p.x,r.outer.z-p.z);if(d<bd){bd=d;best=r}});
     const nc=inCafe(p.x,p.z)?nearChair(p):null;
     if(best)setPrompt('Enter '+best.name,best.col,()=>goTo(best));
     else if(partyOn&&p.x>44&&p.x<50&&p.z>-4.6&&p.z<1.4)setPrompt(me.userData.pose==='dance'?'Stop dancing':'Dance','#e2367a',()=>{const u=me.userData;u.pose=u.pose==='dance'?'stand':'dance';if(u.pose==='dance'){me.rotation.y=Math.atan2(51.6-p.x,-1.6-p.z);toast('Dance like nobody’s watching')}});
