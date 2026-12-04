@@ -216,25 +216,74 @@ button{font:inherit;color:inherit;cursor:pointer}
 .lrow .seg input:checked+label{background:rgba(226,54,122,.16);color:#ff8cba;border-color:#e2367a}
 @media(max-width:700px){#bform{grid-template-columns:1fr}.look{grid-template-columns:110px 1fr}#lookcv{width:110px;height:150px}}
 /* goodies */
-#goody .gk{width:min(880px,100%);max-height:100%;display:flex;flex-direction:column;overflow:auto;padding:0}
-#goody .ghd{display:flex;justify-content:space-between;align-items:center;padding:18px 22px 12px}
-#goody .ghd small{color:var(--mute);font-size:12px}
-#goody .ghd h2{margin:2px 0 0}
-#goody .gst{position:relative;flex:none;background:#dcc4a0;margin:0 22px;border-radius:14px;overflow:hidden;height:min(56vh,520px)}
-#goody .gstage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
-#goody .gstage img{height:100%;width:100%;object-fit:contain;display:block;animation:gfade .3s ease}
-@keyframes gfade{from{opacity:0;transform:scale(.985)}}
-#goody .gnav{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:0;background:rgba(20,22,27,.7);color:#fff;font-size:26px;line-height:1;cursor:pointer}
-#goody .gnav.l{left:12px}#goody .gnav.r{right:12px}#goody .gnav:hover{background:#14161b}
-#goody .gcap{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 22px 4px}
-#goody .gcap b{font:700 22px/1.1 "Barlow Condensed",sans-serif;text-transform:uppercase}
-#goody .gcap span{color:var(--mute);font-size:13px;white-space:nowrap}
-#goody .gthumbs{display:grid;grid-template-columns:repeat(10,1fr);gap:8px;padding:8px 22px 20px}
-#goody .gthumbs button{padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;background:#dcc4a0;cursor:pointer;aspect-ratio:1;opacity:.65;transition:opacity .15s}
-#goody .gthumbs button img{width:100%;height:100%;object-fit:cover;display:block}
-#goody .gthumbs button.on{border-color:#e2367a;opacity:1}#goody .gthumbs button:hover{opacity:1}
-#goody .gnav:focus-visible,#goody .gthumbs button:focus-visible{outline:3px solid #ffd36b;outline-offset:2px}
-@media(max-width:700px){#goody .gst{height:46vh;margin:0 14px}#goody .gthumbs{grid-template-columns:repeat(5,1fr);padding:8px 14px 16px}#goody .ghd,#goody .gcap{padding-left:14px;padding-right:14px}}
+#goody{background:rgba(12,9,6,.62)}
+#goody .gdesk{position:relative;width:min(1120px,100%);height:min(760px,100%);border-radius:18px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.06);
+ background:repeating-linear-gradient(0deg,transparent 0 158px,rgba(70,36,12,.28) 158px 160px),repeating-linear-gradient(91deg,rgba(80,40,10,.05) 0 2px,transparent 2px 11px),repeating-linear-gradient(89deg,rgba(255,240,210,.05) 0 1px,transparent 1px 27px),radial-gradient(ellipse at 30% 20%,#b9824c,#9a6738 60%,#7c4f2a);
+ user-select:none;-webkit-user-select:none}
+#goody .gdesk:after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 120px rgba(40,18,4,.45)}
+#goody .gtop{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;padding:18px 22px;z-index:900;pointer-events:none}
+#goody .gtop small{font:600 12px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,236,210,.7)}
+#goody .gtop h2{margin:4px 0 0;font:600 44px/1 Caveat,cursive;color:#fff4e4;text-shadow:0 2px 6px rgba(40,16,0,.4)}
+#goody .gx{pointer-events:auto;border:0;border-radius:999px;background:rgba(30,18,8,.75);color:#fff;font:600 12px/1 Inter,sans-serif;padding:9px 14px;cursor:pointer}
+#goody .gtable{position:absolute;inset:0;touch-action:none}
+/* the kit box */
+#goody .gbox{position:absolute;left:50%;top:54%;width:260px;height:190px;margin:-95px 0 0 -130px;border:0;padding:0;background:none;cursor:pointer;z-index:500;transition:left .7s cubic-bezier(.3,1.2,.4,1),top .7s cubic-bezier(.3,1.2,.4,1),transform .7s cubic-bezier(.3,1.2,.4,1)}
+#goody .gbox .gb{position:absolute;left:0;right:0;bottom:0;height:150px;border-radius:6px;background:linear-gradient(180deg,#c79c62,#b38550);box-shadow:0 18px 30px rgba(40,16,0,.45),inset 0 -10px 0 rgba(0,0,0,.08),inset 0 2px 0 rgba(255,255,255,.18)}
+#goody .gbox .gb:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:7px;margin-left:-3px;background:repeating-linear-gradient(0deg,#e9dcc2 0 4px,#cdbb98 4px 7px);opacity:.9}
+#goody .gbox .gb:after{content:"";position:absolute;inset:0;border-radius:6px;background:repeating-linear-gradient(97deg,rgba(90,50,10,.05) 0 2px,transparent 2px 7px)}
+#goody .gbox .gl{position:absolute;left:-10px;right:-10px;top:0;height:62px;border-radius:7px;background:linear-gradient(180deg,#d2a86d,#bf9158);box-shadow:0 8px 14px rgba(40,16,0,.35),inset 0 2px 0 rgba(255,255,255,.22);transition:transform .6s cubic-bezier(.3,1.3,.5,1),opacity .4s .35s;z-index:2;display:grid;place-items:center}
+#goody .gbox .gl:before{content:"";position:absolute;left:0;right:0;top:50%;height:7px;margin-top:-3px;background:repeating-linear-gradient(90deg,#e9dcc2 0 4px,#cdbb98 4px 7px)}
+#goody .gbox .gl i{position:relative;font:800 15px/1 Outfit,sans-serif;font-style:normal;letter-spacing:.02em;color:#fff;background:#e2367a;padding:8px 12px;border-radius:4px;transform:rotate(-3deg);box-shadow:0 2px 0 rgba(0,0,0,.15)}
+#goody .gbox em{position:absolute;left:50%;bottom:-46px;transform:translateX(-50%) rotate(-2deg);white-space:nowrap;font:600 30px/1 Caveat,cursive;font-style:normal;color:#fff4e4;text-shadow:0 2px 6px rgba(40,16,0,.4);animation:gbob 1.6s ease-in-out infinite}
+#goody .gbox:not(.open):hover .gl{transform:translateY(-6px) rotate(-1deg)}
+#goody .gbox:not(.open){animation:gwig 3.2s ease-in-out infinite}
+#goody .gbox.open .gl{transform:translate(-170px,-120px) rotate(-38deg);opacity:0}
+#goody .gbox.open em{display:none}
+#goody .gbox.open .gb{background:linear-gradient(180deg,#8a6236 0 18px,#c79c62 18px,#b38550)}
+#goody .gbox.shake{animation:gshake .45s ease}
+#goody .gbox.park{left:calc(100% - 150px);top:calc(100% - 118px);transform:scale(.6) rotate(-8deg)}
+#goody .gbox.park:hover{transform:scale(.64) rotate(-6deg)}
+#goody .gbox:focus:not(:focus-visible){outline:none}#goody .gbox:focus-visible{outline:3px solid #ffd36b;outline-offset:6px;border-radius:8px}
+#goody .gbox .gagain{display:none;position:absolute;left:50%;top:-34px;transform:translateX(-50%);white-space:nowrap;font:600 32px/1 Caveat,cursive;color:#fff4e4;text-shadow:0 2px 6px rgba(40,16,0,.4)}
+#goody .gbox.park .gagain{display:block}
+@keyframes gwig{0%,84%,100%{transform:none}88%{transform:rotate(-2.5deg)}92%{transform:rotate(2.5deg)}96%{transform:rotate(-1.5deg)}}
+@keyframes gshake{25%{transform:translateX(-6px) rotate(-2deg)}50%{transform:translateX(6px) rotate(2deg)}75%{transform:translateX(-3px)}}
+@keyframes gbob{50%{transform:translateX(-50%) translateY(-5px) rotate(-2deg)}}
+/* goodie prints */
+#goody .gcard{position:absolute;left:0;top:0;width:var(--cw,150px);padding:7px 7px 0;border:0;background:#fbf8f2;border-radius:3px;cursor:grab;box-shadow:0 2px 3px rgba(40,16,0,.25),0 10px 18px rgba(40,16,0,.22);
+ transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(var(--s,1));transition:transform .65s cubic-bezier(.22,1.25,.4,1),box-shadow .2s,opacity .3s;will-change:transform;touch-action:none}
+#goody .gcard img{display:block;width:100%;aspect-ratio:928/1152;object-fit:cover;border-radius:1px;pointer-events:none}
+#goody .gcard span{display:block;font:600 18px/1 Caveat,cursive;color:#3a2a1c;text-align:center;padding:6px 2px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#goody .gcard:before{content:"";position:absolute;left:50%;top:-9px;width:58px;height:20px;margin-left:-29px;background:rgba(255,236,170,.62);transform:rotate(var(--tr,-4deg));box-shadow:0 1px 2px rgba(0,0,0,.08)}
+#goody .gcard.seen:after{content:"✓";position:absolute;right:-8px;top:-8px;width:24px;height:24px;border-radius:50%;background:#22b383;color:#fff;font:700 13px/24px Inter,sans-serif;text-align:center;box-shadow:0 2px 4px rgba(0,0,0,.2)}
+#goody .gcard.drag{transition:box-shadow .2s;cursor:grabbing;box-shadow:0 6px 8px rgba(40,16,0,.2),0 26px 40px rgba(40,16,0,.35)}
+#goody .gcard:hover:not(.drag){--s:1.04}
+#goody .gcard:focus-visible{outline:3px solid #ffd36b;outline-offset:3px}
+#goody .gcard.hide{opacity:0}
+/* checklist sticky note */
+#goody .gnote{position:absolute;right:22px;top:76px;width:200px;padding:16px 16px 14px;background:linear-gradient(180deg,#ffe98a,#ffdf66);transform:rotate(2.5deg);box-shadow:0 2px 3px rgba(0,0,0,.15),0 14px 22px rgba(40,16,0,.25);font:600 21px/1.08 Caveat,cursive;color:#3a2a10;z-index:450;transition:opacity .4s}
+#goody .gnote b{display:block;font-size:25px;margin-bottom:6px}
+#goody .gnote ul{list-style:none;margin:0;padding:0}
+#goody .gnote li{position:relative;padding-left:20px;opacity:.85}
+#goody .gnote li:before{content:"";position:absolute;left:2px;top:5px;width:11px;height:11px;border:2px solid #6b5620;border-radius:2px}
+#goody .gnote li.on{text-decoration:line-through;opacity:.55}
+#goody .gnote li.on:before{content:"✓";border-color:transparent;font:700 17px/9px Inter,sans-serif;color:#1f8a5e}
+#goody .gnote .gct{margin-top:8px;font-size:22px}
+#goody .gnote.closed{opacity:0;pointer-events:none}
+#goody .gstamp{position:absolute;left:50%;top:22%;transform:translate(-50%,-50%) rotate(-10deg) scale(2.6);opacity:0;border:5px solid #e2367a;color:#e2367a;border-radius:10px;padding:8px 20px;font:800 34px/1 Outfit,sans-serif;letter-spacing:.06em;text-transform:uppercase;z-index:880;pointer-events:none;transition:transform .35s cubic-bezier(.2,1.6,.4,1),opacity .2s;background:rgba(251,248,242,.25)}
+#goody .gstamp.on{transform:translate(-50%,-50%) rotate(-10deg) scale(1);opacity:.92}
+/* close look */
+#goody .gzoom{position:absolute;inset:0;z-index:950;display:grid;place-items:center;background:rgba(25,12,3,.55);cursor:zoom-out;animation:gzin .2s ease}
+#goody .gzoom[hidden]{display:none}
+#goody .gbig{position:relative;width:min(400px,72vw,calc((100% - 170px) * .7));padding:12px 12px 0;background:#fbf8f2;border-radius:4px;box-shadow:0 30px 60px rgba(0,0,0,.45);animation:gpop .45s cubic-bezier(.2,1.4,.4,1);transform:rotate(var(--zr,-2deg))}
+#goody .gbig img{display:block;width:100%;aspect-ratio:928/1152;object-fit:cover}
+#goody .gbig b{display:block;font:600 32px/1 Caveat,cursive;color:#2b1a0c;padding:10px 4px 2px;text-align:center}
+#goody .gbig p{margin:0;font:600 22px/1.15 Caveat,cursive;color:#6a4a2c;padding:2px 10px 14px;text-align:center}
+#goody .gzn{position:absolute;top:50%;width:46px;height:46px;margin-top:-23px;border-radius:50%;border:0;background:rgba(251,248,242,.9);color:#2b1a0c;font:600 26px/1 Inter,sans-serif;cursor:pointer;box-shadow:0 6px 14px rgba(0,0,0,.3)}
+#goody .gzn.l{left:22px}#goody .gzn.r{right:22px}
+@keyframes gzin{from{opacity:0}}
+@keyframes gpop{from{transform:scale(.55) rotate(-14deg);opacity:0}}
+@media(max-width:700px){#goody .gdesk{height:100%}#goody .gtop h2{font-size:34px}#goody .gnote{top:auto;bottom:14px;right:14px;width:auto;padding:10px 14px}#goody .gnote ul,#goody .gnote b{display:none}#goody .gnote .gct{margin:0}#goody .gzn{display:none}#goody .gbox.park{left:26%;top:calc(100% - 92px);transform:scale(.42) rotate(-8deg)}#goody .gbox.park:hover{transform:scale(.44) rotate(-6deg)}#goody .gbox .gagain{font-size:44px;top:-48px}#goody .gcard span{font-size:15px;padding:5px 2px 6px}}
 @keyframes gfade{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:none}}
 @keyframes hsp{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.5);opacity:0}}
 /* moments */
@@ -313,11 +362,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 <div id="chat" class="ov hidden"><div class="ch panel" role="dialog" aria-label="Order"><div class="chh"><i id="chav"></i><div><b id="chn"></b><span id="chr"></span></div><button class="chx" id="chx" aria-label="Close">×</button></div><div class="chl" id="chl" aria-live="polite"></div><div class="cho" id="cho"></div></div></div>
 <div id="finale" class="hidden" role="dialog" aria-label="DesignUp 2026 wrap-up"></div>
 <div id="partyov" class="ov hidden"><div class="pt panel" role="dialog" aria-label="After party"><small>DesignUp 2026 · That’s a wrap</small><h2>Two days. Sixteen talks. One party.</h2><p>You made it through every session. Everyone is heading to the terrace for the after party: a DJ set, dinner, a mocktail bar and time to meet the people behind the talks. Grab a drink, take a seat at the long table and swap cards with someone new.</p><div class="ptb"><button class="cta" id="ptgo">Take me to the party</button><button class="cta x" data-close style="background:#2b2e36">Later</button></div></div></div>
-<div id="goody" class="ov hidden"><div class="gk panel" role="dialog" aria-label="Your goodies">
- <header class="ghd"><div><small>DesignUp 2026 · Delegate kit</small><h2>Your goodies</h2></div><button class="x kc" data-close>Esc</button></header>
- <div class="gst"><div class="gstage" id="gstage"></div><button class="gnav l" id="gpv" aria-label="Previous goodie">‹</button><button class="gnav r" id="gnx" aria-label="Next goodie">›</button></div>
- <div class="gcap" id="gcap2"></div>
- <div class="gthumbs" id="gl1"></div></div></div>
+<div id="goody" class="ov hidden"><div class="gdesk" role="dialog" aria-label="Your DesignUp kit">
+ <div class="gtop"><div><small>DesignUp 2026 · Delegate kit</small><h2>Your DesignUp kit</h2></div><button class="gx" data-close>Esc</button></div>
+ <div class="gtable" id="gtable"><button class="gbox" id="gbox" aria-label="Open your kit"><span class="gb"></span><span class="gl"><i>DesignUp Decade</i></span><em>Tap to open</em><span class="gagain">Toss them again</span></button></div>
+ <div class="gnote closed" id="gnote"><b>Have a closer look</b><ul id="gnl"></ul><div class="gct" id="gct"></div></div>
+ <div class="gstamp" id="gstamp">Kit complete</div>
+ <div class="gzoom" id="gzoom" hidden><button class="gzn l" id="gzp" aria-label="Previous goodie">‹</button><figure class="gbig" id="gbig"></figure><button class="gzn r" id="gzx" aria-label="Next goodie">›</button></div>
+</div></div>
 <div id="gal" class="ov hidden"><div class="gbox" role="dialog" aria-label="Moments from DesignUp 2026"><div class="gstack"><figure class="gpol" id="gpol"><img id="gimg" alt=""><figcaption><b id="gcap"></b></figcaption></figure></div><div class="gbar"><button class="nb" id="gprev" aria-label="Previous photo">◀</button><span id="gcount"></span><button class="nb" id="gnext" aria-label="Next photo">▶</button><button class="cta x" data-close style="background:#2b2e36">Back to the lobby</button></div></div></div>
 <div id="netov" class="ov hidden"><div class="sheet panel" role="dialog" aria-label="Your network"><header><h2>Your network</h2><button class="x kc" data-close>Esc</button></header><div id="netgrid"></div></div></div>
 <div id="rideov" class="ov hidden"><div class="sheet panel" role="dialog" aria-label="Ride home" style="width:min(520px,100%)"><header><h2>Ride home</h2><button class="x kc" data-close>Esc</button></header><p class="rsub">Thanks for coming. How are you getting back?</p><div id="ridelist"></div></div></div>
@@ -1243,7 +1294,7 @@ const zoneAt=(x,z)=>ROOMS.find(r=>x>r.x0&&x<r.x1&&z>r.z0&&z<r.z1)||((x>=LOBBY.x0
 const keys={};let yaw=0,camDist=9,mode='landing',path=[],onArrive=null,walkLabel='',stuck=0,lastD=0,cur=null;
 addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,select,textarea'))return;const k=e.key.toLowerCase();
  if(!$('#photo').classList.contains('hidden')){if(k==='escape'||k==='enter')closeOv();return}
- if(!$('#goody').classList.contains('hidden')){if(k==='escape')closeOv();else if(k==='arrowright'){e.preventDefault();gPick(gSel+1)}else if(k==='arrowleft'){e.preventDefault();gPick(gSel-1)}return}
+ if(!$('#goody').classList.contains('hidden')){const zo=!$('#gzoom').hidden;if(k==='escape'){if(zo)gUnzoom();else closeOv()}else if(zo&&k==='arrowright'){e.preventDefault();gZoom(gZi+1)}else if(zo&&k==='arrowleft'){e.preventDefault();gZoom(gZi-1)}return}
  if(!$('#chat').classList.contains('hidden')){if(k==='escape')closeOv();else if(/^[1-5]$/.test(k)){e.preventDefault();chatPick(+k-1)}return}
  if(mode==='finale'){if(k==='escape')endFinale();return}
  if(!$('#partyov').classList.contains('hidden')){if(k==='escape')closeOv();else if(k==='enter')goParty();return}
@@ -1327,12 +1378,48 @@ function chatPick(i){const mn=MENUS[chatK];if(!mn||chatBusy||!$('#cho').children
 $('#chx').onclick=()=>closeOv();
 /* goodies: unpack each item from the photos */
 const GIT=[['box','The kraft kit sleeve'],['mug','DesignUp stone mug'],['cup','D-logo cup'],['tag','DesignUp luggage tag'],['stk','DesignUp sticker sheet'],['fstk','figr sticker sheet'],['xmark','Crossroads sticker'],['pin','figr.design pin'],['rsk','Rubrik sticker sheet'],['ticket','figr lucky draw card']].map(([id,nm])=>({id,nm,src:'photos/goodies/'+id+'.webp'}));
-let gSel=0;
-function gBuild(){$('#gl1').innerHTML=GIT.map((q,i)=>`<button data-i="${i}" aria-label="${q.nm}"><img src="${q.src}" alt=""></button>`).join('');document.querySelectorAll('#gl1 button').forEach(b=>b.onclick=()=>gPick(+b.dataset.i))}
-function gPick(i){gSel=(i+GIT.length)%GIT.length;const q=GIT[gSel],st=$('#gstage'),cp=$('#gcap2');st.innerHTML='';const im=document.createElement('img');im.src=q.src;im.alt=q.nm;st.append(im);
- cp.innerHTML='';const b=document.createElement('b');b.textContent=q.nm;const sp=document.createElement('span');sp.textContent=(gSel+1)+' of '+GIT.length;cp.append(b,sp);document.querySelectorAll('#gl1 button').forEach((x,k)=>x.classList.toggle('on',k===gSel))}
-$('#gpv').onclick=()=>gPick(gSel-1);$('#gnx').onclick=()=>gPick(gSel+1);
-function openGoody(){gBuild();gPick(gSel);$('#goody').classList.remove('hidden')}
+const GSHORT={box:'Kit sleeve',mug:'Stone mug',cup:'D-logo cup',tag:'Luggage tag',stk:'DesignUp stickers',fstk:'figr stickers',xmark:'Crossroads',pin:'figr pin',rsk:'Rubrik stickers',ticket:'Lucky draw card'};
+const GNOTE={box:'The sleeve it all came in. Too nice to throw away.',mug:'Speckled stoneware. Already your desk favourite.',cup:'For the third filter kaapi of the day.',tag:'So your bag finds its way home from the next conference.',stk:'Ten years of DesignUp on one sheet. Laptop lid, sorted.',fstk:'“Gogh for it” is going straight on the laptop.',xmark:'The Crossroads mark. Pick your path.',pin:'Clip it to your lanyard. Instant conversation starter.',rsk:'More stickers. You can never have too many.',ticket:'Scan it for the lucky draw. Fingers crossed.'};
+const gSeen=new Set(state.gSeen||[]);let gBuilt=false,gOpened=false,gZi=0,gCards=[];
+function gTable(){return $('#gtable').getBoundingClientRect()}
+function gSet(c,x,y,r,s){c.x=x;c.y=y;c.r=r;const e=c.el.style;e.setProperty('--x',x+'px');e.setProperty('--y',y+'px');e.setProperty('--r',r+'deg');if(s!==undefined)e.setProperty('--s',s);else e.removeProperty('--s')}
+function gNote(){$('#gnl').innerHTML='';GIT.forEach(q=>{const li=document.createElement('li');li.textContent=GSHORT[q.id];if(gSeen.has(q.id))li.className='on';$('#gnl').append(li)});
+ const n=gSeen.size;$('#gct').textContent=n>=GIT.length?'All ten. Nice haul!':n+' of '+GIT.length+' looked at';gCards.forEach(c=>c.el.classList.toggle('seen',gSeen.has(c.q.id)))}
+function gBuild(){if(gBuilt)return;gBuilt=true;const tb=$('#gtable');
+ gCards=GIT.map((q,i)=>{const el=document.createElement('button');el.className='gcard hide';el.setAttribute('aria-label',q.nm+'. Drag it around, or open it for a closer look');el.style.setProperty('--tr',(Math.random()*10-5)+'deg');
+  const im=document.createElement('img');im.src=q.src;im.alt='';im.draggable=false;const sp=document.createElement('span');sp.textContent=GSHORT[q.id];el.append(im,sp);tb.append(el);
+  const c={q,i,el,x:0,y:0,r:0};let st=null;
+  el.addEventListener('pointerdown',e=>{if(e.button)return;e.preventDefault();el.setPointerCapture(e.pointerId);st={px:e.clientX,py:e.clientY,x:c.x,y:c.y,mv:false};el.style.zIndex=++gZ});
+  el.addEventListener('pointermove',e=>{if(!st)return;const dx=e.clientX-st.px,dy=e.clientY-st.py;if(!st.mv&&Math.hypot(dx,dy)<6)return;if(!st.mv){st.mv=true;el.classList.add('drag')}
+   const R=gTable(),w=el.offsetWidth,h=el.offsetHeight;gSet(c,Math.max(-w*.3,Math.min(R.width-w*.7,st.x+dx)),Math.max(-h*.2,Math.min(R.height-h*.6,st.y+dy)),c.r*.6+Math.max(-8,Math.min(8,(e.movementX||0)*.8))*.4,1.07)});
+  const up=e=>{if(!st)return;const m=st.mv;st=null;el.classList.remove('drag');if(m){gSet(c,c.x,c.y,(Math.random()-.5)*18);SFX.tick()}else gZoom(i)};
+  el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();gZoom(i)}});
+  return c});
+ $('#gbox').onclick=()=>gBurst();
+ $('#gzoom').onclick=e=>{if(e.target.closest('.gzn'))return;gUnzoom()};$('#gzp').onclick=()=>gZoom(gZi-1);$('#gzx').onclick=()=>gZoom(gZi+1);gNote()}
+let gZ=10;
+/* spread the prints across the table, avoiding the note and the box corner */
+function gSpots(){const R=gTable(),W=R.width,H=R.height,narrow=W<700,cw=narrow?Math.max(84,Math.min(108,W/3.7)):Math.max(120,Math.min(170,W/7.4)),ch=(cw-14)*1152/928+38;
+ gCards.forEach(c=>c.el.style.setProperty('--cw',cw+'px'));
+ const cols=narrow?3:5,rows=Math.ceil(GIT.length/cols),x0=narrow?10:24,x1=W-(narrow?10:250),y0=narrow?92:96,y1=H-(narrow?150:40),cwid=(x1-x0)/cols,rh=(y1-y0)/rows,S=[];
+ for(let r=0;r<rows;r++)for(let k=0;k<cols;k++)S.push({x:x0+cwid*(k+.5)-cw/2+(Math.random()-.5)*cwid*.32,y:y0+rh*(r+.5)-ch/2+(Math.random()-.5)*rh*.22});
+ for(let k=S.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[S[k],S[j]]=[S[j],S[k]]}return S.slice(0,GIT.length)}
+function gBurst(){const bx=$('#gbox'),R=gTable(),B=bx.getBoundingClientRect(),cx=B.left-R.left+B.width/2,cy=B.top-R.top+B.height/2;
+ if(gOpened){/* toss again: sweep them back into the box, then out */gCards.forEach(c=>{c.el.style.transition='transform .35s ease-in,opacity .3s .1s';gSet(c,cx-c.el.offsetWidth/2,cy-c.el.offsetHeight/2,(Math.random()-.5)*60,.3);c.el.classList.add('hide')});SFX.rustle();setTimeout(()=>gSpill(cx,cy,true),420);return}
+ gOpened=true;bx.classList.add('open','shake');bx.setAttribute('aria-label','Toss the goodies again');SFX.rustle();setTimeout(()=>gSpill(cx,cy,false),380)}
+function gSpill(cx,cy,again){const bx=$('#gbox'),S=gSpots();bx.classList.remove('shake');
+ gCards.forEach(c=>{c.el.style.transition='none';gSet(c,cx-c.el.offsetWidth/2,cy-c.el.offsetHeight/2,(Math.random()-.5)*80,.25);c.el.classList.add('hide')});void $('#gtable').offsetWidth;
+ gCards.forEach((c,k)=>setTimeout(()=>{c.el.style.transition='';c.el.classList.remove('hide');c.el.style.zIndex=++gZ;gSet(c,S[k].x,S[k].y,(Math.random()-.5)*26);if(k%2===0)SFX.tick()},90*k+40));
+ setTimeout(()=>{bx.classList.add('park');$('#gnote').classList.remove('closed')},again?200:90*GIT.length+250)}
+function gZoom(i){gZi=(i+GIT.length)%GIT.length;const q=GIT[gZi],f=$('#gbig');f.innerHTML='';f.style.setProperty('--zr',((Math.random()-.5)*5)+'deg');f.style.animation='none';void f.offsetWidth;f.style.animation='';
+ const im=document.createElement('img');im.src=q.src;im.alt=q.nm;const b=document.createElement('b');b.textContent=q.nm;const p=document.createElement('p');p.textContent=GNOTE[q.id]||'';f.append(im,b,p);
+ $('#gzoom').hidden=false;SFX.flip();const was=gSeen.size;gSeen.add(q.id);if(gSeen.size!==was){state.gSeen=[...gSeen];save();gNote();if(gSeen.size===GIT.length)gDone()}}
+function gUnzoom(){$('#gzoom').hidden=true;const c=gCards[gZi];if(c)c.el.focus({preventScroll:true})}
+function gDone(){const s=$('#gstamp');setTimeout(()=>{s.classList.add('on');SFX.shutter()},500);setTimeout(()=>s.classList.remove('on'),3400)}
+function openGoody(){gBuild();$('#goody').classList.remove('hidden');$('#gzoom').hidden=true;
+ if(gOpened){/* keep the table as they left it, but re-fit if the window changed */const R=gTable();gCards.forEach(c=>{if(c.x>R.width-40||c.y>R.height-40){const S=gSpots();gSet(c,S[c.i].x,S[c.i].y,c.r)}})}
+ else setTimeout(()=>$('#gbox').focus({preventScroll:true}),60)}
 function collectGoodies(){me.rotation.y=Math.PI;yaw=0;if(!state.badge){toast('Print your badge first, then collect your goodies');return}
  SFX.rustle();const first=!state.goodies;state.goodies=true;save();me.userData.bag.visible=true;stopWalk();setPrompt(null);openGoody();if(first)toast('Goodies collected. Thanks for coming!')}
 let seatC=null;
