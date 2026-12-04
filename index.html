@@ -218,6 +218,17 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* goodies */
 #gpick{position:fixed;right:max(18px,var(--sr));bottom:calc(86px + var(--sb));width:232px;z-index:25;padding:10px;border-radius:14px;background:rgba(20,22,27,.9);border:1px solid var(--line);color:#fff;transform:translateX(calc(100% + 40px));transition:transform .5s cubic-bezier(.2,1.25,.4,1);pointer-events:none;box-shadow:0 14px 34px rgba(0,0,0,.35)}
 #gpick.on{transform:none}
+#kitov .kit{width:min(980px,100%);max-height:100%;overflow:auto;padding:22px 24px 20px}
+#kitov header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+#kitov small{color:var(--mute);font-size:12px}#kitov h2{margin:4px 0 4px}#kitov header p{margin:0;color:var(--mute);font-size:14px}
+#kitov .kitgrid{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:18px 0 16px}
+#kitov figure{flex:0 0 calc((100% - 60px)/6);margin:0;border-radius:12px;overflow:hidden;background:rgba(255,255,255,.04);border:1px solid var(--line);animation:kitin .5s cubic-bezier(.2,1.3,.4,1) both}
+#kitov figure img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+#kitov figcaption{padding:7px 9px 9px;font:600 12px/1.25 Inter,sans-serif;min-height:2.5em}
+@media(max-width:900px){#kitov figure{flex-basis:calc((100% - 36px)/4)}}
+#kitov .kitbar{display:flex;justify-content:flex-end}
+@keyframes kitin{from{opacity:0;transform:translateY(18px) scale(.9)}}
+@media(max-width:700px){#kitov .kit{padding:16px}#kitov .kitgrid{gap:8px}#kitov figure{flex-basis:calc((100% - 16px)/3)}#kitov figcaption{font-size:11px;padding:6px 7px 8px}}
 #gpick img{display:block;width:100%;aspect-ratio:1.15;object-fit:cover;border-radius:9px}
 #gpick b{display:block;font:700 21px/1.05 "Barlow Condensed",sans-serif;text-transform:uppercase;margin:10px 3px 4px}
 #gpick p{margin:0 3px;font:13px/1.4 Inter,sans-serif;color:var(--mute)}
@@ -303,6 +314,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <div id="chat" class="ov hidden"><div class="ch panel" role="dialog" aria-label="Order"><div class="chh"><i id="chav"></i><div><b id="chn"></b><span id="chr"></span></div><button class="chx" id="chx" aria-label="Close">×</button></div><div class="chl" id="chl" aria-live="polite"></div><div class="cho" id="cho"></div></div></div>
 <div id="finale" class="hidden" role="dialog" aria-label="DesignUp 2026 wrap-up"></div>
 <div id="partyov" class="ov hidden"><div class="pt panel" role="dialog" aria-label="After party"><small>DesignUp 2026 · That’s a wrap</small><h2>Two days. Sixteen talks. One party.</h2><p>You made it through every session. Everyone is heading to the terrace for the after party: a DJ set, dinner, a mocktail bar and time to meet the people behind the talks. Grab a drink, take a seat at the long table and swap cards with someone new.</p><div class="ptb"><button class="cta" id="ptgo">Take me to the party</button><button class="cta x" data-close style="background:#2b2e36">Later</button></div></div></div>
+<div id="kitov" class="ov hidden"><div class="kit panel" role="dialog" aria-label="Your DesignUp kit"><header><div><small>DesignUp 2026 · The Decade kit</small><h2>Your DesignUp kit</h2><p id="kitsub"></p></div><button class="x kc" data-close>Esc</button></header><div class="kitgrid" id="kitgrid"></div><div class="kitbar"><button class="cta" data-close>Back to the venue</button></div></div></div>
 <div id="gpick" aria-live="polite"><img id="gpimg" alt=""><b id="gpnm"></b><p id="gpnote"></p><div class="gdots" id="gpdots"></div></div>
 <div id="gal" class="ov hidden"><div class="gbox" role="dialog" aria-label="Moments from DesignUp 2026"><div class="gstack"><figure class="gpol" id="gpol"><img id="gimg" alt=""><figcaption><b id="gcap"></b></figcaption></figure></div><div class="gbar"><button class="nb" id="gprev" aria-label="Previous photo">◀</button><span id="gcount"></span><button class="nb" id="gnext" aria-label="Next photo">▶</button><button class="cta x" data-close style="background:#2b2e36">Back to the lobby</button></div></div></div>
 <div id="netov" class="ov hidden"><div class="sheet panel" role="dialog" aria-label="Your network"><header><h2>Your network</h2><button class="x kc" data-close>Esc</button></header><div id="netgrid"></div></div></div>
@@ -651,16 +663,28 @@ standee(6.75,-9.3,(x,W,H)=>{x.fillStyle='#14161b';x.fillRect(0,0,W,H);x.fillStyl
 [[-18.6,-8.6],[18.6,-8.6],[-18.6,8.6],[18.6,8.6],[-3,8.8],[3,8.8]].forEach(([x,z])=>{boxes.push({x0:x-.5,x1:x+.5,z0:z-.5,z1:z+.5});add(new THREE.CylinderGeometry(.45,.35,.8,12),M('#d8cfc0'),x,.4,z);add(new THREE.IcosahedronGeometry(.85,0),M('#3f7a4a',{flatShading:true}),x,1.5,z);add(new THREE.IcosahedronGeometry(.6,0),M('#4d8f57',{flatShading:true}),x+.3,2.1,z-.2)});
 [[-14,-1.6],[14,1.6]].forEach(([x,z],i)=>{boxes.push({x0:x-2,x1:x+2,z0:z-.75,z1:z+.75});const g=add(new THREE.BoxGeometry(4,.5,1.2),M('#7d2b3d'),x,.35,z);add(new THREE.BoxGeometry(4,.8,.3),M('#6a2433'),x,.75,z+(i?.5:-.5))});
 
+/* the black DesignUp tee: no photo, so draw one */
+let _tp;function teePrint(){if(_tp)return _tp;_tp=tex(256,128,(x,W,H)=>{x.clearRect(0,0,W,H);x.fillStyle='#f4f1ea';x.font='800 50px Outfit, sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('DesignUp',W/2-14,H/2);x.beginPath();x.arc(W/2+104,H/2+12,7,0,7);x.fill()});return _tp}
+function teePhoto(){const c=document.createElement('canvas');c.width=928;c.height=1152;const x=c.getContext('2d');
+ const g=x.createLinearGradient(0,0,928,1152);g.addColorStop(0,'#b98a55');g.addColorStop(1,'#8f6236');x.fillStyle=g;x.fillRect(0,0,928,1152);
+ for(let i=0;i<220;i++){x.strokeStyle=`rgba(${Math.random()<.7?'60,30,10':'255,220,170'},${.04+Math.random()*.08})`;x.lineWidth=.6+Math.random()*2;const y0=Math.random()*1152;x.beginPath();for(let X=-10;X<=940;X+=12){const Y=y0+Math.sin(X*.006+i)*6+Math.sin(X*.03+i*2)*1.5;X<0?x.moveTo(X,Y):x.lineTo(X,Y)}x.stroke()}
+ x.save();x.translate(464,590);x.rotate(-.05);x.shadowColor='rgba(20,8,0,.45)';x.shadowBlur=40;x.shadowOffsetY=18;x.fillStyle='#17181b';
+ x.beginPath();x.moveTo(-120,-330);x.quadraticCurveTo(0,-270,120,-330);x.lineTo(330,-250);x.lineTo(395,-80);x.lineTo(270,-30);x.lineTo(250,-110);x.lineTo(250,360);x.quadraticCurveTo(0,385,-250,360);x.lineTo(-250,-110);x.lineTo(-270,-30);x.lineTo(-395,-80);x.lineTo(-330,-250);x.closePath();x.fill();x.shadowColor='transparent';
+ x.strokeStyle='#26272c';x.lineWidth=14;x.beginPath();x.moveTo(-120,-326);x.quadraticCurveTo(0,-262,120,-326);x.stroke();
+ x.strokeStyle='rgba(255,255,255,.05)';x.lineWidth=3;[[-250,-110,-250,360],[250,-110,250,360]].forEach(([a,b,c2,d])=>{x.beginPath();x.moveTo(a,b);x.lineTo(c2,d);x.stroke()});
+ x.fillStyle='#f4f1ea';x.font='800 92px Outfit, sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('DesignUp',-18,-40);x.beginPath();x.arc(196,-14,12,0,7);x.fill();
+ x.font='600 26px Inter, sans-serif';x.fillStyle='rgba(244,241,234,.7)';x.fillText('THE DECADE EDITION · 2026',0,40);x.restore();
+ return c.toDataURL('image/jpeg',.88)}
 /* goodies table */
-const GOOD={x:3.6,z:15,w:2.4,d:.8};
+const GOOD={x:3.5,z:15,w:3.3,d:.8};
 add(new THREE.BoxGeometry(GOOD.w,.95,GOOD.d),M('#3b2a20'),GOOD.x,.475,GOOD.z);
 add(new THREE.BoxGeometry(GOOD.w+.15,.06,GOOD.d+.15),M('#d6b25e',{metalness:.3,roughness:.5}),GOOD.x,.98,GOOD.z);
 boxes.push({x0:GOOD.x-GOOD.w/2,x1:GOOD.x+GOOD.w/2,z0:GOOD.z-GOOD.d/2,z1:GOOD.z+GOOD.d/2},{x0:GOOD.x-GOOD.w/2-.3,x1:GOOD.x+GOOD.w/2+.3,z0:GOOD.z-1.35,z1:GOOD.z});
 /* the kit on display: totes, an open box, a stack of boxes */
 const KM=M('#9c9d99',{roughness:.95}),TB=M('#16171b',{roughness:.95});
-const TOTES=[];[[GOOD.x-.9,.1],[GOOD.x-.46,-.08]].forEach(([tx,ry])=>{const b=add(new THREE.BoxGeometry(.42,.46,.06),[TB,TB,TB,TB,new THREE.MeshStandardMaterial({map:photoTex('photos/a16.jpg',[.12,.42,.78,.5]),roughness:.95}),TB],tx,1.24,GOOD.z-.08);b.rotation.y=ry;
- const h=add(new THREE.TorusGeometry(.11,.016,6,14,Math.PI),TB,tx,1.47,GOOD.z-.08,false);h.rotation.y=ry;TOTES.push([b,h])});
-[0,1,2].forEach(k=>{const y=1.09+k*.165,b=add(new THREE.BoxGeometry(.46,.16,.34),KM,GOOD.x+0.85,y,GOOD.z-.2-(k%2)*.03);b.rotation.y=(k-1)*.07});
+const TOTES=[];[[-.13,.04],[.13,-.05]].forEach(([dx,ry],k)=>{const tx=GOOD.x-1.05+dx,tz=GOOD.z-.42+.08+k*.03,b=add(new THREE.BoxGeometry(.42,.46,.06),[TB,TB,TB,TB,new THREE.MeshStandardMaterial({map:photoTex('photos/a16.jpg',[.12,.42,.78,.5]),roughness:.95}),TB],tx,1.62,tz);b.rotation.z=ry;
+ const h=add(new THREE.TorusGeometry(.11,.016,6,14,Math.PI),TB,tx,1.85,tz,false);h.rotation.z=ry;TOTES.push([b,h])});add(new THREE.CylinderGeometry(.012,.012,.4,6),brassM,GOOD.x-1.05,2.0,GOOD.z-.3).rotation.x=Math.PI/2;
+[0,1].forEach(k=>{const y=1.09+k*.165,b=add(new THREE.BoxGeometry(.4,.16,.3),KM,GOOD.x+1.42,y,GOOD.z-.2-(k%2)*.03);b.rotation.y=(k-1)*.07});
 /* the ten goodies, laid out along the front of the counter: walk up and pick them up */
 const GTOP=1.01,GDS=[];
 {const gm=(c,o)=>M(c,Object.assign({roughness:.85},o||{})),flat=(w,h,src,cr)=>new THREE.Mesh(new THREE.PlaneGeometry(w,h).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({map:photoTex(src,cr),roughness:.8}));
@@ -674,9 +698,11 @@ const GTOP=1.01,GDS=[];
   rsk:g=>{const f=flat(.12,.16,'photos/goodies/rsk.webp',[.18,.2,.64,.6]);f.position.y=.003;g.add(f)},
   ticket:g=>{const f=flat(.2,.075,'photos/goodies/ticket.webp',[.05,.3,.9,.42]);f.position.y=.003;g.add(f)},
   xmark:g=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,.004,6),gm('#f2c94c'));c.position.y=.002;g.add(c);[0,1].forEach(k=>{const b=new THREE.Mesh(new THREE.BoxGeometry(k?.012:.06,.002,k?.06:.012),gm('#7a4fd6'));b.position.y=.005;g.add(b)})},
+  tee:g=>{const b=new THREE.Mesh(new THREE.BoxGeometry(.17,.035,.2),gm('#16171a',{roughness:.95}));b.position.y=.018;g.add(b);const c=new THREE.Mesh(new THREE.TorusGeometry(.03,.006,6,14,Math.PI),gm('#26272b'));c.rotation.x=-Math.PI/2;c.position.set(0,.037,-.08);g.add(c);const pr=new THREE.Mesh(new THREE.PlaneGeometry(.11,.05).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({map:teePrint(),transparent:true}));pr.position.set(0,.037,.01);g.add(pr)},
   pin:g=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(.032,.032,.009,20),gm('#18191c',{roughness:.4,metalness:.2}));c.position.y=.005;g.add(c);const s=new THREE.Mesh(new THREE.BoxGeometry(.035,.002,.008),gm('#b08cff'));s.position.y=.01;s.rotation.y=.5;g.add(s)}};
- ['box','mug','cup','tag','stk','fstk','xmark','pin','rsk','ticket'].forEach((id,k)=>{const g=new THREE.Group();B[id](g);const x=GOOD.x-1.04+k*.231,z=GOOD.z+.2+(k%2?-.05:.04);g.position.set(x,GTOP,z);g.rotation.y=(Math.random()-.5)*.6;g.scale.setScalar(id==='ticket'?1.15:1.6);g.traverse(o=>{if(o.isMesh)o.castShadow=true});scene.add(g);GDS.push({id,g,x,z,ry:g.rotation.y,got:false})})}
-const gRing=new THREE.Mesh(new THREE.RingGeometry(.12,.145,32).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:'#e2367a',transparent:true,opacity:.9,depthWrite:false}));gRing.visible=false;scene.add(gRing);
+ [['stk',-1.25,1],['fstk',-.75,1],['xmark',-.25,1],['pin',.25,1],['rsk',.75,1],['ticket',1.25,1],['box',-1.0,0],['tee',-.5,0],['mug',0,0],['cup',.5,0],['tag',1.0,0]].forEach(([id,dx,fr])=>{const g=new THREE.Group();B[id](g);const x=GOOD.x+dx,z=GOOD.z+(fr?.2:-.13);g.position.set(x,GTOP,z);g.rotation.y=id==='ticket'?Math.PI/2+(Math.random()-.5)*.3:(Math.random()-.5)*.5;g.scale.setScalar(GSC(id));g.traverse(o=>{if(o.isMesh)o.castShadow=true});scene.add(g);GDS.push({id,g,x,z,ry:g.rotation.y,got:false})})}
+function GSC(id){return id==='ticket'?1.7:id==='pin'||id==='xmark'?2.8:2.4}
+const gRing=new THREE.Mesh(new THREE.RingGeometry(.2,.235,36).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:'#e2367a',transparent:true,opacity:.9,depthWrite:false}));gRing.visible=false;scene.add(gRing);
 const gsign=tex(640,256,(x,W,H)=>{x.fillStyle='#16171b';x.fillRect(0,0,W,H);const cs=['#e2367a','#f06b3c','#f2c94c','#22b383','#5b8def'];cs.forEach((c,i)=>{x.fillStyle=c;x.fillRect(0,H-12*(5-i),W,6)});x.fillStyle='#fff';x.font='700 116px "Barlow Condensed", sans-serif';x.fillText('GOODIES',40,122);x.fillStyle='#c9c2b5';x.font='600 40px "Barlow Condensed", sans-serif';x.fillText('THE DESIGNUP DECADE KIT',44,180)});
 add(new THREE.BoxGeometry(2.2,.88,.08),[M('#222'),M('#222'),M('#222'),M('#222'),new THREE.MeshStandardMaterial({map:gsign,roughness:.6}),M('#222')],GOOD.x,2.62,GOOD.z-.42);
 [-1,1].forEach(o=>add(new THREE.CylinderGeometry(.03,.03,3.05,6),brassM,GOOD.x+o*1.05,1.53,GOOD.z-.42));
@@ -1238,6 +1264,7 @@ const zoneAt=(x,z)=>ROOMS.find(r=>x>r.x0&&x<r.x1&&z>r.z0&&z<r.z1)||((x>=LOBBY.x0
 const keys={};let yaw=0,camDist=9,mode='landing',path=[],onArrive=null,walkLabel='',stuck=0,lastD=0,cur=null;
 addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,select,textarea'))return;const k=e.key.toLowerCase();
  if(!$('#photo').classList.contains('hidden')){if(k==='escape'||k==='enter')closeOv();return}
+ if(!$('#kitov').classList.contains('hidden')){if(k==='escape'||k==='enter')closeOv();return}
  
  if(!$('#chat').classList.contains('hidden')){if(k==='escape')closeOv();else if(/^[1-5]$/.test(k)){e.preventDefault();chatPick(+k-1)}return}
  if(mode==='finale'){if(k==='escape')endFinale();return}
@@ -1322,12 +1349,12 @@ function chatPick(i){const mn=MENUS[chatK];if(!mn||chatBusy||!$('#cho').children
   chatT.push(setTimeout(()=>{if(!$('#chat').classList.contains('hidden'))closeOv()},i<mn.opts.length?2200:1200))})}
 $('#chx').onclick=()=>closeOv();
 /* goodies: unpack each item from the photos */
-const GIT=[['box','The kraft kit sleeve'],['mug','DesignUp stone mug'],['cup','D-logo cup'],['tag','DesignUp luggage tag'],['stk','DesignUp sticker sheet'],['fstk','figr sticker sheet'],['xmark','Crossroads sticker'],['pin','figr.design pin'],['rsk','Rubrik sticker sheet'],['ticket','figr lucky draw card']].map(([id,nm])=>({id,nm,src:'photos/goodies/'+id+'.webp'}));
-const GNOTE={box:'The sleeve it all came in. Too nice to throw away.',mug:'Speckled stoneware. Already your desk favourite.',cup:'For the third filter kaapi of the day.',tag:'So your bag finds its way home from the next conference.',stk:'Ten years of DesignUp on one sheet. Laptop lid, sorted.',fstk:'“Gogh for it” is going straight on the laptop.',xmark:'The Crossroads mark. Pick your path.',pin:'Clip it to your lanyard. Instant conversation starter.',rsk:'More stickers. You can never have too many.',ticket:'Scan it for the lucky draw. Fingers crossed.'};
-const GPN={box:'the kit sleeve',mug:'the stone mug',cup:'the D-logo cup',tag:'the luggage tag',stk:'the DesignUp stickers',fstk:'the figr stickers',xmark:'the Crossroads sticker',pin:'the figr pin',rsk:'the Rubrik stickers',ticket:'the lucky draw card'};
+const GIT=[['box','The kraft kit sleeve'],['tee','DesignUp black tee'],['mug','DesignUp stone mug'],['cup','D-logo cup'],['tag','DesignUp luggage tag'],['stk','DesignUp sticker sheet'],['fstk','figr sticker sheet'],['xmark','Crossroads sticker'],['pin','figr.design pin'],['rsk','Rubrik sticker sheet'],['ticket','figr lucky draw card']].map(([id,nm])=>({id,nm,src:id==='tee'?'':'photos/goodies/'+id+'.webp'}));{const tq=GIT.find(q=>q.id==='tee');document.fonts.ready.then(()=>{tq.src=teePhoto()});tq.src=teePhoto()}
+const GNOTE={tee:'Black, soft, DesignUp across the chest. Tomorrow’s outfit, sorted.',box:'The sleeve it all came in. Too nice to throw away.',mug:'Speckled stoneware. Already your desk favourite.',cup:'For the third filter kaapi of the day.',tag:'So your bag finds its way home from the next conference.',stk:'Ten years of DesignUp on one sheet. Laptop lid, sorted.',fstk:'“Gogh for it” is going straight on the laptop.',xmark:'The Crossroads mark. Pick your path.',pin:'Clip it to your lanyard. Instant conversation starter.',rsk:'More stickers. You can never have too many.',ticket:'Scan it for the lucky draw. Fingers crossed.'};
+const GPN={tee:'the black tee',box:'the kit sleeve',mug:'the stone mug',cup:'the D-logo cup',tag:'the luggage tag',stk:'the DesignUp stickers',fstk:'the figr stickers',xmark:'the Crossroads sticker',pin:'the figr pin',rsk:'the Rubrik stickers',ticket:'the lucky draw card'};
 const GFLY=[];let gpT=0;
 function goodSync(){const got=state.gTote||[];GDS.forEach(d=>{d.got=got.includes(d.id);d.g.visible=!d.got});if(state.goodies)TOTES[1].forEach(m=>m.visible=false)}
-function goodTarget(){const p=me.position;let b=null,bd=1.5;GDS.forEach(d=>{if(d.got)return;const dd=Math.abs(d.x-p.x)*1.4+Math.abs(d.z-p.z)*.5;if(dd<bd){bd=dd;b=d}});return b}
+function goodTarget(){const p=me.position;let b=null,bd=1.5;GDS.forEach(d=>{if(d.got)return;const dd=Math.abs(d.x-p.x)*1.6+Math.abs(d.z-p.z)*.3;if(dd<bd){bd=dd;b=d}});return b}
 function takeTote(){if(!state.badge){toast('Print your badge first, then pick up your kit');return}stopWalk();me.rotation.y=Math.PI;
  state.goodies=true;save();TOTES[1].forEach(m=>m.visible=false);me.userData.bag.visible=true;SFX.rustle();toast('Tote bag on your shoulder. Now pick your goodies')}
 function pickGood(d){if(!d||d.got)return;stopWalk();const u=me.userData;me.rotation.y=Math.atan2(d.x-me.position.x,d.z-me.position.z);u.pose='wave';setTimeout(()=>{if(u.pose==='wave')u.pose='stand'},500);
@@ -1335,14 +1362,17 @@ function pickGood(d){if(!d||d.got)return;stopWalk();const u=me.userData;me.rotat
  const q=GIT.find(x=>x.id===d.id),n=state.gTote.length;$('#gpimg').src=q.src;$('#gpimg').alt=q.nm;$('#gpnm').textContent=q.nm;$('#gpnote').textContent=GNOTE[d.id]||'';
  const dt=$('#gpdots');dt.innerHTML='';for(let k=0;k<GIT.length;k++){const e=document.createElement('i');if(k<n)e.className='on';dt.append(e)}const sp=document.createElement('span');sp.textContent=n+' of '+GIT.length;dt.append(sp);
  $('#gpick').classList.add('on');gpT=t+(n>=GIT.length?6:4.2);
- if(n>=GIT.length)setTimeout(()=>{toast('That’s the whole DesignUp kit in your tote!');SFX.popper&&SFX.popper()},700)}
+ if(n>=GIT.length)setTimeout(()=>{$('#gpick').classList.remove('on');gpT=0;openKit(true)},900)}
+function openKit(fresh){if(mode!=='walk')return;stopWalk();setPrompt(null);for(const q in keys)keys[q]=false;const g=$('#kitgrid');g.innerHTML='';
+ GIT.forEach((q,k)=>{const f=document.createElement('figure');f.style.animationDelay=(fresh?.15+k*.09:k*.03)+'s';const im=document.createElement('img');im.src=q.src;im.alt='';const c=document.createElement('figcaption');c.textContent=q.nm;f.append(im,c);g.append(f)});
+ $('#kitsub').textContent=fresh?'All '+GIT.length+' goodies are in your tote. Here’s the full haul.':'Everything in your tote.';$('#kitov').classList.remove('hidden');if(fresh){SFX.rustle();setTimeout(()=>SFX.popper&&SFX.popper(),GIT.length*90+250)}}
 function collectGoodies(){if(!state.goodies)return takeTote();pickGood(goodTarget())}
 function goodTick(dt){if(waveT&&t>waveT){waveT=0;if(me.userData.pose==='wave')me.userData.pose='stand'}const tg=goodTarget(),show=mode==='walk'&&state.goodies&&tg&&IN(AREA.goodies);gRing.visible=!!show;
  if(show){gRing.position.set(tg.x,GTOP+.004,tg.z);const k=1+Math.sin(t*5)*.08;gRing.scale.set(k,1,k);gRing.material.opacity=.6+.3*Math.sin(t*5)}
- GDS.forEach(d=>{if(!d.got)d.g.position.y=GTOP+(show&&d===tg?.025+Math.sin(t*4)*.01:0)});
+ GDS.forEach(d=>{if(!d.got)d.g.position.y=GTOP+(show&&d===tg?.04+Math.sin(t*4)*.015:0)});
  const bp=new THREE.Vector3();me.userData.bag.getWorldPosition(bp);
- for(let k=GFLY.length-1;k>=0;k--){const f=GFLY[k],a=Math.min(1,(t-f.t0)/.55),e=a*a*(3-2*a),g=f.d.g;g.position.lerpVectors(f.p0,bp,e);g.position.y+=Math.sin(a*Math.PI)*.45;g.rotation.y=f.r0+a*6;g.scale.setScalar((f.d.id==='ticket'?1.15:1.6)*(1-a*.6));
-  if(a>=1){g.visible=false;g.scale.setScalar(f.d.id==='ticket'?1.15:1.6);g.position.copy(f.p0);GFLY.splice(k,1);SFX.rustle()}}
+ for(let k=GFLY.length-1;k>=0;k--){const f=GFLY[k],a=Math.min(1,(t-f.t0)/.55),e=a*a*(3-2*a),g=f.d.g;g.position.lerpVectors(f.p0,bp,e);g.position.y+=Math.sin(a*Math.PI)*.45;g.rotation.y=f.r0+a*6;g.scale.setScalar(GSC(f.d.id)*(1-a*.7));
+  if(a>=1){g.visible=false;g.scale.setScalar(GSC(f.d.id));g.position.copy(f.p0);GFLY.splice(k,1);SFX.rustle()}}
  if(gpT&&t>gpT){gpT=0;$('#gpick').classList.remove('on')}}
 let seatC=null;
 function nearChair(p){let b=null,bd=1.1;chairs.forEach(c=>{if(c.taken)return;const d=Math.hypot(c.x-p.x,c.z-p.z)-(c.sy!==undefined?.5:0);if(d<bd){bd=d;b=c}});return b}
@@ -2045,7 +2075,7 @@ function frame(){requestAnimationFrame(frame);const dt=Math.min(clock.getDelta()
     else if(!snapping&&IN(AREA.booth)){const tm=teamReady();setPrompt(tm?'Team photo with Raj & Aastha':'Strike a pose',SPOTS.booth.col,()=>snap(tm))}
     else if(IN(AREA.coffee))setPrompt('Order tea or coffee',SPOTS.coffee.col,()=>grab('coffee'));
     else if(IN(AREA.lunch))setPrompt('Get lunch',SPOTS.lunch.col,()=>grab('lunch'));
-    else if(IN(AREA.goodies)){const g=goodTarget();if(!state.goodies)setPrompt('Grab a tote bag',SPOTS.goodies.col,takeTote);else if(g)setPrompt('Pick up '+GPN[g.id],SPOTS.goodies.col,()=>pickGood(g));else setPrompt('Your tote is full',SPOTS.goodies.col,()=>toast('You’ve got the whole kit. Enjoy!'))}
+    else if(IN(AREA.goodies)){const g=goodTarget();if(!state.goodies)setPrompt('Grab a tote bag',SPOTS.goodies.col,takeTote);else if(g)setPrompt('Pick up '+GPN[g.id],SPOTS.goodies.col,()=>pickGood(g));else setPrompt('See your whole kit',SPOTS.goodies.col,()=>openKit(false))}
     else if(Math.abs(MOM.x-p.x)<MOM.w/2&&MOM.z-p.z<2.4&&MOM.z-p.z>0)setPrompt('See the moments',SPOTS.moments.col,()=>openGal(0));
     else if(IN(AREA.desk))setPrompt(state.badge?'Update your badge':'Pick up your badge','#e2367a',openBadge);
     else{const h=hiTarget(p);if(h){const hu=who(h);if(hu.met&&!hu.got)setPrompt('Swap cards with '+hu.nm,'#0a66c2',()=>swapCard(h));else setPrompt((hu.gTo===me&&hu.gEnd>t?'Wave back at ':'Say hi to ')+hu.nm,'#e2367a',()=>sayHi(h))}else{const cc=cNear();if(cc)setPrompt('Chat with '+cc.nm,cc.col,()=>cChat(cc));else setPrompt(null)}}}}
