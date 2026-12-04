@@ -144,7 +144,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .sheet header{display:flex;align-items:center;gap:12px;padding:16px 18px 10px}
 .sheet header h2{margin:0;flex:1;font:700 26px/1 "Barlow Condensed",sans-serif;text-transform:uppercase}
 .x{border:0}
-.pol{width:min(88vw,440px);display:grid;gap:26px;justify-items:center}.pol .gstack{width:100%}.pol img{position:relative;z-index:1;display:block;width:100%;border-radius:3px;box-shadow:0 24px 60px rgba(0,0,0,.55);--r:-2deg;transform:rotate(var(--r));animation:pdrop .45s cubic-bezier(.2,.9,.3,1.2)}.polbar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.polbar a{text-decoration:none}
+.pol{width:min(88vw,440px);display:grid;gap:26px;justify-items:center}.pol .gstack{width:100%}.pol img{position:relative;z-index:1;display:block;width:100%;border-radius:3px;box-shadow:0 24px 60px rgba(0,0,0,.55);--r:-2deg;transform:rotate(var(--r));animation:pdrop .45s cubic-bezier(.2,.9,.3,1.2)}.pol.wide{width:min(92vw,640px)}.polbar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.polbar a{text-decoration:none}
 #flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:40}
 #fq{margin:0 18px;padding:11px 14px;border-radius:8px;border:1px solid var(--line);background:#0e1014;color:var(--ink);font:16px Inter,sans-serif}
 .chips{display:flex;gap:6px;flex-wrap:wrap;padding:10px 18px}
@@ -1075,7 +1075,7 @@ const dup=add(new THREE.PlaneGeometry(2.8,.7),new THREE.MeshStandardMaterial({ma
 add(new THREE.BoxGeometry(2.7,.06,.24),M('#141416'),BOOTH.x,.03,BZ-.4);
 boxes.push({x0:BOOTH.x-1.4,x1:BOOTH.x+1.4,z0:BZ-.55,z1:BZ-.25});
 const rug=add(new THREE.PlaneGeometry(BW,2.6).rotateX(-Math.PI/2),M('#1c1c20',{roughness:.95}),BOOTH.x,.008,BZ-1.2,false);
-/* tripod + camera */
+const bp0=scene.children.length;/* tripod + camera */
 [0,2.1,4.2].forEach(a=>{const l=add(new THREE.CylinderGeometry(.02,.02,1.5,6),M('#222'),BOOTH.x+Math.sin(a)*.22,.72,6.05+Math.cos(a)*.22);l.rotation.set(Math.cos(a)*-.15,0,Math.sin(a)*.15)});
 add(new THREE.BoxGeometry(.32,.22,.18),M('#17181c'),BOOTH.x,1.55,6.05);const lens=add(new THREE.CylinderGeometry(.075,.085,.16,14),M('#2b2e36'),BOOTH.x,1.55,6.2);lens.rotation.x=Math.PI/2;
 add(new THREE.BoxGeometry(.1,.05,.06),M('#e2367a'),BOOTH.x+.1,1.69,6.05);
@@ -1084,7 +1084,7 @@ boxes.push({x0:BOOTH.x-.3,x1:BOOTH.x+.3,z0:5.8,z1:6.3});
 add(new THREE.CylinderGeometry(.025,.025,1.7,6),M('#222'),BOOTH.x+1.8,.85,7);add(new THREE.CylinderGeometry(.25,.28,.04,12),M('#222'),BOOTH.x+1.8,.02,7);
 const rl=add(new THREE.TorusGeometry(.32,.045,10,32),new THREE.MeshStandardMaterial({color:'#fff',emissive:'#fff6e8',emissiveIntensity:1.2}),BOOTH.x+1.8,1.75,7,false);rl.rotation.y=Math.atan2(-1.8,BOOTH.z-7);
 const pl=new THREE.PointLight('#fff2e0',.55,7);pl.position.set(BOOTH.x+1.5,1.8,7.2);scene.add(pl);
-boxes.push({x0:BOOTH.x+1.55,x1:BOOTH.x+2.05,z0:6.75,z1:7.25});
+boxes.push({x0:BOOTH.x+1.55,x1:BOOTH.x+2.05,z0:6.75,z1:7.25});const BPROPS=scene.children.slice(bp0).filter(o=>o.isMesh);
 /* props crate */
 add(new THREE.BoxGeometry(.7,.45,.45),walnut,-12.3,.23,6.3);
 [['#d6b25e',-12.5],['#3d8af0',-12.3],['#22b383',-12.1]].forEach(([c,px],i)=>{const h=add(new THREE.CylinderGeometry(.07,.1,.22,10),M(c),px,.55,6.3+(i-1)*.08);h.rotation.z=(i-1)*.3});
@@ -1327,17 +1327,41 @@ let polTeam=false;function polName(){const n=(state.badge&&state.badge.name||'me
 $('#polsave').onclick=async()=>{if(!polBlob){toast('One moment, the photo is still developing');return}
  if(DL){try{await DL.save({filename:polName(),data:polBlob});toast('Photo saved')}catch(e){const c=e&&e.code;if(c==='rate_limited')toast('One moment, then try again');else if(c!=='declined'){toast('Saving isn’t available here');$('#polsave').classList.add('hidden')}}return}
  if(inClaude)return;const a=document.createElement('a'),u=URL.createObjectURL(polBlob);a.href=u;a.download=polName();document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('Photo saved')};
+/* team wall: everyone who takes the team photo is saved to a shared list (artifact db) and appears in later team photos */
+let WALL=[],wDB=null,wMe=null,wCan=true;const WCAP=29;
+const wHex=v=>typeof v==='string'&&/^#[0-9a-f]{6}$/i.test(v)?v:null;
+function wClean(d,id){if(!d||typeof d!=='object')return null;const l=d.look||{};const g=['m','w','n'].includes(l.g)?l.g:'n',hs=['short','long','bun','crop'].includes(l.hs)?l.hs:'short';
+ return{id,name:String(d.name||'').slice(0,24),at:+d.at||0,look:{g,hs,skin:wHex(l.skin)||'#c48d65',hair:wHex(l.hair)||'#1e1a18',pants:wHex(l.pants)||'#2b2e36',glasses:!!l.glasses,beard:!!l.beard}}}
+if(inClaude){try{Promise.all([claude.use('db'),claude.use('user')]).then(async([d,u])=>{if(!d)return;wDB=d;try{wMe=u?await u.id():null}catch(e){}try{const c=u&&await u.can('data.write');if(c===false)wCan=false}catch(e){}
+ d.collection('wall').onSnapshot(sn=>{const a=[];(sn.docs||sn).forEach(x=>{const r=wClean(typeof x.data==='function'?x.data():x.data,x.id);if(r)a.push(r)});a.sort((p,q)=>q.at-p.at);WALL=a},()=>{})}).catch(()=>{})}catch(e){}}
+const wOthers=()=>WALL.filter(w=>w.id!==wMe);
+async function wJoin(){if(!wDB||!wMe||!wCan||!state.badge)return;const l=state.badge.look||curLook;const doc={name:state.badge.name.trim().slice(0,24),at:Date.now(),look:{g:l.g,hs:l.hs,skin:l.skin,hair:l.hair,pants:l.pants,glasses:!!l.glasses,beard:!!l.beard}};
+ const sig=JSON.stringify([doc.name,doc.look]);if(state.wallSig===sig)return;try{await wDB.doc('wall/'+wMe).set(doc);const fresh=!state.wallSig;state.wallSig=sig;save();if(fresh)setTimeout(()=>toast('You’re on the Multiplier team wall. Teammates who take the photo after you will see you in it.'),2600)}catch(e){const c=e&&e.code;if(c!=='unavailable'&&c!=='resource_exhausted')wCan=false}}
+let wTmp=[];
+function wStage(){const o=wOthers().slice(0,WCAP);if(!o.length)return 0;const SP=.56,rows=[[],[],[]];
+ o.forEach((w,i)=>{const r=i<8?1:i<18?2:0;rows[r].push(w)}); const put=(w,x,z,y,sit)=>{const p=person(lookOpts(w.look));p.position.set(x,y,z);p.rotation.y=Math.PI;p.userData.pose=sit?'sit':(rnd()<.35?'wave':'stand');p.userData.hy=0;pose(p,t,false);scene.add(p);wTmp.push(p)};
+ const mat=M('#141416');const box=(w,h,d,x,y,z)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);scene.add(m);wTmp.push(m)};
+ let hw=1.2;BPROPS.forEach(o=>o.visible=false);
+ /* middle row: beside you, Raj and Aastha */
+ rows[1].forEach((w,i)=>{const s=i%2?1:-1,k=Math.floor(i/2)+1;put(w,BOOTH.x+s*(.64+k*SP),BOOTH.z,0,false);hw=Math.max(hw,.64+k*SP+.4)});
+ /* back row on a riser */
+ if(rows[2].length){const n=rows[2].length,wd=n*SP;box(wd+.3,.66,.5,BOOTH.x,.33,BZ-.3);rows[2].forEach((w,i)=>put(w,BOOTH.x-(n-1)*SP/2+i*SP,BZ-.3,.66,false));hw=Math.max(hw,wd/2+.4);dup.visible=false}
+ /* front row seated on a bench */
+ if(rows[0].length){const n=rows[0].length,wd=n*SP;box(wd+.4,.04,.7,BOOTH.x,.02,BOOTH.z-.78);rows[0].forEach((w,i)=>put(w,BOOTH.x-(n-1)*SP/2+i*SP,BOOTH.z-.7,-.5,true));hw=Math.max(hw,wd/2+.4)}
+ const cz=BOOTH.z-Math.max(3.6,hw/.4)-1;scene.children.forEach(o=>{if(o.userData&&o.userData.legs&&o.visible&&o!==me&&!COMP.some(c=>c.n===o)&&!wTmp.includes(o)&&Math.abs(o.position.x-BOOTH.x)<hw*1.6+1.5&&o.position.z>cz&&o.position.z<BZ+.2){o.visible=false;wHid.push(o)}});
+ return hw}
+let wHid=[];function wClear(){wHid.forEach(o=>o.visible=true);wHid=[];wTmp.forEach(o=>{scene.remove(o);if(o.isMesh)o.geometry.dispose()});wTmp=[];dup.visible=true;BPROPS.forEach(o=>o.visible=true)}
 function snap(team){if(snapping)return;snapping=true;team=team===true;const u=me.userData;stopWalk();setPrompt(null);me.position.set(BOOTH.x,0,BOOTH.z);me.rotation.y=Math.PI;yaw=Math.PI;u.pose='wave';
  if(team)teamPose();toast(team?'Squeeze in, team! 3 · 2 · 1 · smile!':'3 · 2 · 1 · smile!');[0,300,600].forEach(ms=>setTimeout(SFX.tick,ms));
- setTimeout(async()=>{try{await document.fonts.load('600 64px Caveat')}catch(e){}const fl=$('#flash');ring.visible=false;const fv0=cam.fov,nr0=cam.near;cam.fov=40;cam.near=1;cam.updateProjectionMatrix();cam.position.set(BOOTH.x,1.45,5.3);cam.lookAt(BOOTH.x,1.3,BOOTH.z);cam.updateMatrixWorld();ren.render(scene,cam);cam.fov=fv0;cam.near=nr0;cam.updateProjectionMatrix();
-  const w=cv.width,h=cv.height,sq=Math.min(w,h),c=document.createElement('canvas');c.width=900;c.height=1080;const x=c.getContext('2d');
-  x.fillStyle='#fbf8f2';x.fillRect(0,0,900,1080);x.drawImage(cv,(w-sq)/2,(h-sq)/2,sq,sq,40,40,820,820);x.strokeStyle='rgba(0,0,0,.08)';x.strokeRect(40.5,40.5,819,819);
-  x.fillStyle='#2b2522';x.font='600 64px Caveat, cursive';polTeam=team;if(team){const fn=state.badge&&state.badge.name?state.badge.name.trim():'';x.fillText('Team Multiplier at DesignUp 2026',52,958,690);x.font='500 25px Inter, sans-serif';x.fillStyle='#6b625a';x.fillText((fn?fn+', ':'')+'Raj and Aastha · Representing Multiplier · Bengaluru',54,1012,700);
-   x.save();x.translate(782,918);x.scale(2.1,2.1);x.fillStyle='#F76918';x.fill(new Path2D(MXMARK));x.restore();teamShot()}
+ setTimeout(async()=>{try{await document.fonts.load('600 64px Caveat')}catch(e){}const fl=$('#flash');ring.visible=false;const fv0=cam.fov,nr0=cam.near;const hw=team?wStage():0,cw=cv.width,ch=cv.height,csw=Math.min(cw,ch*1.6),cd=hw?Math.max(3.6,hw/(.364*csw/ch)*.96):3.25;cam.fov=40;cam.near=1;cam.updateProjectionMatrix();cam.position.set(BOOTH.x,hw?2.9:1.45,BOOTH.z-cd);cam.lookAt(BOOTH.x,hw?1.12:1.3,BOOTH.z);cam.updateMatrixWorld();ren.render(scene,cam);if(hw)wClear();cam.fov=fv0;cam.near=nr0;cam.updateProjectionMatrix();
+  const w=cv.width,h=cv.height,sq=Math.min(w,h),c=document.createElement('canvas'),WD=!!hw,PW=WD?1200:900,IH=WD?700:820,PY=IH-820;c.width=PW;c.height=WD?960:1080;const x=c.getContext('2d');
+  x.fillStyle='#fbf8f2';x.fillRect(0,0,PW,c.height);if(WD){const sh=csw/1.6;x.drawImage(cv,(w-csw)/2,(h-sh)/2,csw,sh,40,40,1120,700)}else x.drawImage(cv,(w-sq)/2,(h-sq)/2,sq,sq,40,40,820,820);x.strokeStyle='rgba(0,0,0,.08)';x.strokeRect(40.5,40.5,PW-81,IH-1);
+  x.fillStyle='#2b2522';x.font='600 64px Caveat, cursive';polTeam=team;if(team){const fn=state.badge&&state.badge.name?state.badge.name.trim():'';x.fillText('Team Multiplier at DesignUp 2026',52,958+PY,690);x.font='500 25px Inter, sans-serif';x.fillStyle='#6b625a';const wn=hw?wOthers().length:0;x.fillText(wn?(fn?fn+', ':'You, ')+'Raj, Aastha and '+wn+' teammate'+(wn>1?'s':'')+' · Representing Multiplier':(fn?fn+', ':'')+'Raj and Aastha · Representing Multiplier · Bengaluru',54,1012+PY,WD?960:700);
+   x.save();x.translate(PW-118,918+PY);x.scale(2.1,2.1);x.fillStyle='#F76918';x.fill(new Path2D(MXMARK));x.restore();teamShot()}
   else x.fillText(state.badge?state.badge.name+' at DesignUp':'Me at DesignUp',52,975);
   const url=c.toDataURL('image/jpeg',.9);ring.visible=true;
   SFX.shutter();fl.style.transition='none';fl.style.opacity=1;requestAnimationFrame(()=>{fl.style.transition='opacity .6s';fl.style.opacity=0});
-  const pi=$('#polimg');pi.style.animation='none';void pi.offsetWidth;pi.style.animation='';pi.src=url;polBlob=null;c.toBlob(b=>{polBlob=b},'image/jpeg',.92);setTimeout(()=>{$('#photo').classList.remove('hidden');snapping=false},350)},900)}
+  $('#photo .pol').classList.toggle('wide',WD);const pi=$('#polimg');pi.style.animation='none';void pi.offsetWidth;pi.style.animation='';pi.src=url;polBlob=null;c.toBlob(b=>{polBlob=b},'image/jpeg',.92);setTimeout(()=>{$('#photo').classList.remove('hidden');snapping=false},350)},900)}
 function grab(k){if(k==='coffee'||k==='lunch'||k==='bar')return order(k);if(k==='booth')return snap();if(k==='moments')return openGal(0);if(k==='goodies')return collectGoodies();const u=me.userData;me.rotation.y=SPOTS[k].ry;yaw=SPOTS[k].ry+Math.PI;u.carry=k==='coffee'?'cup':'plate';u.cup.visible=u.carry==='cup';u.plate.visible=u.carry==='plate';
  toast(k==='coffee'?pick(['Filter kaapi, strong and sweet','Masala chai, extra ginger','Cappuccino to go','Lemongrass tea, nice and calm']):'Bisi bele bath and curd rice. Walk up to a free chair and press E to sit.')}
 const MENUS={
@@ -1980,7 +2004,7 @@ function callTeam(){if(teamReady())return snap(true);if(cOnWay()){toast('They’
  const near=cDist(RAJ)<14;if(near)cSay(RAJ,'Group photo? Coming!');toast(near?'Raj and Aastha are coming over for the group photo':'Raj and Aastha are on their way to the booth. Press P for a solo photo while you wait')}
 function teamReady(){return COMP.every(c=>c.st==='own'&&c.act&&c.act.k==='photo'&&c.act.arr&&Math.hypot(c.n.position.x-BOOTH.x,c.n.position.z-BOOTH.z)<3)}
 function teamPose(){COMP.forEach(c=>{cStand(c);cDrop(c);c.path=[];c.vx=c.vz=0;c.sat=false;c.n.position.set(BOOTH.x+(c===RAJ?-.64:.64),0,BOOTH.z+.04);c.n.rotation.y=Math.PI;c.u.pose='wave';c.waveEnd=t+3;c.hold=t+7;c.greetT=t;if(c.act){c.act.until=t+9;c.act.shot=true}})}
-function teamShot(){cPhotoT=t+600;state.teamPhoto=(state.teamPhoto||0)+1;save();cQ(RAJ,t+1.6,'Sending this to the team channel right now.');cQ(AAS,t+4.4,'That one’s going on the Multiplier wall.')}
+function teamShot(){cPhotoT=t+600;state.teamPhoto=(state.teamPhoto||0)+1;save();wJoin();cQ(RAJ,t+1.6,'Sending this to the team channel right now.');cQ(AAS,t+4.4,'That one’s going on the Multiplier wall.')}
 function cSplit(){if(!COMP.some(c=>c.st==='walkin'))return;const n=nm1();
  COMP.forEach(c=>{if(c.st!=='walkin')return;c.st='own';c.path=[];c.act=null;c.hold=t+(c===RAJ?2.5:5)});
  if(mode==='walk'){cSay(RAJ,'Right, I’m off to catch a talk. See you around!');cQ(AAS,t+2.6,`Coffee for me. Find me if you need me${n?', '+n:''}!`)}}
@@ -2091,7 +2115,7 @@ function frame(){requestAnimationFrame(frame);const dt=Math.min(clock.getDelta()
     else if(partyOn&&p.x>44&&p.x<50&&p.z>-4.6&&p.z<1.4)setPrompt(me.userData.pose==='dance'?'Stop dancing':'Dance','#e2367a',()=>{const u=me.userData;if(u.pose==='dance')stopDance(me);else{me.rotation.y=Math.atan2(51.6-p.x,-1.6-p.z);setDance(me,'groove')}});
     else if(partyOn&&IN(AREA.bar))setPrompt(me.userData.carry==='cup'?'Another mocktail?':'Order a mocktail','#e2367a',()=>order('bar'));
     else if(nc)setPrompt(nc.sy!==undefined?'Sit on the couch':nc.party?'Grab this seat':'Sit down',nc.party?'#e2367a':SPOTS.lunch.col,()=>sitAt(nc));
-    else if(!snapping&&IN(AREA.booth)){const tm=teamReady();setPrompt(tm?'Take the Multiplier group photo':cOnWay()?'Raj & Aastha are on their way · P for a solo photo':'Call Raj & Aastha for a group photo',SPOTS.booth.col,tm?()=>snap(true):callTeam)}
+    else if(!snapping&&IN(AREA.booth)){const tm=teamReady();const wc=wOthers().length;setPrompt(tm?'Take the Multiplier group photo'+(wc?' · '+wc+' teammate'+(wc>1?'s':'')+' already in it':''):cOnWay()?'Raj & Aastha are on their way · P for a solo photo':'Call Raj & Aastha for a group photo',SPOTS.booth.col,tm?()=>snap(true):callTeam)}
     else if(IN(AREA.coffee))setPrompt('Order tea or coffee',SPOTS.coffee.col,()=>grab('coffee'));
     else if(IN(AREA.lunch))setPrompt('Get lunch',SPOTS.lunch.col,()=>grab('lunch'));
     else if(IN(AREA.goodies)){const g=goodTarget();if(!state.goodies)setPrompt('Grab a tote bag',SPOTS.goodies.col,takeTote);else if(g)setPrompt('Pick up '+GPN[g.id],SPOTS.goodies.col,()=>pickGood(g));else setPrompt('See your whole kit',SPOTS.goodies.col,()=>openKit(false))}
