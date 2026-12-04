@@ -117,6 +117,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .bub{position:absolute;left:0;top:0;transform:translate(-50%,-100%);max-width:230px;width:max-content;background:#fff;color:#14161b;border-radius:14px;padding:8px 12px;font:500 14px/1.3 Inter,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.25);pointer-events:none;transition:opacity .2s}
 .bub::after{content:'';position:absolute;left:50%;bottom:-7px;margin-left:-7px;border:7px solid transparent;border-bottom:0;border-top-color:#fff}
 .bub b{display:block;font:700 13px/1.1 "Barlow Condensed",sans-serif;text-transform:uppercase;color:var(--c,#e2367a);margin-bottom:2px}
+.ctag{position:absolute;left:0;top:0;font:700 11px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.05em;color:#fff;background:var(--c);padding:3px 6px 2px;border-radius:4px;pointer-events:none;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.3)}
 .bub.me{background:#14161b;color:#fff}.bub.me::after{border-top-color:#14161b}
 .lbl b{display:block;font:700 19px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;color:#fff}
 .lbl span{display:block;font-size:12px;color:#e9e6df}
@@ -669,7 +670,7 @@ ROOMS.forEach(r=>{
  const seats=[];for(let d=4.6;d<r.D-4.2;d+=1.25)for(let p=-(r.W/2-1.6);p<=r.W/2-1.6+1e-6;p+=1)if(Math.abs(p)>.8)seats.push(r.at(d,p));
  r.seatsN=seats.length;
  const dum=new THREE.Object3D(),seatM=new THREE.InstancedMesh(new THREE.BoxGeometry(.52,.1,.5),M('#2d2f36'),seats.length),backM=new THREE.InstancedMesh(new THREE.BoxGeometry(.52,.6,.08),M(r.col,{roughness:.9}),seats.length);
- const sitters=seats.filter(()=>rnd()<.42),sn=Math.max(1,sitters.length),IM=g=>new THREE.InstancedMesh(g,M('#fff'),sn);
+ const sitters=seats.filter(()=>rnd()<.42);r.free=seats.filter(q=>!sitters.includes(q));const sn=Math.max(1,sitters.length),IM=g=>new THREE.InstancedMesh(g,M('#fff'),sn);
  const bodyM=IM(new THREE.CylinderGeometry(.2,.225,.42,12)),shM=IM(new THREE.SphereGeometry(.2,12,8)),headM=IM(new THREE.SphereGeometry(.3,16,12)),hairM=IM(new THREE.SphereGeometry(.316,16,10,0,Math.PI*2,0,1.42));
  const fy=Math.atan2(r.dir.x,r.dir.z),ry=ns?0:Math.PI/2;
  seats.forEach((s,i)=>{dum.rotation.set(0,ry,0);dum.scale.set(1,1,1);dum.position.set(s.x,.48,s.z);dum.updateMatrix();seatM.setMatrixAt(i,dum.matrix);dum.position.set(s.x-r.dir.x*.24,.78,s.z-r.dir.z*.24);dum.updateMatrix();backM.setMatrixAt(i,dum.matrix)});
@@ -1297,7 +1298,7 @@ cv.addEventListener('pointerup',e=>{if(pd&&pd.moved<6&&mode==='walk'){const v=ne
 cv.addEventListener('wheel',e=>{camDist=Math.max(5,Math.min(15,camDist+e.deltaY*.01))},{passive:true});
 
 /* walking to places */
-function plan(tx,tz,troom){const p=me.position,z=zoneAt(p.x,p.z),pts=[];
+function plan(tx,tz,troom,fp0){const p=fp0||me.position,z=zoneAt(p.x,p.z),pts=[];
  if(z&&z!=='lobby'&&z!==troom){pts.push(z.inner,z.outer)}
  const dest=troom&&z!==troom?troom.outer:{x:tx,z:tz},from=pts.length?pts[pts.length-1]:{x:p.x,z:p.z},fc=from.x>20.2,dc=dest.x>20.2;
  const fp=inParty(from.x,from.z),dp=inParty(dest.x,dest.z);
@@ -1944,7 +1945,158 @@ function rideEnd(v){ARR.riding=false;ARR.rx=undefined;me.visible=false;const r=R
 $('#byeback').onclick=()=>{$('#byeov').classList.add('hidden');const u=me.userData;if(u.helm){u.head.remove(u.helm);u.helm=null}$('#enter').onclick()};
 $('#enter').onclick=()=>{mode='walk';$('#landing').classList.add('hidden');$('#hud').classList.remove('hidden');$('#labels').classList.remove('hidden');applyBadge();
  if(ARR.v){const o=ARR.v;o.st='idle';o.g.visible=false;Object.assign(o.box,{x0:1e4,x1:1e4});ARR.v=null}
- const v=launchVeh(rnd()<.6?'auto':'car',0,true);ARR.riding=true;ARR.ry=v.type==='auto'?.1:-.06;me.visible=v.type==='auto';ring.visible=false;me.userData.pose='sit';me.position.set(v.x-.6,ARR.ry,LZ);ARR.cool=9};
+ const v=launchVeh(rnd()<.6?'auto':'car',0,true);ARR.riding=true;ARR.ry=v.type==='auto'?.1:-.06;me.visible=v.type==='auto';ring.visible=false;me.userData.pose='sit';me.position.set(v.x-.6,ARR.ry,LZ);ARR.cool=9;compReset()};
+
+/* Raj and Aastha: teammates from Multiplier who come along, wander off now and then, and chat */
+const MXO='#F76918';
+const mxTex=tex(512,512,(x,W,H)=>{x.clearRect(0,0,W,H);const cx=W/2,cy=170,r=62;x.strokeStyle=MXO;x.lineWidth=46;x.lineCap='round';x.lineJoin='round';x.beginPath();
+ x.moveTo(cx-2*r,cy+100);x.lineTo(cx-2*r,cy);x.arc(cx-r,cy,r,Math.PI,0);x.lineTo(cx,cy+100);x.moveTo(cx,cy);x.arc(cx+r,cy,r,Math.PI,0);x.lineTo(cx+2*r,cy+100);x.stroke();
+ x.fillStyle=MXO;x.font='700 104px Outfit, Inter, sans-serif';x.textAlign='center';x.fillText('multiplier',cx,440,500)});
+const COMP=[],COMPN=[],TRAIL=[];
+function mkComp(nm,look,col){const n=person(look);n.userData.lan.color.set(MXO);const sx=look.fig==='w'?.9:look.fig==='m'?1.08:1;
+ const dm=new THREE.Mesh(new THREE.CylinderGeometry(.177,.177,.32,20,1,true,Math.PI-.88,1.76).translate(0,.92,0),new THREE.MeshStandardMaterial({map:mxTex,transparent:true,alphaTest:.35,roughness:.8}));dm.scale.set(sx,1,.78);n.userData.body.add(dm);
+ n.visible=false;scene.add(n);const mk=k=>{const d=document.createElement('div');d.className=k;d.style.display='none';d.style.setProperty('--c',col);$('#labels').appendChild(d);return d};
+ const c={n,u:n.userData,nm,col,bub:mk('bub cbub'),tag:mk('ctag'),st:'off',path:[],rt:0,stuck:0,lastD:0,sayEnd:0,q:[],sp:3.2,said:[]};c.tag.textContent=nm;COMP.push(c);COMPN.push(n);return c}
+const RAJ=mkComp('Raj',{fig:'m',style:'tee',shirt:'#ffffff',skin:'#b98059',hs:'short',hair:'#1e1a18',pants:'#2f3e5c',beard:'#1e1a18',glasses:true},'#F76918');
+const AAS=mkComp('Aastha',{fig:'w',style:'tee',shirt:'#ffffff',skin:'#d9a882',hs:'long',hair:'#2a1d16',pants:'#2b2e36'},'#4A59DF');
+const bubY=document.createElement('div');bubY.className='bub me';bubY.style.display='none';$('#labels').appendChild(bubY);
+let cMv=0,cLast={x:0,z:0},cRoom=null,cNext=0,yEnd=0;
+const nm1=()=>state.badge&&state.badge.name?state.badge.name.split(' ')[0]:'';
+const otherC=c=>c===RAJ?AAS:RAJ,cDist=c=>Math.hypot(c.n.position.x-me.position.x,c.n.position.z-me.position.z);
+function cSay(c,txt,dur){if(!txt)return;c.sayEnd=t+(dur||Math.max(3.4,Math.min(7.5,txt.length*.07)));c.bub.innerHTML='';const b=document.createElement('b');b.textContent=c.nm;c.bub.append(b,txt);c.said.push(txt);if(c.said.length>14)c.said.shift()}
+function cQ(c,at,txt){c.q.push({at,txt})}
+function yTxt(s){yEnd=t+2.6;bubY.innerHTML='<b style="color:#ff8fbf">You</b>';bubY.appendChild(document.createTextNode(s))}
+function fresh(c,L){L=L.filter(Boolean);const f=L.filter(s=>!c.said.includes(s)&&!otherC(c).said.includes(s));return pick(f.length?f:L)}
+function trailTick(){const p=me.position,l=TRAIL[TRAIL.length-1];if(!l||Math.hypot(p.x-l.x,p.z-l.z)>.3){TRAIL.push({x:p.x,z:p.z});if(TRAIL.length>80)TRAIL.shift()}}
+function trailAt(back){let acc=0,a=me.position;for(let i=TRAIL.length-1;i>=0;i--){const q=TRAIL[i],d=Math.hypot(q.x-a.x,q.z-a.z);if(d>1e-4&&acc+d>=back){const f=(back-acc)/d;return{x:a.x+(q.x-a.x)*f,z:a.z+(q.z-a.z)*f}}acc+=d;a=q}return null}
+function okPt(q,from){if(!zoneAt(q.x,q.z))return false;for(const b of boxes)if(q.x>b.x0-.42&&q.x<b.x1+.42&&q.z>b.z0-.42&&q.z<b.z1+.42)return false;return !from||!segHits(from,q)}
+function cGo(c,x,z){const tr=zoneAt(x,z);c.path=plan(x,z,tr&&tr!=='lobby'?tr:null,c.n.position);c.stuck=0}
+function cMove(c,dt){const n=c.n,P=n.position;if(!c.path.length)return false;const q=c.path[0],dx=q.x-P.x,dz=q.z-P.z,d=Math.hypot(dx,dz);
+ if(d<(c.path.length>1?.35:.14)){c.path.shift();c.stuck=0;c.tries=0;return c.path.length>0}
+ let vx=dx/d,vz=dz/d,ax=0,az=0;
+ for(const o of npcs.concat(COMPN,me.visible?[me]:[])){if(o===n||!o.visible||o.parent!==scene||o.position.y<-.1||(o!==me&&o.position.y>.3))continue;const ox=P.x-o.position.x,oz=P.z-o.position.z,od=Math.hypot(ox,oz);if(od<.85&&od>1e-3){const w=(.85-od)/.85;ax+=ox/od*w;az+=oz/od*w}}
+ vx+=ax*1.1;vz+=az*1.1;const vl=Math.hypot(vx,vz)||1;vx/=vl;vz/=vl;const stp=Math.min(c.sp*dt,d+.05);P.x+=vx*stp;P.z+=vz*stp;collide(P);
+ let dy=Math.atan2(vx,vz)-n.rotation.y;dy=Math.atan2(Math.sin(dy),Math.cos(dy));n.rotation.y+=dy*Math.min(1,dt*8);
+ c.stuck=Math.abs(c.lastD-d)<dt*.35?c.stuck+dt:0;c.lastD=d;
+ if(c.stuck>1.1){c.stuck=0;c.tries=(c.tries||0)+1;if(c.tries>2){c.tries=0;if(P.distanceTo(cam.position)>16){P.x=q.x;P.z=q.z;c.path.shift()}else{c.rt=0;c.path=[]}}else c.path.unshift({x:P.x-vz*.7,z:P.z+vx*.7})}
+ return true}
+function cFace(c,x,z,dt){const n=c.n;let dy=Math.atan2(x-n.position.x,z-n.position.z)-n.rotation.y;dy=Math.atan2(Math.sin(dy),Math.cos(dy));n.rotation.y+=dy*Math.min(1,dt*4)}
+function cStand(c){const P=c.n.position,u=c.u;if(c.seat){const s=c.seat;s.taken=false;if(c.sat)P.set(s.x+(s.ox||0)*(s.sy!==undefined?1.2:.6),0,s.z+(s.oz||0)*(s.sy!==undefined?1.2:.6));c.seat=null}
+ c.sat=false;c.rs=null;P.y=0;if(['sit','eat'].includes(u.pose))u.pose='stand';if(u.pose==='dance')stopDance(c.n);c.noSeat=false}
+function cDrop(c){const u=c.u;u.carry=null;u.cup.visible=u.plate.visible=false}
+/* what they say */
+function aboutRoom(r){if(!r)return '';if(r.id==='huddle')return pick([`Let’s not skip our own huddle in ${r.name}. The team wants to hear what we picked up.`,`We should end at the Multiplier Huddle and turn all this into things we actually try.`]);
+ const sp=pick(r.speakers),tk=(sp.slides||[]).filter(s=>s.h),s=tk.length?pick(tk):null;
+ if(state.visited.includes(r.id))return pick([s&&`Still thinking about “${s.h}” from ${sp.who}. We should try that at Multiplier.`,sp.q&&`“${sp.q}” — ${sp.who}. That one’s going on a sticky note.`,s&&`I wrote down “${s.h}”. Feels very us.`].filter(Boolean));
+ return pick([sp.talk&&`${r.name} has ${sp.who} on “${sp.talk}”. Heard it’s really good.`,s&&`Someone in the coffee queue said ${sp.who}’s big point is “${s.h}”. Want to check out ${r.name}?`,sp.q&&`Apparently ${sp.who} ${sp.who.includes('&')?'say':'says'} “${sp.q}”. That’s in ${r.name}.`,`${r.name} is the ${r.track} track. I really want to catch ${sp.who}.`].filter(Boolean))}
+const BRD=ROOMS.filter(r=>/Boardroom/.test(r.name));
+function ctxLine(c){const p=me.position,L=[];
+ if(!state.badge)return fresh(c,['Grab your badge at the desk first. We already have ours.','The registration queue moves fast, don’t worry.','We’ll wait right here. Go get your badge.']);
+ if(inParty(p.x,p.z))L.push('The after party! We earned this.','I’m not dancing. Okay, maybe one song.','Kokum cooler at the bar. Trust me.','Two days of talks and now a DJ. Perfect.');
+ else if(inCafe(p.x,p.z))L.push('The filter kaapi here is dangerously good.','Let’s grab a table together after lunch.','Bisi bele bath at lunch. I’ve been waiting all morning.','I’m on my second chai. It’s fine.');
+ else if(inCourt(p.x,p.z)||p.z>10)L.push('Can’t believe it’s the tenth DesignUp.','Look at that crowd already.','The welcome sign is very on brand.');
+ else L.push('Ten years of DesignUp. That’s wild.','I keep seeing people I only know from LinkedIn.','Let’s regroup at the coffee counter between talks.','So many teams from Bengaluru here.');
+ const nr=ROOMS.map(r=>[r,Math.hypot(r.outer.x-p.x,r.outer.z-p.z)]).sort((a,b)=>a[1]-b[1])[0];if(nr[1]<9)L.push(aboutRoom(nr[0]),aboutRoom(nr[0]));
+ L.push(aboutRoom(pick(BRD)),aboutRoom(pick(BRD)));
+ if(state.visited.length)L.push(aboutRoom(ROOMS.find(r=>r.id===pick(state.visited))));
+ if(!state.goodies)L.push('Have you picked up the goodies yet? The kit looks great.');
+ L.push('I’m keeping a doc of things to pilot back at Multiplier.','Let’s get a team photo at the booth before we leave.','Our design channel is getting a very long recap tonight.');
+ return fresh(c,L)}
+const DUO=[['R','Aastha, are you live-tweeting this?','Only the good bits. So, all of it.'],['A','Raj, you’ve said “we should try that” after every talk.','Because we should try all of it.'],['R','Should we split up and cover more talks?','Sometimes. But we compare notes at the huddle.'],['A','How many cards have you swapped so far?','Four. One was a speaker, so that counts double.'],['R','I’m taking the decision brief idea back to our team.','Only if we actually check back after 30 days.'],['A','Do you think the team back home is jealous yet?','Very. I keep posting photos in the channel.'],['R','Lunch plans?','Long table, near the window. Obviously.']];
+function cQA(c){const Q=[],todo=ROOMS.filter(r=>!state.visited.includes(r.id)&&r.id!=='huddle');
+ if(todo.length)Q.push(['What should we see next?',aboutRoom(pick(todo))]);else Q.push(['What now?',partyOn?'After party! The bar has kokum coolers.':'Every talk done. Let’s write up our notes at the huddle.']);
+ Q.push(['Heard anything about the boardroom talks?',aboutRoom(pick(BRD))]);
+ Q.push(['How are you finding it?',c===RAJ?pick(['Honestly? Best DesignUp yet. The talks are sharper this year.','My notes app is full. My brain is fuller.']):pick(['Loving it. So many ideas we can actually try.','It’s the corridor conversations for me.'])]);
+ if(state.visited.length){const r=ROOMS.find(q=>q.id===pick(state.visited));Q.push([`What did you think of ${r.name}?`,aboutRoom(r)])}
+ Q.push(['Coffee?',c===RAJ?'Always. Filter kaapi, no sugar.':'Chai for me. Strong, please.']);return pick(Q)}
+function cNear(){if(t-cMv<.7||t<yEnd||me.userData.seated)return null;let b=null,bd=2.2;COMP.forEach(c=>{if(c.st!=='with'||c.sat||t<c.sayEnd||c.q.length)return;const d=cDist(c);if(d<bd){bd=d;b=c}});return b}
+function cChat(c){const [q,a]=cQA(c);yTxt(q);cQ(c,t+2.3,a);me.rotation.y=Math.atan2(c.n.position.x-me.position.x,c.n.position.z-me.position.z);cNext=Math.max(cNext,t+18)}
+/* going off on their own */
+function cActs(c){const L=[],p=me.position,R=()=>rnd()-.5;
+ if(partyOn&&inParty(p.x,p.z)){L.push({x:41.6+rnd()*3,z:-6.9,face:Math.PI,carry:'mock',go:['Mocktail run. Want anything?','Getting a kokum cooler. Back in a sec.'],back:['Got the last kokum cooler. Don’t tell anyone.','Back. The bar queue is wild.']},
+  {x:45.4+rnd()*3,z:-3.4+rnd()*3.4,dance:true,go:['Okay, one song. Just one.','I’m going in. Join me on the floor!'],back:['That was three songs. My bad.','Okay, I danced. Proof I was here.']});return L}
+ L.push({x:SPOTS.coffee.x+R()*4,z:SPOTS.coffee.z+rnd()*.5,face:Math.PI,carry:'cup',go:['Getting a filter kaapi. Want one?','Coffee run. Back in five.','I need a chai. Back soon.'],back:['Back! The kaapi here is strong.','Got my chai. What did I miss?']},
+  {x:SPOTS.moments.x+R()*3.5,z:SPOTS.moments.z,face:SPOTS.moments.ry,go:['Checking out the photo wall. I think I’m in one.'],back:['Found an old DesignUp photo of us. Very different hair.','The moments wall is lovely. Go look later.']},
+  {x:SPOTS.booth.x+R()*1.5,z:SPOTS.booth.z,face:SPOTS.booth.ry,go:['Photo booth! I need a new profile picture.'],back:['Got the photo. I look tired but happy.']});
+ if(!c.kit)L.push({x:SPOTS.goodies.x+R()*1.5,z:SPOTS.goodies.z,face:SPOTS.goodies.ry,kit:true,go:['Collecting my goodies before they run out.'],back:['The tote is so good. And there are stickers!']});
+ if(p.x>18)L.push({x:32.3,z:SPOTS.lunch.z+R()*4,face:Math.PI/2,carry:'plate',go:['Getting a plate before the bisi bele bath runs out.'],back:['Saved you a gulab jamun. Kidding, I ate it.']});
+ ROOMS.filter(r=>r.id!=='huddle'&&!state.visited.includes(r.id)).forEach(r=>{const sp=pick(r.speakers);L.push({x:r.inner.x+r.perp.x*(rnd()<.5?-1.4:1.4),z:r.inner.z+r.perp.z*(rnd()<.5?-1.4:1.4),face:Math.atan2(r.dir.x,r.dir.z),room:r,go:[`Peeking into ${r.name}. I’ll report back.`],back:[`Just peeked into ${r.name}. ${sp.who} ${sp.who.includes('&')?'are':'is'} on “${sp.talk||r.title}”. Worth it.`]})});
+ const fr=npcs.filter(o=>{const u=o.userData,q=o.position;return o.visible&&o.parent===scene&&!u.route&&!u.stage&&!u.net&&q.y>-.1&&q.y<.2&&['stand','talk','cup'].includes(u.pose)&&Math.hypot(q.x-p.x,q.z-p.z)<16&&Math.hypot(q.x-p.x,q.z-p.z)>4});
+ if(fr.length){const o=pick(fr),a=rnd()*6.28;L.push({x:o.position.x+Math.sin(a)*.9,z:o.position.z+Math.cos(a)*.9,who:o,go:['Oh, I know them! Back in a minute.','That’s my old teammate. Two minutes.'],back:['Old teammate. They’re hiring, by the way.','Ran into someone from the Bengaluru design meetup.']})}
+ return L.filter(a=>okPt(a,null))}
+function cStartSolo(c,a,quiet){cStand(c);cDrop(c);c.st='solo';c.act=Object.assign({start:t+(quiet?0:1.3),arr:false},a);c.goLine=pick(a.go);if(!quiet)cSay(c,c.goLine);c.path=[]}
+function cSolo(c,dt){const a=c.act,u=c.u,n=c.n;
+ if(t<a.start){cFace(c,me.position.x,me.position.z,dt);return false}
+ if(!a.arr){if(!c.path.length&&!a.went){a.went=true;cGo(c,a.x,a.z)}if(c.path.length){c.sp=3.3;return cMove(c,dt)}
+  a.arr=true;a.until=t+26+rnd()*24;if(a.kit)c.kit=true;
+  if(a.carry==='cup'||a.carry==='mock'){setHeld(n,'drink',a.carry==='mock'?pick(MOCK):pick(CAFE));u.carry='cup'}else if(a.carry==='plate'){setHeld(n,'plate','plate');u.carry='plate'}
+  if(a.dance)setDance(n,pick(['groove','step','bhangra']))}
+ if(a.who&&a.who.parent===scene){cFace(c,a.who.position.x,a.who.position.z,dt);if(u.pose!=='dance')u.pose=Math.sin(t*.7+c.u.ph)>-.2?'talk':'stand'}else if(a.face!==undefined&&!a.dance){let dy=a.face-n.rotation.y;dy=Math.atan2(Math.sin(dy),Math.cos(dy));n.rotation.y+=dy*Math.min(1,dt*4)}
+ if(mode==='walk'&&cDist(c)<3.2){cBackNow(c,true)}else if(t>a.until)cBackNow(c,false);
+ return false}
+function cBackNow(c,met){if(c.u.pose==='dance')stopDance(c.n);if(c.u.pose==='talk')c.u.pose='stand';c.st='back';c.rt=0;c.path=[];
+ if(met){cSay(c,c.retLine||pick(['Oh hey! Perfect timing.','There you are. I was just heading back.']));c.retLine=null}else c.backLine=c.retLine||pick(c.act.back);c.retLine=null}
+function cBack(c,dt){if(mode!=='walk')return false;const d=cDist(c);
+ if(d<2.6){c.st='with';c.path=[];if(c.backLine){cSay(c,c.backLine);c.backLine=null}c.nextSolo=t+95+rnd()*80;c.act=null;return false}
+ if(t>c.rt){c.rt=t+1.2;const tg=d<8&&trailAt(1.6)||me.position;cGo(c,tg.x,tg.z)}c.sp=Math.min(6.2,3.3+d*.12);return cMove(c,dt)}
+/* staying with the player */
+function cSlot(c){const mp=me.position,ry=me.rotation.y,sd=c===RAJ?1:-1,o=otherC(c);
+ for(const a of [.85,1.45,2.3])for(const s of [sd,-sd]){const q={x:mp.x+Math.sin(ry+s*a)*1.45,z:mp.z+Math.cos(ry+s*a)*1.45};if(o.slot&&Math.hypot(o.slot.x-q.x,o.slot.z-q.z)<1)continue;if(okPt(q,mp))return q}return null}
+function cWith(c,dt,moving){const n=c.n,P=n.position,mp=me.position,u=c.u,o=otherC(c),d=cDist(c);
+ if(me.userData.seated&&seatC){
+  if(!c.seat&&!c.noSeat){const ch=chairs.filter(h=>!h.taken&&Math.hypot(h.x-seatC.x,h.z-seatC.z)<3.2).sort((a,b)=>Math.hypot(a.x-seatC.x,a.z-seatC.z)-Math.hypot(b.x-seatC.x,b.z-seatC.z))[0];
+   if(ch){ch.taken=true;c.seat=ch;cGo(c,ch.x+(ch.ox||0)*.6,ch.z+(ch.oz||0)*.6)}else c.noSeat=true}
+  if(c.seat&&!c.sat){if(c.path.length){c.sp=3;return cMove(c,dt)}c.sat=true;P.set(c.seat.x,c.seat.sy!==undefined?c.seat.sy:SITY,c.seat.z);n.rotation.y=c.seat.face;u.pose=u.carry==='plate'?'eat':'sit';return false}
+  if(c.sat)return false}
+ else if(c.seat||c.sat||c.noSeat)cStand(c);
+ if(!moving&&t>c.nextSolo&&o.st==='with'&&mode==='walk'&&!hi&&d<4.5&&me.userData.pose!=='dance'&&state.badge&&t>cNext-14){const L=cActs(c);if(L.length){cStartSolo(c,pick(L));return false}c.nextSolo=t+30}
+ const dancing=me.userData.pose==='dance'&&onFloor();if(!dancing&&u.pose==='dance')stopDance(c.n);
+ let tg=null;
+ if(moving||d>4.2){tg=trailAt(c===RAJ?1.4:2.3);if(!tg&&d>3)tg={x:mp.x,z:mp.z,me:1};c.slot=null}
+ else{if(!c.slot||t>c.slotT){c.slot=cSlot(c);c.slotT=t+4}tg=c.slot}
+ if(tg){const gd=Math.hypot(tg.x-P.x,tg.z-P.z);
+  if(gd>.45&&!(tg.me&&d<1.5)){const end=c.path[c.path.length-1];if(d>9){if(t>c.rt){c.rt=t+1;cGo(c,tg.x,tg.z)}}else if(!end||Math.hypot(end.x-tg.x,end.z-tg.z)>.4){if(!segHits(P,tg))c.path=[{x:tg.x,z:tg.z}];else if(t>c.rt){c.rt=t+1;cGo(c,tg.x,tg.z)}}}
+  else c.path=[];
+  c.sp=d>3?Math.min(7.6,3+(d-2.2)*1.7):Math.min(3.4,1.6+gd*1.4)}
+ const mv=cMove(c,dt);
+ if(!mv){if(dancing&&u.pose!=='dance'&&d<4)setDance(c.n,pick(['groove','step','hype']));
+  if(u.pose!=='dance'){const spk=t<o.sayEnd&&Math.hypot(o.n.position.x-P.x,o.n.position.z-P.z)<4;cFace(c,spk?o.n.position.x:mp.x,spk?o.n.position.z:mp.z,dt)}}
+ return mv}
+/* talks */
+function cEnterTalk(r){const msg=[],free=(r.free||[]).slice().sort((a,b)=>Math.hypot(a.x-r.seat.x,a.z-r.seat.z)-Math.hypot(b.x-r.seat.x,b.z-r.seat.z));let k=0,joined=0;
+ COMP.filter(c=>c.st==='with').forEach((c,i)=>{cStand(c);const join=r.id==='huddle'||rnd()<(i&&!joined?.85:.62);
+  if(join&&free[k]){const s=free[k++];joined++;c.st='talk';c.rs={x:s.x,z:s.z,face:Math.atan2(r.dir.x,r.dir.z)};c.path=plan(s.x,s.z,r,c.n.position);c.sp=3.4;msg.push(`${c.nm} grabs a seat near you`)}
+  else{const L=cActs(c).filter(a=>a.room!==r);if(L.length){cStartSolo(c,pick(L),true);msg.push(`${c.nm} is skipping this one: “${c.goLine}”`)}}});
+ if(msg.length)setTimeout(()=>toast(msg.join('. ')+(/[.!?”]$/.test(msg[msg.length-1])?'':'.')),600)}
+function cLeaveTalk(r){let said=false;COMP.forEach(c=>{if(c.st==='talk'){cStand(c);c.st='with';c.path=[];c.nextSolo=Math.max(c.nextSolo||0,t+45);if(!said){said=true;cQ(c,t+2.2,aboutRoom(r))}}
+ else if(c.st==='solo'||c.st==='back')c.retLine=pick([`How was ${r.name}? Tell me everything.`,`Was ${r.name} good? I want the notes.`])})}
+/* main tick */
+function compReset(){TRAIL.length=0;cRoom=null;COMP.forEach((c,i)=>{cStand(c);cDrop(c);c.st='wait';c.path=[];c.act=null;c.q=[];c.sayEnd=0;c.backLine=c.retLine=null;c.slot=null;c.n.position.set(2.3+i*.95,0,22.8-i*.12);c.n.rotation.y=-Math.PI/2;c.n.visible=true;c.u.pose='stand'});cNext=t+18}
+function compTick(dt){const mp=me.position;
+ if(mode==='landing'){COMP.forEach(c=>{c.n.visible=false;c.tag.style.display=c.bub.style.display='none'});bubY.style.display='none';return}
+ {const j=Math.hypot(mp.x-cLast.x,mp.z-cLast.z);if(j>.012){if(j>1.6)TRAIL.length=0;cMv=t;cLast={x:mp.x,z:mp.z}}}
+ if(me.visible&&!ARR.riding)trailTick();
+ const moving=t-cMv<.7||path.length>0,ui=mode==='walk'&&!document.querySelector('.ov:not(.hidden)');
+ if(mode==='present'&&cur&&cRoom!==cur){cRoom=cur;cEnterTalk(cur)}
+ if(mode!=='present'&&cRoom){const r=cRoom;cRoom=null;cLeaveTalk(r)}
+ if(ARR.want&&!COMP.some(c=>c.st==='bye'))COMP.forEach(c=>{cStand(c);c.st='bye';c.path=[];const n=nm1();cSay(c,c===RAJ?`Bye${n?' '+n:''}! Send me your notes tonight.`:'Get home safe. Huddle on Monday!',6)});
+ if(ui&&t>cNext&&!hi&&!ARR.riding){const near=COMP.filter(c=>c.st==='with'&&cDist(c)<4.5&&t>c.sayEnd&&!c.q.length);
+  if(!near.length)cNext=t+5;else{if(near.length===2&&rnd()<.3){const d=pick(DUO),a=d[0]==='R'?RAJ:AAS;cSay(a,d[1]);cQ(otherC(a),t+3.4,d[2])}else{const c=pick(near);cSay(c,ctxLine(c))}cNext=t+22+rnd()*22}}
+ COMP.forEach(c=>{const n=c.n,u=c.u,P=n.position;let mv=false;
+  if(c.q.length&&t>=c.q[0].at){const q=c.q.shift();if(ui)cSay(c,q.txt)}
+  if(c.st==='wait'){if(!ARR.riding&&me.visible&&cDist(c)<10){c.st='with';u.pose='wave';c.waveEnd=t+1.8;c.nextSolo=t+85+rnd()*60+(c===AAS?40:0);const nm=nm1();
+    if(c===RAJ)cSay(c,nm?`There you are, ${nm}! We saved you a spot.`:'There you are! We saved you a spot.');else cQ(c,t+2.6,state.badge?'Coffee first, then the Grand Ballroom?':'Badges first. We already got ours.')}}
+  else if(c.st==='with')mv=cWith(c,dt,moving);
+  else if(c.st==='solo')mv=cSolo(c,dt);
+  else if(c.st==='back')mv=cBack(c,dt);
+  else if(c.st==='talk'){if(c.path.length){mv=cMove(c,dt)}else if(!c.sat&&c.rs){c.sat=true;P.set(c.rs.x,SITY,c.rs.z);n.rotation.y=c.rs.face;u.pose='sit'}}
+  else if(c.st==='bye'){u.pose='wave';if(ARR.v)cFace(c,ARR.v.x,LZ,dt);else cFace(c,mp.x,mp.z,dt)}
+  if(c.waveEnd&&t>c.waveEnd){c.waveEnd=0;if(u.pose==='wave')u.pose='stand'}
+  if(!c.sat&&!c.waveEnd&&c.st!=='bye'&&!['dance','sit','eat'].includes(u.pose)&&!(c.st==='solo'&&c.act&&c.act.who&&c.act.arr))u.pose=!mv&&t<c.sayEnd?'talk':'stand';
+  n.visible=c.st!=='off';pose(n,t,mv,c.sp>5?13:9);
+  const show=ui&&n.visible,hy=P.y+2.2;
+  if(show&&t<c.sayEnd){place(c.bub,P.x,hy,P.z);c.tag.style.display='none'}else{c.bub.style.display='none';if(show)place(c.tag,P.x,hy-.12,P.z);else c.tag.style.display='none'}});
+ if(ui&&t<yEnd)place(bubY,mp.x,2.2,mp.z);else bubY.style.display='none'}
 
 /* loop */
 function resize(){ren.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
@@ -1955,11 +2107,11 @@ cam.position.set(0,26,34);
 function frame(){requestAnimationFrame(frame);const dt=Math.min(clock.getDelta(),.1);t+=dt;ambTick();doorsTick(dt);checkParty();if(partyOn&&mode==='walk'){const px=me.position.x;if(inParty(px,me.position.z))partyTime+=dt;else if(partyTime>8&&!finaleShown&&px<35.6&&px>30)finale()}arrTick(dt);partyFx(dt);partyFun(dt);partyBeat(dt);const k=1-Math.exp(-dt*5);
  npcs.forEach(n=>{const u=n.userData;let mv=false;if(u.wait>0){u.wait-=dt}else if(u.route){const q=u.route[u.ri];let dx=q[0]-n.position.x,dz=q[1]-n.position.z;const d=Math.hypot(dx,dz);
   if(d<.4){if(u.once&&u.ri===u.route.length-1){u.route=null;u.pose=u.endPose;n.rotation.y=u.endFace;if(u.endPose==='cup')setHeld(n,'drink',n.position.x>36?pick(MOCK):pick(CAFE));if(u.onEnd){const f=u.onEnd;u.onEnd=null;f(n)}}else u.ri=(u.ri+1)%u.route.length}else{let vx=dx/d,vz=dz/d,ax=0,az=0,block=false;
-   for(const o of npcs.concat(mode==='walk'&&me.visible?[me]:[])){if(o===n)continue;const ox=n.position.x-o.position.x,oz=n.position.z-o.position.z,od=Math.hypot(ox,oz);if(od<1.1&&od>1e-3){const w=(1.1-od)/1.1;ax+=ox/od*w;az+=oz/od*w;if(od<.7&&(vx*-ox+vz*-oz)/od>.6)block=true}}
+   for(const o of npcs.concat(COMPN,mode==='walk'&&me.visible?[me]:[])){if(o===n)continue;const ox=n.position.x-o.position.x,oz=n.position.z-o.position.z,od=Math.hypot(ox,oz);if(od<1.1&&od>1e-3){const w=(1.1-od)/1.1;ax+=ox/od*w;az+=oz/od*w;if(od<.7&&(vx*-ox+vz*-oz)/od>.6)block=true}}
    if(block){ax+=-vz*.9;az+=vx*.9}vx+=ax*1.6;vz+=az*1.6;const vl=Math.hypot(vx,vz)||1;vx/=vl;vz/=vl;
    const sp2=block?.75:1.3;n.position.x+=vx*sp2*dt;n.position.z+=vz*sp2*dt;collide(n.position);dx=vx;dz=vz;let dy=Math.atan2(dx,dz)-n.rotation.y;dy=Math.atan2(Math.sin(dy),Math.cos(dy));n.rotation.y+=dy*Math.min(1,dt*6);mv=true}}
   pose(n,t,mv,7)});
- greetTick(dt);netTick();partyCue(dt);eggTick(dt);hiTick();danceUI();
+ greetTick(dt);netTick();partyCue(dt);eggTick(dt);hiTick();danceUI();compTick(dt);
  if(mode==='landing'){camTarget.set(Math.sin(t*.08)*30,24,Math.cos(t*.08)*26);lookT.set(0,0,-4)}
  else if(mode==='finale'){camTarget.set(12+Math.sin(t*.05)*50,40,Math.cos(t*.05)*44);lookT.set(12,3,-2)}
  else if(mode==='present'){const r=cur,vf=cam.fov*Math.PI/180,hf=2*Math.atan(Math.tan(vf/2)*cam.aspect);
@@ -1975,7 +2127,7 @@ function frame(){requestAnimationFrame(frame);const dt=Math.min(clock.getDelta()
    if(d<.25){path.shift();stuck=0;if(!path.length){$('#walkbar').classList.add('hidden');const cb=onArrive;onArrive=null;if(cb)cb()}}
    else{mx=dx/d;mz=dz/d;moving=true;stuck=Math.abs(lastD-d)<dt*.5?stuck+dt:0;lastD=d;if(stuck>1.2){if(boxes.some(b=>q.x>b.x0-.36&&q.x<b.x1+.36&&q.z>b.z0-.36&&q.z<b.z1+.36)||segHits(p,q)){path=[];onArrive=null;$('#walkbar').classList.add('hidden')}else{p.x=q.x;p.z=q.z}stuck=0}}
    if(walkLabel&&path.length){$('#walkbar').innerHTML='';const w=$('#walkbar');w.append('Heading to ');const em=document.createElement('em');em.textContent=walkLabel+' · '+Math.round(pathLen())+' m';w.append(em,' WASD to stop')}}
-  if(moving&&mode==='walk'){const stp=sp*Math.min(dt,.1),ns=Math.max(1,Math.ceil(stp/.1));for(let i=0;i<ns;i++){p.x+=mx*stp/ns;p.z+=mz*stp/ns;for(const o of npcs){if(!o.visible||o.position.y<-.1)continue;const ox=p.x-o.position.x,oz=p.z-o.position.z,od=Math.hypot(ox,oz);if(od<.55&&od>1e-3){p.x=o.position.x+ox/od*.55;p.z=o.position.z+oz/od*.55}}collide(p)}const ty=Math.atan2(mx,mz);let dy=ty-me.rotation.y;dy=Math.atan2(Math.sin(dy),Math.cos(dy));me.rotation.y+=dy*Math.min(1,dt*12)}
+  if(moving&&mode==='walk'){const stp=sp*Math.min(dt,.1),ns=Math.max(1,Math.ceil(stp/.1));for(let i=0;i<ns;i++){p.x+=mx*stp/ns;p.z+=mz*stp/ns;for(const o of npcs.concat(COMPN)){if(!o.visible||o.position.y<-.1)continue;const ox=p.x-o.position.x,oz=p.z-o.position.z,od=Math.hypot(ox,oz);if(od<.55&&od>1e-3){p.x=o.position.x+ox/od*.55;p.z=o.position.z+oz/od*.55}}collide(p)}const ty=Math.atan2(mx,mz);let dy=ty-me.rotation.y;dy=Math.atan2(Math.sin(dy),Math.cos(dy));me.rotation.y+=dy*Math.min(1,dt*12)}
   if(moving&&me.userData.pose==='dance')stopDance(me);pose(me,t,moving,sp>5?14:10);footTick(t,moving,sp>5?14:10);me.position.y=ARR.riding?ARR.ry:me.userData.seated?(seatC&&seatC.sy!==undefined?seatC.sy:SITY):0;
   ring.position.set(p.x,.02,p.z);
   camTarget.set(p.x+Math.sin(yaw)*camDist,camDist*.82,p.z+Math.cos(yaw)*camDist);lookT.set(p.x,1.3,p.z);
@@ -2007,7 +2159,7 @@ function frame(){requestAnimationFrame(frame);const dt=Math.min(clock.getDelta()
     else if(IN(AREA.goodies))setPrompt(state.goodies?'See your goodies':'Collect your goodies',SPOTS.goodies.col,()=>grab('goodies'));
     else if(Math.abs(MOM.x-p.x)<MOM.w/2&&MOM.z-p.z<2.4&&MOM.z-p.z>0)setPrompt('See the moments',SPOTS.moments.col,()=>openGal(0));
     else if(IN(AREA.desk))setPrompt(state.badge?'Update your badge':'Pick up your badge','#e2367a',openBadge);
-    else{const h=hiTarget(p);if(h){const hu=who(h);if(hu.met&&!hu.got)setPrompt('Swap cards with '+hu.nm,'#0a66c2',()=>swapCard(h));else setPrompt((hu.gTo===me&&hu.gEnd>t?'Wave back at ':'Say hi to ')+hu.nm,'#e2367a',()=>sayHi(h))}else setPrompt(null)}}}
+    else{const h=hiTarget(p);if(h){const hu=who(h);if(hu.met&&!hu.got)setPrompt('Swap cards with '+hu.nm,'#0a66c2',()=>swapCard(h));else setPrompt((hu.gTo===me&&hu.gEnd>t?'Wave back at ':'Say hi to ')+hu.nm,'#e2367a',()=>sayHi(h))}else{const cc=cNear();if(cc)setPrompt('Chat with '+cc.nm,cc.col,()=>cChat(cc));else setPrompt(null)}}}}
   else if(path.length)setPrompt(null);
   ROOMS.forEach((r,i)=>place(lbls[i],r.door.x-r.dir.x*.3,WH+.9,r.door.z-r.dir.z*.3));Object.entries(SPOTS).forEach(([k,q])=>{if(k==='bar'&&!partyOn){spotL[k].style.display='none';return}place(spotL[k],q.lx,q.ly,q.lz)});place(deskL,DESK.x,2.4,DESK.z);
   updYou()}
