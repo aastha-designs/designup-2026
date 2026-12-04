@@ -167,6 +167,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* badge */
 #bform{padding:4px 18px 18px;display:grid;gap:14px}
 #bform label{display:grid;gap:6px;font-size:13px;color:var(--mute)}
+#bform select{appearance:none;-webkit-appearance:none;background:#0e1014 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23a9adb6' stroke-width='1.8' fill='none'/%3E%3C/svg%3E") no-repeat right 14px center!important;padding-right:38px!important;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;cursor:pointer;width:100%;min-width:0}
+#bform select:focus-visible,#bform input:focus-visible{outline:2px solid #e2367a;outline-offset:1px}
 #bform input,#bform select{padding:11px 12px;border-radius:8px;border:1px solid var(--line);background:#0e1014;color:var(--ink);font:16px Inter,sans-serif}
 .sws{display:flex;gap:10px}
 .sws input{position:absolute;opacity:0}
@@ -190,7 +192,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .seg legend{font-size:13px;color:var(--mute);margin-bottom:6px;padding:0}
 .seg input{position:absolute;opacity:0}
 .seg label{display:block;padding:9px 14px;border-radius:8px;border:1px solid var(--line);background:#0e1014;color:var(--ink);font:600 16px "Barlow Condensed",sans-serif;text-transform:uppercase;cursor:pointer}
-.seg input:checked+label{background:var(--ink);color:#14161b;border-color:var(--ink)}
+.seg input:checked+label{background:#e2367a;color:#fff;border-color:#e2367a}
 .seg input:focus-visible+label{outline:2px solid #fff;outline-offset:2px}
 #badge .sheet{width:min(820px,100%)!important}
 #bform{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:start;overflow:auto}
@@ -360,7 +362,8 @@ button{font:inherit;color:inherit;cursor:pointer}
       <div class="bcol"><div class="btop"><div><div class="dbadge" id="bprev" style="--w:150px" role="button" tabindex="0" aria-label="Badge preview. Click to flip"><div class="in"><div class="fc fr"></div><div class="fc bk"></div></div></div><small class="hint">Click to flip</small></div><div class="bf">
       <label>Name on your badge<input id="badge-name" maxlength="24" autocomplete="off" required></label>
       <label>Company<input id="badge-co" maxlength="22" autocomplete="off" placeholder="Where you work"></label>
-      <label>What you do<select id="badge-role"><option>Product designer</option><option>Senior product designer</option><option>Design lead</option><option>UX researcher</option><option>Content designer</option><option>Design engineer</option><option>Guest</option></select></label></div></div>
+</div></div>
+      <label>What you do<select id="badge-role"><option>Product designer</option><option>Senior product designer</option><option>Design lead</option><option>UX researcher</option><option>Content designer</option><option>Design engineer</option><option>Guest</option></select></label>
       <label>Lanyard<div class="sws" id="sws"></div></label>
       <button class="cta" type="submit" style="justify-content:center;font-size:19px;padding:12px">Print badge and walk in</button>
       </div>
@@ -727,7 +730,7 @@ function person(o){o=o||{};
   const sh=mk(geo('mshoe2',()=>new THREE.SphereGeometry(.07,12,8,0,Math.PI*2,0,Math.PI/2)),shm,0,-.33,.03);sh.scale.set(.95,.85,1.5);sn.add(sh);g.add(th);return {th,sn}});
  /* soft, egg-like body */
  /* one smooth, slightly tapered Mii torso */
- const tor=mk(geo('mtorL',()=>new THREE.LatheGeometry([[0,.6],[.12,.605],[.158,.64],[.163,.74],[.152,.86],[.158,.98],[.172,1.08],[.162,1.15],[.12,1.2],[.06,1.225],[0,1.23]].map(([r,y])=>new THREE.Vector2(r,y)),20)),sm,0,0,0,1);tor.scale.z=.78;body.add(tor);
+ const tor=mk(geo('mtorL',()=>new THREE.LatheGeometry([[0,.6],[.12,.605],[.158,.64],[.163,.74],[.152,.86],[.158,.98],[.172,1.08],[.162,1.15],[.12,1.2],[.06,1.225],[0,1.23]].map(([r,y])=>new THREE.Vector2(r,y)),20)),sm,0,0,0,1);tor.scale.z=.78;if(o.fig==='w')tor.scale.x=.9;else if(o.fig==='m')tor.scale.x=1.08;body.add(tor);
  if(style==='kurta'){const k=mk(geo('mkur2',()=>new THREE.CylinderGeometry(.16,.205,.3,18)),sm,0,.55,0,1);k.scale.z=.82;body.add(k)}
  if(style==='dress')body.add(mk(geo('mdrs2',()=>new THREE.CylinderGeometry(.16,.27,.38,20)),sm,0,.5,0,1));
  body.add(mk(geo('mnek2',()=>new THREE.CylinderGeometry(.05,.055,.12,8)),km,0,1.25,0));
@@ -736,10 +739,10 @@ function person(o){o=o||{};
  const hd=mk(geo('mhd',()=>new THREE.SphereGeometry(.3,22,16)),km,0,0,0,1);hd.scale.set(1,.98,.94);head.add(hd);
  [-1,1].forEach(sd=>{const e=mk(geo('meye',()=>new THREE.SphereGeometry(.036,10,8)),em,sd*.1,.035,.262);e.scale.set(.85,1.35,.5);head.add(e);
   const w=mk(geo('mglint',()=>new THREE.SphereGeometry(.011,6,4)),lm,sd*.1+.01,.06,.276);head.add(w);
-  const br=mk(geo('mbrow',()=>new THREE.BoxGeometry(.085,.02,.02)),hm,sd*.1,.125,.245);br.rotation.z=-sd*.12;head.add(br);
+  const br=mk(geo('mbrow',()=>new THREE.BoxGeometry(.085,.02,.02)),hm,sd*.1,.125,.245);br.rotation.z=-sd*.12;if(o.fig==='m')br.scale.y=1.7;else if(o.fig==='w'){br.scale.set(.85,.75,1);[-.02,.02].forEach(dx=>{const la=mk(geo('mlash',()=>new THREE.BoxGeometry(.018,.026,.01)),em,sd*.1+sd*.034+dx*.2,.078,.262);la.rotation.z=-sd*.6;head.add(la)})}head.add(br);
   head.add(mk(geo('mear',()=>new THREE.SphereGeometry(.055,10,8)),km,sd*.29,-.01,0))});
  const ns=mk(geo('mnose',()=>new THREE.SphereGeometry(.036,10,8)),km,0,-.035,.28);ns.scale.set(1,.85,.8);head.add(ns);
- const mo=mk(geo('mmouth',()=>new THREE.TorusGeometry(.05,.012,6,14,Math.PI)),mm,0,-.105,.255);mo.rotation.z=Math.PI;mo.rotation.x=-.25;head.add(mo);
+ const mo=mk(geo('mmouth',()=>new THREE.TorusGeometry(.05,.012,6,14,Math.PI)),o.fig==='w'?M('#b54a5c',op):mm,0,-.105,.255);mo.rotation.z=Math.PI;mo.rotation.x=-.25;head.add(mo);
 /*opts*/ if(o.glasses){const gm=M('#1b1c20',{roughness:.4});[-1,1].forEach(sd=>head.add(mk(geo('mgl',()=>new THREE.TorusGeometry(.058,.011,6,16)),gm,sd*.1,.035,.268)));head.add(mk(geo('mglb',()=>new THREE.BoxGeometry(.06,.012,.012)),gm,0,.045,.282))}
  if(o.beard){const bd=mk(geo('mbeard',()=>new THREE.SphereGeometry(.306,18,8,0,Math.PI,1.95,.8)),M(o.beard,op),0,0,0,1);bd.scale.set(1,.98,.94);head.add(bd)}
  if(o.headset){const hs2=mk(geo('mvr',()=>new THREE.BoxGeometry(.36,.13,.12)),M('#2b2e36',{metalness:.4,roughness:.2}),0,.045,.255);head.add(hs2);head.add(mk(geo('mvrf',()=>new THREE.BoxGeometry(.33,.1,.01)),M('#9aa3b5',{metalness:.8,roughness:.1}),0,.045,.317));const st=mk(geo('mvrs',()=>new THREE.TorusGeometry(.3,.025,6,24)),M('#d9d6cf'),0,.05,0);st.rotation.x=Math.PI/2;head.add(st)}
@@ -748,7 +751,7 @@ function person(o){o=o||{};
  if(hs==='long')head.add(mk(geo('mhl',()=>new THREE.CylinderGeometry(.27,.3,.48,16,1,true,Math.PI*.55,Math.PI*.9)),hm,0,-.2,-.03,1));
  if(hs==='bun')head.add(mk(geo('mbun',()=>new THREE.SphereGeometry(.12,12,10)),hm,0,.27,-.2,1));
  const bare=style==='tee'||style==='dress';
- const arms=[-1,1].map(sd=>{const ua=limb(.24,.046,.042,sm);ua.position.set(sd*.205,1.13,0);ua.rotation.z=sd*.14;ua.add(mk(geo('msh2',()=>new THREE.SphereGeometry(.05,10,8)),sm,0,0,0));body.add(ua);
+ const arms=[-1,1].map(sd=>{const ua=limb(.24,.046,.042,sm);ua.position.set(sd*(o.fig==='w'?.19:o.fig==='m'?.218:.205),1.13,0);ua.rotation.z=sd*.14;ua.add(mk(geo('msh2',()=>new THREE.SphereGeometry(.05,10,8)),sm,0,0,0));body.add(ua);
   const fa=limb(.22,.042,.038,bare?km:sm);fa.position.y=-.24;fa.add(mk(geo('melb',()=>new THREE.SphereGeometry(.042,8,6)),bare?km:sm,0,0,0));ua.add(fa);fa.add(mk(geo('mhand2',()=>new THREE.SphereGeometry(.062,12,10)),km,0,-.245,0));return {ua,fa}});
  /* lanyard + badge */
  if(!o.noLan)[-1,1].forEach(sd=>{const s=mk(geo('mstrap',()=>new THREE.BoxGeometry(.03,.22,.012)),lm,sd*.07,1.06,.138);s.rotation.z=sd*.42;s.rotation.x=-.12;body.add(s)});
@@ -1183,12 +1186,12 @@ const inParty=(x,z)=>x>36.15&&x<=53.7&&z>-9.7&&z<9.7;
 drawGateSign();
 const ring=add(new THREE.RingGeometry(.55,.68,32).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:'#e2367a',transparent:true,opacity:.85}),0,.02,0,false);
 /* your look: picked on the badge form */
-const LOOKDEF={skin:'#c48d65',hs:'short',hair:'#1e1a18',style:'shirt',shirt:'#e8e2d6',pants:'#2b2e36',glasses:false,beard:false};
+const LOOKDEF={g:'n',skin:'#c48d65',hs:'short',hair:'#1e1a18',style:'shirt',shirt:'#e8e2d6',pants:'#2b2e36',glasses:false,beard:false};
 const LOOKSET={skin:['#f3d3b5','#e8b994','#d9a882','#c48d65','#a8714d','#8a5a3c','#6e452d'],hair:['#1e1a18','#3a2a1e','#6b4428','#a8763e','#d9b36a','#9a9a9a','#e2367a','#3d8af0'],
  shirt:['#e8e2d6','#30343d','#e2367a','#d8b45a','#3f6b57','#2f5d8a','#8f72ff','#e07b39','#b5523b','#7a8fa6'],pants:['#2b2e36','#3b4a63','#6b6f78','#c9b99a','#5a4a3a','#e8e2d6'],
- hs:[['short','Short'],['crop','Crop'],['long','Long'],['bun','Bun'],['bald','Bald']],style:[['shirt','Shirt'],['tee','Tee'],['kurta','Kurta'],['dress','Dress']]};
-const lookOf=b=>Object.assign({},LOOKDEF,b&&b.g&&!b.look?{style:STY[b.g].style,hs:STY[b.g].hs}:{},b&&b.look||{});
-const lookOpts=l=>({style:l.style,hs:l.hs,shirt:l.shirt,skin:l.skin,pants:l.pants,hair:l.hair,glasses:!!l.glasses,beard:l.beard?l.hair:undefined});
+ g:[['w','Woman'],['m','Man'],['n','Rather not say']],hs:[['short','Short'],['crop','Crop'],['long','Long'],['bun','Bun'],['bald','Bald']],style:[['shirt','Shirt'],['tee','Tee'],['kurta','Kurta'],['dress','Dress']]};
+const lookOf=b=>Object.assign({},LOOKDEF,b&&b.g&&!b.look?{g:b.g,style:STY[b.g].style,hs:STY[b.g].hs}:{},b&&b.look||{});
+const lookOpts=l=>({fig:l.g,style:l.style,hs:l.hs,shirt:l.shirt,skin:l.skin,pants:l.pants,hair:l.hair,glasses:!!l.glasses,beard:l.beard?l.hair:undefined});
 function buildMe(l){const o=me,u=o.userData,n=person(lookOpts(l));
  n.position.copy(o.position);n.rotation.y=o.rotation.y;n.visible=o.visible;const v=n.userData;['pose','carry','seated'].forEach(k=>v[k]=u[k]);
  if(u.held&&u.cup.visible)setHeld(n,'drink',u.held);else if(u.held&&u.plate.visible)setHeld(n,'food',u.held);v.cup.visible=v.carry==='cup';v.plate.visible=v.carry==='plate';
@@ -1617,11 +1620,12 @@ $('#sws').innerHTML=LAN.map((c,i)=>`<input type="radio" name="lan" id="lan${i}" 
 function updPrev(){fillBadge($('#bprev'),{name:$('#badge-name').value.trim()||'Your name',co:$('#badge-co').value.trim(),role:$('#badge-role').value})}
 $('#bprev').onclick=()=>$('#bprev').classList.toggle('flip');$('#bprev').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();$('#bprev').classList.toggle('flip')}};
 ['input','change'].forEach(ev=>$('#bform').addEventListener(ev,updPrev));
-$('#lrows').innerHTML=[['skin','Skin','c'],['hs','Hair','t'],['hair','Hair colour','c'],['style','Outfit','t'],['shirt','Top colour','c'],['pants','Bottoms','c']].map(([k,lb,ty])=>
+$('#lrows').innerHTML=[['g','You are','t'],['skin','Skin','c'],['hs','Hair','t'],['hair','Hair colour','c'],['style','Outfit','t'],['shirt','Top colour','c'],['pants','Bottoms','c']].map(([k,lb,ty])=>
  `<div class="lrow">${lb}<div class="${ty==='c'?'sws':'seg'}">`+LOOKSET[k].map((v,i)=>ty==='c'?`<input type="radio" name="lk-${k}" id="lk-${k}${i}" value="${v}"><label for="lk-${k}${i}" style="--c:${v}" aria-label="${lb} ${i+1}"></label>`:`<input type="radio" name="lk-${k}" id="lk-${k}${i}" value="${v[0]}"><label for="lk-${k}${i}">${v[1]}</label>`).join('')+'</div></div>').join('')
  +`<div class="lrow">Extras<div class="seg"><input type="checkbox" id="lk-glasses"><label for="lk-glasses">Glasses</label><input type="checkbox" id="lk-beard"><label for="lk-beard">Beard</label></div></div>`;
-function readLook(){const l={};['skin','hs','hair','style','shirt','pants'].forEach(k=>{const e=document.querySelector(`[name=lk-${k}]:checked`);l[k]=e?e.value:LOOKDEF[k]});l.glasses=$('#lk-glasses').checked;l.beard=$('#lk-beard').checked;return l}
-function setLook(l){['skin','hs','hair','style','shirt','pants'].forEach(k=>{const e=document.querySelector(`[name=lk-${k}][value="${l[k]}"]`);if(e)e.checked=true});$('#lk-glasses').checked=!!l.glasses;$('#lk-beard').checked=!!l.beard}
+$('#lrows').addEventListener('change',e=>{const t=e.target;if(t.name!=='lk-g')return;const p=STY[t.value];if(!p)return;[['hs',p.hs],['style',p.style]].forEach(([k,v])=>{const r=document.querySelector(`[name=lk-${k}][value="${v}"]`);if(r)r.checked=true});if(t.value!=='m')$('#lk-beard').checked=false});
+function readLook(){const l={};['g','skin','hs','hair','style','shirt','pants'].forEach(k=>{const e=document.querySelector(`[name=lk-${k}]:checked`);l[k]=e?e.value:LOOKDEF[k]});l.glasses=$('#lk-glasses').checked;l.beard=$('#lk-beard').checked;return l}
+function setLook(l){['g','skin','hs','hair','style','shirt','pants'].forEach(k=>{const e=document.querySelector(`[name=lk-${k}][value="${l[k]}"]`);if(e)e.checked=true});$('#lk-glasses').checked=!!l.glasses;$('#lk-beard').checked=!!l.beard}
 let LP=null;
 function lookPreview(){const cv2=$('#lookcv');if(!LP){const r=new THREE.WebGLRenderer({canvas:cv2,antialias:true,alpha:true});r.setPixelRatio(Math.min(2,devicePixelRatio));r.setSize(cv2.clientWidth||150,cv2.clientHeight||200,false);
   const sc=new THREE.Scene();sc.add(new THREE.HemisphereLight('#ffffff','#6a5a50',.95));const dl=new THREE.DirectionalLight('#fff',.75);dl.position.set(1.5,2.5,3);sc.add(dl);
@@ -1815,12 +1819,39 @@ function launchVeh(type,stopX,withMe){const v=VEH[type];if(!v||v.st!=='idle')ret
  if(v.pp){v.pp.forEach(q=>v.g.remove(q));v.pp=null}
  if(type!=='car'&&!withMe){v.pp=v.pass.slice(0,1).map(l=>{const q=person(l);q.userData.pose=two?'pillion':'sit';q.rotation.y=Math.PI/2;q.position.set(two?v.px:-.6,two?v.ry:.12,0);v.g.add(q);return q})}
  ARR.v=v;return v}
-function arrTick(dt){const v=ARR.v;
+
+/* vehicle sounds: engine that follows speed and distance, doors, horn */
+const VSND={car:{w:'sawtooth',f:34,k:5,lp:260,v:.028,trem:0},auto:{w:'square',f:46,k:7,lp:420,v:.02,trem:11},scooter:{w:'sawtooth',f:78,k:13,lp:700,v:.016,trem:0},bike:{w:'sawtooth',f:62,k:15,lp:620,v:.018,trem:0}};
+let ENG=null;
+function engTick(v,dt){if(!AC||AC.state!=='running'||!sndOn){if(ENG)engStop();return}
+ if(!v||v.st==='idle'){if(ENG)engStop();return}
+ const c=VSND[v.type]||VSND.car,t=AC.currentTime;
+ if(!ENG||ENG.v!==v){if(ENG)engStop();const o=AC.createOscillator(),o2=AC.createOscillator(),lp=AC.createBiquadFilter(),g=AC.createGain(),rd=AC.createBufferSource(),rl=AC.createBiquadFilter(),rg=AC.createGain();
+  o.type=c.w;o2.type='sine';lp.type='lowpass';lp.frequency.value=c.lp;lp.Q.value=1.2;g.gain.value=0;o.connect(lp);o2.connect(lp);lp.connect(g).connect(AC.destination);
+  rd.buffer=noiseB;rd.loop=true;rl.type='lowpass';rl.frequency.value=320;rg.gain.value=0;rd.connect(rl).connect(rg).connect(AC.destination);
+  let lf=null;if(c.trem){lf=AC.createOscillator();const lg=AC.createGain();lf.frequency.value=c.trem;lg.gain.value=c.v*.55;lf.connect(lg).connect(g.gain);lf.start()}
+  o.start();o2.start();rd.start();ENG={v,o,o2,lp,g,rd,rg,lf,px:v.x,sp:0}}
+ const sp=Math.abs(v.x-ENG.px)/Math.max(dt,1e-3);ENG.px=v.x;ENG.sp+=(sp-ENG.sp)*Math.min(1,dt*4);
+ const d=Math.hypot(v.x-me.position.x,LZ-me.position.z),near=Math.max(0,1-d/38),s=Math.min(1,ENG.sp/7);
+ ENG.o.frequency.setTargetAtTime(c.f+s*c.k*6,t,.15);ENG.o2.frequency.setTargetAtTime((c.f+s*c.k*6)/2,t,.15);
+ ENG.g.gain.setTargetAtTime(c.v*near*near*(.45+.55*s),t,.12);ENG.rg.gain.setTargetAtTime(.03*near*near*s,t,.15)}
+function engStop(){const e=ENG;ENG=null;if(!e)return;const t=AC.currentTime;e.g.gain.cancelScheduledValues(t);e.g.gain.setTargetAtTime(0,t,.15);e.rg.gain.setTargetAtTime(0,t,.15);setTimeout(()=>{try{e.o.stop();e.o2.stop();e.rd.stop();e.lf&&e.lf.stop()}catch(_){}},900)}
+function vNear(v){return Math.max(0,1-Math.hypot(v.x-me.position.x,LZ-me.position.z)/30)}
+function thud(t0,vol){const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.setValueAtTime(110,t0);o.frequency.exponentialRampToValueAtTime(48,t0+.12);g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+.006);g.gain.exponentialRampToValueAtTime(.0004,t0+.2);o.connect(g).connect(AC.destination);o.start(t0);o.stop(t0+.22)}
+const VS={
+ doorOpen(v){if(!sndOn||!AC||AC.state!=='running')return;const k=vNear(v);if(k<.05)return;const t=now();nz(t,.025,.05*k,'highpass',2200,.8,1.3);nz(t+.03,.22,.018*k,'bandpass',700,3,.6,1100)},
+ doorClose(v){if(!sndOn||!AC||AC.state!=='running')return;const k=vNear(v);if(k<.05)return;const t=now();thud(t,.09*k);nz(t,.09,.05*k,'lowpass',500,.7,.8);nz(t+.015,.02,.03*k,'highpass',2600,.7,1.4)},
+ seat(v){if(!sndOn||!AC||AC.state!=='running')return;const k=vNear(v);if(k<.05)return;const t=now();nz(t,.06,.03*k,'bandpass',900,2,.8);thud(t+.04,.03*k)},
+ horn(v){if(!sndOn||!AC||AC.state!=='running')return;const k=vNear(v);if(k<.05)return;const t=now(),two=v.type!=='car',fr=v.type==='car'?[392,494]:v.type==='auto'?[620]:[880];
+  (two?[0,.22]:[0]).forEach(dt=>{const g=AC.createGain(),lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2200;g.gain.setValueAtTime(0,t+dt);g.gain.linearRampToValueAtTime(.022*k,t+dt+.015);g.gain.setValueAtTime(.022*k,t+dt+(two?.13:.28));g.gain.linearRampToValueAtTime(0,t+dt+(two?.16:.32));lp.connect(g).connect(AC.destination);
+   fr.forEach(f=>{const o=AC.createOscillator();o.type='square';o.frequency.value=f;o.connect(lp);o.start(t+dt);o.stop(t+dt+.4)})})},
+ off(v){if(v.type==='car'){VS.doorOpen(v);setTimeout(()=>VS.doorClose(v),650)}else VS.seat(v)}};
+function arrTick(dt){const v=ARR.v;engTick(v,dt);
  if(v){const front=v.x+v.hl;
   if(v.st==='in'){const d=v.stopX-v.x;let sp=Math.min(6.5,Math.max(.5,d*1.3));
-   if(blockedAhead(front))sp=0;v.x+=Math.min(d,sp*dt);if(d<.03){v.st='stop';v.wait=v.dep?2.2:v.me?.8:1.6;v.wait0=v.wait;v.x=v.stopX}}
+   if(blockedAhead(front))sp=0;v.x+=Math.min(d,sp*dt);if(d<.03){v.st='stop';v.wait=v.dep?2.2:v.me?.8:1.6;v.wait0=v.wait;v.x=v.stopX;if(v.dep)VS.horn(v)}}
   else if(v.st==='stop'&&v.dep){v.wait-=dt;if(!v.boarded&&v.wait<=v.wait0-.7){v.boarded=true;boardRide(v)}if(v.wait<=0){v.st='out';v.sp=0}}
-  else if(v.st==='stop'){v.wait-=dt;if(v.wait<=0&&!v.out){v.out=true;
+  else if(v.st==='stop'){v.wait-=dt;if(v.wait<=0&&!v.out){v.out=true;VS.off(v);
     const side=23.95;
     if(v.me){me.position.set(v.x-(v.type==='car'?.4:.6),0,side);me.rotation.y=Math.PI;yaw=0;me.userData.pose='stand';ARR.riding=false;me.visible=true;ring.visible=true;applyBadge();
      if(!state.badge){path=[{x:Math.max(-1.2,Math.min(1.2,me.position.x)),z:21.2},{x:DESK.x,z:DESK.z+1.6}];walkLabel='Registration desk';onArrive=()=>{me.rotation.y=Math.PI;yaw=0};stuck=0}toast('Welcome to DesignUp 2026')}
@@ -1841,7 +1872,7 @@ const RIDES=[['car','Kaali-peeli taxi','Meter down, windows open'],['auto','Auto
 function openRide(){if(mode!=='walk')return;stopWalk();setPrompt(null);for(const q in keys)keys[q]=false;$('#ridelist').innerHTML=RIDES.map(([k,l,d],i)=>`<button data-k="${k}"><span class="kc">${i+1}</span><b>${l}</b><small>${d}</small></button>`).join('');
  $('#ridelist').querySelectorAll('button').forEach(b=>b.onclick=()=>pickRide(b.dataset.k));$('#rideov').classList.remove('hidden')}
 function pickRide(k){closeOv();const r=RIDES.find(q=>q[0]===k);ARR.want=k;me.rotation.y=-Math.PI/2;yaw=Math.PI/2;toast(`Your ${r[1].toLowerCase()} is on its way`)}
-function boardRide(v){const two=v.type==='bike'||v.type==='scooter';stopDance(me);if(me.userData.seated)standUp();ARR.riding=true;v.me=true;
+function boardRide(v){VS.off(v);const two=v.type==='bike'||v.type==='scooter';stopDance(me);if(me.userData.seated)standUp();ARR.riding=true;v.me=true;
  ARR.rx=two?v.px:-.6;ARR.ry=two?v.ry:v.type==='auto'?.1:-.06;me.userData.pose=two?'pillion':'sit';me.visible=v.type!=='car';ring.visible=false;
  if(two)me.userData.helm=helmet(me.userData.head,'#e2367a');SFX.slide&&SFX.slide();toast(v.type==='car'?'Door shut. Off you go!':'Hold on tight!')}
 function rideEnd(v){ARR.riding=false;ARR.rx=undefined;me.visible=false;const r=RIDES.find(q=>q[0]===v.type);$('#byename').textContent=state.badge?state.badge.name.split(' ')[0]:'friend';$('#byeride').textContent=(/^[aeiou]/i.test(r[1])?'an ':'a ')+r[1].toLowerCase();
