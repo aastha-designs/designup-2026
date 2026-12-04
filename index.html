@@ -1213,7 +1213,8 @@ $('#gprev').onclick=()=>gstep(-1);$('#gnext').onclick=()=>gstep(1);
 function goSpot(k){const q=SPOTS[k];path=plan(q.x,q.z,null);walkLabel=q.name;onArrive=()=>grab(k);stuck=0;$('#walkbar').classList.remove('hidden');$('#ghost').classList.add('hidden')}
 /* footsteps */
 let AC=null,noiseB=null,stepBus=null,lastSw=0,sndOn=true;try{sndOn=localStorage.getItem('du-snd')!=='off'}catch(e){}
-function audio(){if(AC)return AC;const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C();const n=AC.sampleRate*.25;noiseB=AC.createBuffer(1,n,AC.sampleRate);const d=noiseB.getChannelData(0);let lb=0;for(let i=0;i<n;i++){lb=(lb+.06*(Math.random()*2-1))/1.06;d[i]=lb*3.2*Math.pow(1-i/n,1.5)}stepBus=AC.createGain();stepBus.gain.value=.8;const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1800;stepBus.connect(lp).connect(AC.destination);return AC}
+let clapP=null;function clapLoad(){if(!AC)return Promise.resolve(false);if(!clapP)clapP=fetch('applause.m4a').then(r=>r.arrayBuffer()).then(ab=>new Promise((res,rej)=>AC.decodeAudioData(ab,res,rej))).then(b=>{AC._clap=b;return true}).catch(()=>false);return clapP}
+function audio(){if(AC)return AC;const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C();setTimeout(clapLoad,0);const n=AC.sampleRate*.25;noiseB=AC.createBuffer(1,n,AC.sampleRate);const d=noiseB.getChannelData(0);let lb=0;for(let i=0;i<n;i++){lb=(lb+.06*(Math.random()*2-1))/1.06;d[i]=lb*3.2*Math.pow(1-i/n,1.5)}stepBus=AC.createGain();stepBus.gain.value=.8;const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1800;stepBus.connect(lp).connect(AC.destination);return AC}
 addEventListener('pointerdown',()=>{const a=audio();if(a&&a.state==='suspended')a.resume()});addEventListener('keydown',()=>{const a=audio();if(a&&a.state==='suspended')a.resume()});
 function footstep(fast){if(!sndOn||!AC||AC.state!=='running')return;const base=AC.currentTime+Math.random()*.025,vol=(fast?.07:.05)*(.7+Math.random()*.5);
  const hit=(t0,v,dur,f)=>{const src=AC.createBufferSource();src.buffer=noiseB;src.playbackRate.value=.55+Math.random()*.25;
@@ -1263,21 +1264,9 @@ const SFX={
   const o=AC.createOscillator(),og=AC.createGain();o.frequency.setValueAtTime(95,t+.7);o.frequency.exponentialRampToValueAtTime(60,t+.8);og.gain.setValueAtTime(0,t+.7);og.gain.linearRampToValueAtTime(.035,t+.705);og.gain.exponentialRampToValueAtTime(.0005,t+.85);o.connect(og).connect(AC.destination);o.start(t+.7);o.stop(t+.9)},
  popper(){if(!sndOn||!AC||AC.state!=='running')return;const t=now();nz(t,.06,.07,'lowpass',1400,.7,.9);nz(t+.005,.03,.05,'bandpass',2600,1.5,1.4);for(let i=0;i<26;i++){const tt=.05+Math.pow(Math.random(),1.6)*1.1;nz(t+tt,.012+Math.random()*.02,.018*(1-tt/1.2),'highpass',3000+Math.random()*3500,.7,1.3)}},
  applause(){if(!sndOn||!AC||AC.state!=='running')return;
-  if(!AC._clap){const sr=AC.sampleRate,D=3.6,N=sr*D|0,buf=AC.createBuffer(2,N,sr),L=buf.getChannelData(0),R=buf.getChannelData(1);
-   const genv=tt=>Math.min(1,tt/.4)*(tt<1.5?1:Math.pow(Math.max(0,1-(tt-1.5)/1.9),1.3));
-   for(let c=0;c<90;c++){const pan=Math.random()*1.6-.8,gl=Math.cos((pan+1)*Math.PI/4),gr=Math.sin((pan+1)*Math.PI/4),amp=.6+Math.random()*.4,
-     fc=850+Math.random()*1500,q=1/(1.2+Math.random()*1.8),fF=2*Math.sin(Math.PI*fc/sr),per=.2+Math.random()*.09,st=Math.random()*.5,end=1.8+Math.random()*1.6,dec=.008+Math.random()*.009;
-    for(let tt=st;tt<end;tt+=per*(.9+Math.random()*.2)){const ge=genv(tt)*Math.min(1,Math.max(0,(end-tt)/.4));if(ge<.03)continue;
-     const i0=tt*sr|0,n=Math.min(N-i0,sr*.06|0),v=amp*ge*(.8+Math.random()*.4);let lo=0,bd=0;
-     for(let i=0;i<n;i++){const t=i/sr,e=t<.0015?t/.0015:Math.exp(-(t-.0015)/dec),x=Math.random()*2-1,hi=x-lo-q*bd;bd+=fF*hi;lo+=fF*bd;
-      const y=(bd*.8+x*.12)*e*v;L[i0+i]+=y*gl;R[i0+i]+=y*gr}}}
-   {let a1=0,a2=0,b1=0,b2=0;const lpA=1-Math.exp(-2*Math.PI*2600/sr),hpA=1-Math.exp(-2*Math.PI*450/sr);
-    for(let i=0;i<N;i++){const g=genv(i/sr)*.5;let x=Math.random()*2-1;a1+=lpA*(x-a1);a2+=hpA*(a1-a2);x=Math.random()*2-1;b1+=lpA*(x-b1);b2+=hpA*(b1-b2);L[i]+=(a1-a2)*g;R[i]+=(b1-b2)*g}}
-   let ss=0;for(let i=0;i<N;i++)ss+=L[i]*L[i]+R[i]*R[i];const k=.2/Math.sqrt(ss/(2*N)||1);for(let i=0;i<N;i++){L[i]=Math.tanh(L[i]*k*1.2)/1.2;R[i]=Math.tanh(R[i]*k*1.2)/1.2}
-   const ir=AC.createBuffer(2,sr*.7|0,sr);for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/sr/.16)}
-   AC._clap=buf;AC._clapIR=ir}
-  const src=AC.createBufferSource();src.buffer=AC._clap;const out=AC.createGain();out.gain.value=.32;const cv=AC.createConvolver();cv.buffer=AC._clapIR;const wet=AC.createGain();wet.gain.value=.12;
-  src.connect(out);src.connect(cv).connect(wet).connect(out);out.connect(AC.destination);src.start(now())
+  /* a real recording: audience applause, public domain (Wikimedia Commons, "Applause ii.ogg" by thore, via pdsounds.org) */
+  const play=()=>{const src=AC.createBufferSource();src.buffer=AC._clap;const g=AC.createGain();g.gain.value=.38;src.connect(g).connect(AC.destination);src.start(now())};
+  if(AC._clap)return play();clapLoad().then(ok=>{if(ok)play()})
  },
 
  clink(){if(!sndOn||!AC||AC.state!=='running')return;const t=now(),base=2300+Math.random()*900;[1,2.76,5.4].forEach((m,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=base*m;
