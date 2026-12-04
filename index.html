@@ -229,12 +229,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 #goody .gcap{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 22px 4px}
 #goody .gcap b{font:700 22px/1.1 "Barlow Condensed",sans-serif;text-transform:uppercase}
 #goody .gcap span{color:var(--mute);font-size:13px;white-space:nowrap}
-#goody .gthumbs{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;padding:8px 22px 20px}
+#goody .gthumbs{display:grid;grid-template-columns:repeat(10,1fr);gap:8px;padding:8px 22px 20px}
 #goody .gthumbs button{padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;background:#dcc4a0;cursor:pointer;aspect-ratio:1;opacity:.65;transition:opacity .15s}
 #goody .gthumbs button img{width:100%;height:100%;object-fit:cover;display:block}
 #goody .gthumbs button.on{border-color:#e2367a;opacity:1}#goody .gthumbs button:hover{opacity:1}
 #goody .gnav:focus-visible,#goody .gthumbs button:focus-visible{outline:3px solid #ffd36b;outline-offset:2px}
-@media(max-width:700px){#goody .gst{height:46vh;margin:0 14px}#goody .gthumbs{grid-template-columns:repeat(3,1fr);padding:8px 14px 16px}#goody .ghd,#goody .gcap{padding-left:14px;padding-right:14px}}
+@media(max-width:700px){#goody .gst{height:46vh;margin:0 14px}#goody .gthumbs{grid-template-columns:repeat(5,1fr);padding:8px 14px 16px}#goody .ghd,#goody .gcap{padding-left:14px;padding-right:14px}}
 @keyframes gfade{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:none}}
 @keyframes hsp{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.5);opacity:0}}
 /* moments */
@@ -1326,7 +1326,7 @@ function chatPick(i){const mn=MENUS[chatK];if(!mn||chatBusy||!$('#cho').children
   chatT.push(setTimeout(()=>{if(!$('#chat').classList.contains('hidden'))closeOv()},i<mn.opts.length?2200:1200))})}
 $('#chx').onclick=()=>closeOv();
 /* goodies: unpack each item from the photos */
-const GIT=[['box','The kraft kit sleeve'],['cup','D-logo cup'],['stk','DesignUp sticker sheet'],['xmark','Crossroads sticker'],['pin','figr.design pin'],['rsk','Rubrik sticker sheet']].map(([id,nm])=>({id,nm,src:'photos/goodies/'+id+'.webp'}));
+const GIT=[['box','The kraft kit sleeve'],['mug','DesignUp stone mug'],['cup','D-logo cup'],['tag','DesignUp luggage tag'],['stk','DesignUp sticker sheet'],['fstk','figr sticker sheet'],['xmark','Crossroads sticker'],['pin','figr.design pin'],['rsk','Rubrik sticker sheet'],['ticket','figr lucky draw card']].map(([id,nm])=>({id,nm,src:'photos/goodies/'+id+'.webp'}));
 let gSel=0;
 function gBuild(){$('#gl1').innerHTML=GIT.map((q,i)=>`<button data-i="${i}" aria-label="${q.nm}"><img src="${q.src}" alt=""></button>`).join('');document.querySelectorAll('#gl1 button').forEach(b=>b.onclick=()=>gPick(+b.dataset.i))}
 function gPick(i){gSel=(i+GIT.length)%GIT.length;const q=GIT[gSel],st=$('#gstage'),cp=$('#gcap2');st.innerHTML='';const im=document.createElement('img');im.src=q.src;im.alt=q.nm;st.append(im);
@@ -1550,7 +1550,7 @@ const eggRings=[0,1,2].map(i=>add(new THREE.RingGeometry(2.45,2.6,64).rotateX(-M
 const CONF=160,conf=new THREE.InstancedMesh(new THREE.PlaneGeometry(.07,.11),new THREE.MeshBasicMaterial({side:THREE.DoubleSide,toneMapped:false}),CONF);conf.visible=false;conf.frustumCulled=false;scene.add(conf);
 const confD=Array.from({length:CONF},(_,i)=>({x:0,y:0,z:0,vx:0,vy:0,vz:0,r:0,s:0}));{const cc=['#e2367a','#ffd36b','#3d8af0','#22b383','#8f72ff','#ffffff'],c=new THREE.Color();for(let i=0;i<CONF;i++)conf.setColorAt(i,c.set(cc[i%cc.length]))}
 function confBurst(cx,cz,rad,y0,y1){confD.forEach(d=>{const a=Math.random()*6.28,r=Math.random()*rad;d.x=cx+Math.cos(a)*r;d.z=cz+Math.sin(a)*r;d.y=y0+Math.random()*(y1-y0);d.vx=(Math.random()-.5)*.6;d.vz=(Math.random()-.5)*.6;d.vy=-.6-Math.random()*.7;d.r=Math.random()*6;d.s=2+Math.random()*4});conf.visible=true}
-let eggIdle=0,eggCool=0,eggLx=0,eggLz=0;
+let eggIdle=0,eggArm=true,eggLx=0,eggLz=0;
 function eggGo(){const u=me.userData;if(u.seated)return;eggT=7;me.rotation.y=Math.PI;yaw=0;
  confBurst(0,0,2.2,3.2,4.8);setDance(me,'jump');
  if(sndOn&&AC&&AC.state==='running'){const t0=now();[523,659,784,1047,1319].forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t0+i*.09);g.gain.linearRampToValueAtTime(.045,t0+i*.09+.02);g.gain.exponentialRampToValueAtTime(.0005,t0+i*.09+.6);o.connect(g);g.connect(AC.destination);o.start(t0+i*.09);o.stop(t0+i*.09+.7)})}
@@ -1558,7 +1558,8 @@ function eggGo(){const u=me.userData;if(u.seated)return;eggT=7;me.rotation.y=Mat
  toast(state.egg?'Encore! The floor remembers you':'You found the DesignUp easter egg. Ten years in, and you’re dancing on it');if(!state.egg){state.egg=true;save()}}
 const eggM=new THREE.Object3D();
 function eggTick(dt){{const mp=me.position,still=mode==='walk'&&!path.length&&!me.userData.seated&&state.badge&&Math.hypot(mp.x,mp.z)<1.3&&Math.hypot(mp.x-eggLx,mp.z-eggLz)<.003;eggLx=mp.x;eggLz=mp.z;
-  if(still&&eggT<=0&&!(eggCool>t)){eggIdle+=dt;if(eggIdle>2.4){eggIdle=0;eggCool=t+14;eggGo()}}else eggIdle=0}
+  if(!still&&eggT<=0)eggArm=true;
+  if(still&&eggT<=0&&eggArm){eggIdle+=dt;if(eggIdle>2.4){eggIdle=0;eggArm=false;eggGo()}}else eggIdle=0}
  if(eggT<=0&&!conf.visible)return;const was=eggT;eggT=Math.max(0,eggT-dt);
  if(was>0&&eggT<=0){npcs.forEach(n=>{const nu=n.userData;if(nu.eg!==undefined){stopDance(n,nu.eg);delete nu.eg}});if(me.userData.dmv==='jump')stopDance(me)}const on=Math.min(1,eggT/1.2),hue=(t*.35)%1;
  eggGlow.material.color.setHSL(hue,.9,.6);eggGlow.material.opacity=.35*on*(.7+.3*Math.sin(t*8));
@@ -1690,9 +1691,9 @@ function buildVeh(type){const g=new THREE.Group();g.visible=false;scene.add(g);c
   [-1,1].forEach(sd=>{vMesh(new THREE.SphereGeometry(.035,10,8),ind,1.3,.95,sd*.27,g);vMesh(new THREE.BoxGeometry(.04,.07,.12),tail,-1.36,.6,sd*.45,g)});
   vMesh(new THREE.BoxGeometry(.02,.1,.26),M('#f6d32b',{roughness:.5}),1.38,.66,0,g);
   /* seats */
-  vRbox(.36,.1,.4,.04,bk,.3,.9,0,g);vRbox(.5,.12,1.02,.05,bk,-.85,.96,0,g);vRbox(.12,.46,1.02,.05,bk,-1.2,1.24,0,g);
+  vRbox(.36,.1,.44,.04,bk,0,.92,0,g);vRbox(.5,.12,1.02,.05,bk,-.85,.96,0,g);vRbox(.12,.46,1.02,.05,bk,-1.2,1.24,0,g);
   wheel(g,1.0,0,.25,.16);[-1,1].forEach(sd=>wheel(g,-.75,sd*.5,.25,.16));
-  const d=person({style:'shirt',shirt:'#c9b48a',hs:'short',noLan:true,beard:'#2b1d14'});d.scale.setScalar(.86);d.position.set(.42,.06,0);d.userData.hy=-.75;d.rotation.y=Math.PI/2;d.userData.pose='sit';g.add(d);v.props.push(d)}
+  const d=person({style:'shirt',shirt:'#c9b48a',hs:'short',noLan:true,beard:'#2b1d14'});d.scale.setScalar(.86);d.position.set(.02,.12,0);d.userData.hy=-.75;d.rotation.y=Math.PI/2;d.userData.pose='sit';g.add(d);v.props.push(d)}
  else if(type==='scooter'){v.hl=1;v.hw=.42;v.ry=.23;v.px=-.52;const bc=M(pick(['#c8372d','#e9e9ea','#2f6fb5','#8a8f96','#3f6b57']),{metalness:.25,roughness:.35}),bk=M('#1b1c20');
   [-.62,.62].forEach(wx=>wheel(g,wx,0,.25,.12));vMesh(new THREE.BoxGeometry(.62,.08,.36),bk,.05,.38,0,g);
   const ap=vMesh(new THREE.BoxGeometry(.14,.78,.44),bc,.44,.74,0,g);ap.rotation.z=-.2;vMesh(new THREE.BoxGeometry(.38,.08,.2),bc,.64,.56,0,g);
@@ -1874,8 +1875,8 @@ function cPlanNext(c,first){const p=c.n.position,R=()=>rnd()-.5,o=otherC(c),L=[]
   const fr=npcs.filter(n=>{const u=n.userData,q=n.position;return n.visible&&n.parent===scene&&!u.route&&!u.stage&&!u.net&&q.y>-.1&&q.y<.2&&['stand','talk','cup'].includes(u.pose)&&zoneAt(q.x,q.z)});
   if(fr.length){const n=pick(fr),a=rnd()*6.28;L.push({k:'friend',w:1.5,x:n.position.x+Math.sin(a)*.9,z:n.position.z+Math.cos(a)*.9,who:n,dur:30})}}
  if(first){const w=c===RAJ?'talk':'coffee',f=L.filter(a=>a.k===w&&!(a.room&&a.room.id==='huddle'));if(f.length)return pick(f)}
- /* now and then, end up where the other one is */
- if(o.act&&o.act.k!=='talk'&&o.act.k!=='friend'&&rnd()<.2)return Object.assign({},o.act,{x:o.act.x+(rnd()<.5?-1:1)*.9,z:o.act.z+.3,dur:30,meet:true});
+ /* their own agenda: avoid doing the same thing as the other one at the same time */
+ if(o.act)L.forEach(a=>{if(a.k===o.act.k||(a.room&&o.act.room===a.room))a.w*=.08});
  const ok=L.filter(a=>a.room||okPt(a,null));let tw=ok.reduce((s,a)=>s+a.w,0)*rnd();for(const a of ok){tw-=a.w;if(tw<=0)return a}return ok[0]}
 function cBegin(c,a){cStand(c);cDrop(c);if(c.act&&c.act.seat)SEATS_USED.delete(c.act.seat);c.act=Object.assign({arr:false},a);
  if(a.room){const r=a.room,fr=(r.free||[]).filter(s=>!SEATS_USED.has(s)).sort((x,y)=>Math.hypot(x.x-r.seat.x,x.z-r.seat.z)-Math.hypot(y.x-r.seat.x,y.z-r.seat.z));const s=fr[Math.floor(rnd()*Math.min(4,fr.length))];
@@ -1905,6 +1906,7 @@ function cBumpLine(c){const a=c.act,n=nm1();if(!a)return ctxLine(c);
   case 'booth':return fresh(c,['Photo booth! Get in the frame.','I need a new profile picture. How’s this?']);
   case 'goodies':return fresh(c,['Did you get your kit? The stickers are so good.']);
   case 'friend':return fresh(c,['Come meet my old teammate!','Small world. We worked together years ago.']);
+  case 'catchup':return fresh(c,['Quick Multiplier catch-up. Join us!','We’re swapping notes. What did you see?']);
   case 'bar':return fresh(c,['Kokum cooler? Trust me.','The bar queue is wild.']);
   case 'dance':return fresh(c,['Get on the floor!','Okay, one more song.']);
  }
@@ -1925,8 +1927,14 @@ function compTick(dt){const mp=me.position;
  /* ride home */
  if(ARR.want&&!cBye){cBye=true;COMP.forEach(c=>{if(cDist(c)<14){cStand(c);c.st='bye';c.path=[];const n=nm1();cSay(c,c===RAJ?`Bye${n?' '+n:''}! Send me your notes tonight.`:'Get home safe. Huddle on Monday!',6)}})}
  if(!ARR.want&&!ARR.riding)cBye=false;
- /* every few minutes one of them comes to find you */
- if(ui&&t>cSeek&&!hi&&!me.userData.seated){const c=pick(COMP.filter(c=>c.st==='own'&&!(c.act&&c.act.k==='talk'&&c.act.arr)));if(c&&cDist(c)>6){if(c.act&&c.act.seat)SEATS_USED.delete(c.act.seat);cStand(c);cDrop(c);c.act=null;c.st='seek';c.rt=0}cSeek=t+180+rnd()*120}
+ /* every few minutes the Multiplier folks meet up: one finds you, both find you, or the two of them catch up somewhere */
+ if(ui&&t>cSeek&&!hi&&!me.userData.seated){const free=COMP.filter(c=>c.st==='own'&&!(c.act&&c.act.k==='talk'&&c.act.arr)),r=rnd();
+  const pull=c=>{if(c.act&&c.act.seat)SEATS_USED.delete(c.act.seat);if(c.u.pose==='dance')stopDance(c.n);cStand(c);cDrop(c);c.act=null};
+  if(free.length===2&&r<.4&&free.some(c=>cDist(c)>6)){free.forEach(c=>{pull(c);c.st='seek';c.rt=0;c.hud=true})}
+  else if(free.length===2&&r<.7){const sp=partyOn?{x:39.5+rnd()*3,z:4+rnd()*3}:pick([{x:SPOTS.coffee.x+(rnd()-.5)*3,z:SPOTS.coffee.z+1.2},{x:SPOTS.moments.x+(rnd()-.5)*2,z:SPOTS.moments.z+1},{x:SPOTS.goodies.x,z:SPOTS.goodies.z+1.2}]);
+   const ry=rnd()*6.28;free.forEach((c,i)=>{pull(c);const sd=i?1:-1,x=sp.x+Math.sin(ry)*.55*sd,z=sp.z+Math.cos(ry)*.55*sd;const a={k:'catchup',x,z,dur:35};if(!okPt(a,null)){a.x=sp.x+sd*.6;a.z=sp.z}cBegin(c,a)})}
+  else{const c=pick(free.filter(c=>cDist(c)>6));if(c){pull(c);c.st='seek';c.rt=0;c.hud=false}}
+  cSeek=t+150+rnd()*100}
  /* Raj and Aastha chatting when they’re together and you’re nearby */
  if(ui&&t>cNext&&!hi){const a=RAJ.n.position,b=AAS.n.position;if(RAJ.st==='own'&&AAS.st==='own'&&Math.hypot(a.x-b.x,a.z-b.z)<3&&cDist(RAJ)<10&&!RAJ.path.length&&!AAS.path.length&&t>RAJ.sayEnd&&t>AAS.sayEnd){const d=pick(DUO),s=d[0]==='R'?RAJ:AAS;cSay(s,d[1]);cQ(otherC(s),t+3.4,d[2]);cNext=t+30+rnd()*20}else cNext=t+4}
  COMP.forEach(c=>{const n=c.n,u=c.u,P=n.position;let mv=false;
@@ -1936,13 +1944,16 @@ function compTick(dt){const mp=me.position;
   else if(c.st==='walkin'){const tg=trailAt(c===RAJ?1.5:2.4);if(tg){const gd=Math.hypot(tg.x-P.x,tg.z-P.z);if(gd>.8||(c.path.length&&gd>.25))c.path=segHits(P,tg)?c.path:[{x:tg.x,z:tg.z}];else c.path=[]}
     const d=cDist(c);c.sp=d>3?Math.min(7.6,3+(d-2.4)*1.6):3.2;mv=cMove(c,dt);if(!mv)cFace(c,mp.x,mp.z,dt)}
   else if(c.st==='own')mv=cOwn(c,dt);
-  else if(c.st==='seek'){const d=cDist(c);if(mode!=='walk'||d<2.2){if(d<2.2&&ui){cSay(c,fresh(c,[`Found you! ${ctxLine(c)}`,`There you are${nm1()?', '+nm1():''}. ${aboutRoom(pick(ROOMS))}`]));c.hold=t+8;c.greetT=t}c.st='own';c.path=[];c.act={k:'chat',arr:true,until:t+8,dur:8}}
-    else{if(t>c.rt){c.rt=t+1.2;cGo(c,mp.x,mp.z)}c.sp=Math.min(6,3.4+d*.1);mv=cMove(c,dt)}}
+  else if(c.st==='seek'){const d=cDist(c);if(mode!=='walk'||d<2.2){if(d<2.2&&ui){const o=otherC(c),first=!(c.hud&&o.act&&o.act.k==='chat'&&o.act.arr);
+     cSay(c,c.hud?(first?fresh(c,['Multiplier huddle! How’s everyone’s day going?','Team check-in! What have you two been up to?']):fresh(c,[ctxLine(c),'Made it! I’ve got notes to share.'])):fresh(c,[`Found you! ${ctxLine(c)}`,`There you are${nm1()?', '+nm1():''}. ${aboutRoom(pick(ROOMS))}`]));c.hold=t+(c.hud?12:8);c.greetT=t}
+    const hd=c.hud?14:8;c.hud=false;c.st='own';c.path=[];c.act={k:'chat',arr:true,until:t+hd,dur:hd}}
+    else{if(t>c.rt){c.rt=t+1.2;let ox=0,oz=0;if(c.hud&&d>.1){const sd=c===RAJ?.9:-.9;ox=-(P.z-mp.z)/d*sd;oz=(P.x-mp.x)/d*sd}const q={x:mp.x+ox,z:mp.z+oz};if(okPt(q,null))cGo(c,q.x,q.z);else cGo(c,mp.x,mp.z)}c.sp=Math.min(6,3.4+d*.1);mv=cMove(c,dt)}}
   else if(c.st==='bye'){u.pose='wave';if(ARR.v)cFace(c,ARR.v.x,LZ,dt);else cFace(c,mp.x,mp.z,dt);if(!ARR.want&&!ARR.riding){c.st='own';c.act=null}}
   /* you bump into them */
   if(ui&&c.st==='own'&&!hi&&cDist(c)<2.6&&t>(c.greetT||0)+55&&t>c.sayEnd&&!c.q.length&&t-cMv<3){c.greetT=t;c.hold=t+6;cSay(c,cBumpLine(c));if(!c.sat&&!(c.act&&c.act.dance))u.pose='wave',c.waveEnd=t+1.2}
   if(c.waveEnd&&t>c.waveEnd){c.waveEnd=0;if(u.pose==='wave')u.pose='stand'}
   if(!c.sat&&!c.waveEnd&&c.st!=='bye'&&!['dance','sit','eat'].includes(u.pose)){const talking=t<c.sayEnd||(c.act&&c.act.who&&c.act.arr&&Math.sin(t*.7+u.ph)>-.2);u.pose=!mv&&talking?'talk':'stand'}
+  if(!mv&&!c.sat){const o=otherC(c),Q=o.n.position,ex=P.x-Q.x,ez=P.z-Q.z,ed=Math.hypot(ex,ez);if(ed<.75&&ed>1e-3&&!o.sat){const k=Math.min(.75-ed,dt*2);P.x+=ex/ed*k;P.z+=ez/ed*k;collide(P)}}
   if(!mv&&!c.sat&&me.visible){const dx=P.x-mp.x,dz=P.z-mp.z,dd=Math.hypot(dx,dz);if(dd<.8&&dd>1e-3){const k=Math.min(.8-dd,dt*2.5);P.x+=dx/dd*k;P.z+=dz/dd*k;collide(P)}}
   n.visible=c.st!=='off';pose(n,t,mv,c.sp>5?13:9);
   const show=ui&&n.visible,hy=P.y+2.2;
