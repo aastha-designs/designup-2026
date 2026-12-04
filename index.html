@@ -1213,7 +1213,7 @@ $('#gprev').onclick=()=>gstep(-1);$('#gnext').onclick=()=>gstep(1);
 function goSpot(k){const q=SPOTS[k];path=plan(q.x,q.z,null);walkLabel=q.name;onArrive=()=>grab(k);stuck=0;$('#walkbar').classList.remove('hidden');$('#ghost').classList.add('hidden')}
 /* footsteps */
 let AC=null,noiseB=null,stepBus=null,lastSw=0,sndOn=true;try{sndOn=localStorage.getItem('du-snd')!=='off'}catch(e){}
-let clapP=null;function clapLoad(){if(!AC)return Promise.resolve(false);if(!clapP)clapP=fetch('applause.m4a').then(r=>r.arrayBuffer()).then(ab=>new Promise((res,rej)=>AC.decodeAudioData(ab,res,rej))).then(b=>{AC._clap=b;return true}).catch(()=>false);return clapP}
+let clapP=null;function clapLoad(){if(!AC)return Promise.resolve(false);if(!clapP)clapP=fetch('applause.mp4').then(r=>r.arrayBuffer()).then(ab=>new Promise((res,rej)=>AC.decodeAudioData(ab,res,rej))).then(b=>{AC._clap=b;return true}).catch(()=>false);return clapP}
 function audio(){if(AC)return AC;const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C();setTimeout(clapLoad,0);const n=AC.sampleRate*.25;noiseB=AC.createBuffer(1,n,AC.sampleRate);const d=noiseB.getChannelData(0);let lb=0;for(let i=0;i<n;i++){lb=(lb+.06*(Math.random()*2-1))/1.06;d[i]=lb*3.2*Math.pow(1-i/n,1.5)}stepBus=AC.createGain();stepBus.gain.value=.8;const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1800;stepBus.connect(lp).connect(AC.destination);return AC}
 addEventListener('pointerdown',()=>{const a=audio();if(a&&a.state==='suspended')a.resume()});addEventListener('keydown',()=>{const a=audio();if(a&&a.state==='suspended')a.resume()});
 function footstep(fast){if(!sndOn||!AC||AC.state!=='running')return;const base=AC.currentTime+Math.random()*.025,vol=(fast?.07:.05)*(.7+Math.random()*.5);
