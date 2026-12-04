@@ -6,7 +6,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&family=Caveat:wght@600&family=Outfit:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: a team share-out that feels like walking back into the conference
    IDEA the venue itself: hotel lobby, registration desk, session rooms with lit door signs, slides on each stage screen
@@ -91,12 +91,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 #bprt .prn small{position:absolute;left:18px;top:12px;font:600 12px "Barlow Condensed",sans-serif;text-transform:uppercase;color:#9aa0ab;letter-spacing:.08em}
 #bprt .led{position:absolute;right:16px;top:14px;width:8px;height:8px;border-radius:50%;background:#22b383;box-shadow:0 0 8px #22b383;animation:blink .3s steps(2) infinite}
 @keyframes blink{50%{opacity:.25}}
-#bprt .clip{position:absolute;left:50%;top:calc(16% + 54px);transform:translateX(-50%);width:220px;height:290px;overflow:hidden}
-#bprt .card{position:absolute;left:0;top:0;width:220px;height:280px;border-radius:12px;background:#fbf8f2;color:#14161b;box-shadow:0 10px 24px rgba(0,0,0,.4);display:flex;flex-direction:column;justify-content:flex-end;padding:18px;box-sizing:border-box;transform:translateY(-100%);animation:prnOut 1.25s steps(16) forwards;border-top:34px solid var(--c)}
-#bprt .card .hole{position:absolute;top:-24px;left:50%;width:36px;height:9px;margin-left:-18px;border-radius:5px;background:#fbf8f2}
-#bprt .card small{font:600 12px "Barlow Condensed",sans-serif;text-transform:uppercase;color:#6b6760}
-#bprt .card b{font:700 34px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;margin:4px 0;word-break:break-word}
-#bprt .card span{font:600 14px "Barlow Condensed",sans-serif;text-transform:uppercase;color:#6b6760}
+#bprt .clip{position:absolute;left:50%;top:calc(16% + 54px);transform:translateX(-50%);width:220px;height:322px;overflow:hidden}
+#bprt .card{position:absolute;left:0;top:0;width:220px;height:312px;border-radius:12px;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.4);transform:translateY(-100%);animation:prnOut 1.25s steps(16) forwards}
+#bprt .card svg{display:block;width:100%;height:100%}
 #bprt .card::after{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:rgba(226,54,122,.5);animation:scan 1.25s linear forwards}
 @keyframes prnOut{to{transform:translateY(0)}}@keyframes scan{to{top:100%;opacity:0}}
 .cfx{position:fixed;left:0;top:0;width:8px;height:12px;border-radius:2px;z-index:31;pointer-events:none}
@@ -176,6 +173,15 @@ button{font:inherit;color:inherit;cursor:pointer}
 .sws label{display:block;width:34px;height:34px;border-radius:50%;background:var(--c);cursor:pointer;border:3px solid transparent}
 .sws input:checked+label{border-color:#fff}
 .sws input:focus-visible+label{outline:2px solid #fff;outline-offset:2px}
+.dbadge{width:var(--w,240px);aspect-ratio:240/340;perspective:900px;cursor:pointer;flex:none}
+.dbadge .in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.3,.5,1)}
+.dbadge.flip .in{transform:rotateY(180deg)}
+.dbadge .fc{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;overflow:hidden;box-shadow:0 8px 22px rgba(0,0,0,.45)}
+.dbadge .fc.bk{transform:rotateY(180deg)}
+.dbadge svg{display:block;width:100%;height:100%}
+.btop{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:start}
+.btop .bf{display:grid;gap:12px}
+.btop .hint{display:block;margin-top:8px;font-size:11px;color:var(--mute);text-align:center}
 .bprev{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;padding:12px;border-radius:10px;background:#f4f1ea;color:#14161b}
 .bprev .strap{width:12px;align-self:stretch;border-radius:4px;background:var(--c)}
 .bprev small{display:block;font:600 12px "Barlow Condensed",sans-serif;text-transform:uppercase;color:#6b6760}
@@ -200,6 +206,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* goodies */
 #goody .gk{width:min(980px,100%);height:min(640px,100%);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);overflow:hidden}
 #goody .gst{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:0;background:#1d1a18 radial-gradient(rgba(255,255,255,.05) 1px,transparent 1.2px) 0 0/9px 9px}
+#goody .gclose{flex:1 1 auto;position:relative;min-height:0;display:flex;align-items:center;justify-content:center;padding:44px 18px 14px;background:radial-gradient(ellipse at 50% 38%,#fbf6ee 0,#e6dccd 55%,#c3b6a3 100%)}
+#goody .gclose[hidden],#goody .gview[hidden]{display:none}
+#goody .gart{width:100%;max-width:620px;aspect-ratio:4/3;max-height:100%;perspective:900px}
+#goody .gart svg{width:100%;height:100%;display:block;animation:gpop .5s cubic-bezier(.2,1.3,.4,1);transition:transform .25s ease-out;transform-style:preserve-3d}
+@keyframes gpop{from{opacity:0;transform:translateY(18px) scale(.92) rotate(-3deg)}}
+#goody .gback{position:absolute;left:14px;top:12px;padding:6px 12px;border-radius:8px;border:0;background:rgba(20,22,27,.82);color:#fff;font:600 14px "Barlow Condensed",sans-serif;text-transform:uppercase;cursor:pointer}
+#goody .gback:focus-visible{outline:3px solid #ffd36b}
 #goody .gview{position:relative;flex:0 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;padding:18px}
 #goody .gframe{position:relative;max-width:100%;max-height:100%;line-height:0;box-shadow:0 18px 40px rgba(0,0,0,.5);border-radius:6px;overflow:visible}
 #goody .gframe img{max-width:100%;max-height:calc(min(640px,100vh) - 150px);border-radius:6px;display:block;animation:gfade .35s ease}
@@ -310,7 +323,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <div id="finale" class="hidden" role="dialog" aria-label="DesignUp 2026 wrap-up"></div>
 <div id="partyov" class="ov hidden"><div class="pt panel" role="dialog" aria-label="After party"><small>DesignUp 2026 · That’s a wrap</small><h2>Two days. Sixteen talks. One party.</h2><p>You made it through every session. Everyone is heading to the terrace for the after party: a DJ set, dinner, a mocktail bar and time to meet the people behind the talks. Grab a drink, take a seat at the long table and swap cards with someone new.</p><div class="ptb"><button class="cta" id="ptgo">Take me to the party</button><button class="cta x" data-close style="background:#2b2e36">Later</button></div></div></div>
 <div id="goody" class="ov hidden"><div class="gk panel" role="dialog" aria-label="Your goodies">
- <div class="gst"><div class="gview"><div class="gframe" id="gframe"><img id="gimg2" alt=""></div></div><div class="gth" id="gth"></div></div>
+ <div class="gst"><div class="gview" id="gview"><div class="gframe" id="gframe"><img id="gimg2" alt=""></div></div><div class="gclose" id="gclose" hidden><button class="gback" id="gback">← Back to the flat lay</button><div class="gart"></div></div><div class="gth" id="gth"></div></div>
  <div class="gkb"><header><div><small>DesignUp 2026 · Delegate kit</small><h2>Unpack your goodies</h2></div><button class="x kc" data-close>Esc</button></header>
   <div class="gprog" id="gprog"><span><b id="gcnt">0 of 0</b> unpacked</span><div class="gbar"><i id="gbari"></i></div></div>
   <div class="gdet" id="gdet"></div>
@@ -344,9 +357,10 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="sheet panel" role="dialog" aria-label="Registration" style="width:min(440px,100%)">
     <header><h2>Registration</h2><button class="x kc" data-close>Esc</button></header>
     <form id="bform">
-      <div class="bcol"><div class="bprev" id="bprev"><div class="strap"></div><div><small>DesignUp 2026 · Delegate</small><b id="bpn">Your name</b><small id="bpr">Product designer</small></div></div>
+      <div class="bcol"><div class="btop"><div><div class="dbadge" id="bprev" style="--w:150px" role="button" tabindex="0" aria-label="Badge preview. Click to flip"><div class="in"><div class="fc fr"></div><div class="fc bk"></div></div></div><small class="hint">Click to flip</small></div><div class="bf">
       <label>Name on your badge<input id="badge-name" maxlength="24" autocomplete="off" required></label>
-      <label>What you do<select id="badge-role"><option>Product designer</option><option>Senior product designer</option><option>Design lead</option><option>UX researcher</option><option>Content designer</option><option>Design engineer</option><option>Guest</option></select></label>
+      <label>Company<input id="badge-co" maxlength="22" autocomplete="off" placeholder="Where you work"></label>
+      <label>What you do<select id="badge-role"><option>Product designer</option><option>Senior product designer</option><option>Design lead</option><option>UX researcher</option><option>Content designer</option><option>Design engineer</option><option>Guest</option></select></label></div></div>
       <label>Lanyard<div class="sws" id="sws"></div></label>
       <button class="cta" type="submit" style="justify-content:center;font-size:19px;padding:12px">Print badge and walk in</button>
       </div>
@@ -500,6 +514,57 @@ const add=(g,m,x,y,z,sh)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);if(
 const texs=[];
 const tex=(w,h,fn)=>{const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.anisotropy=MAXA;
  t.redraw=()=>{const x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.textAlign='left';fn(x,w,h);t.needsUpdate=true};texs.push(t);return t};
+/* the real DesignUp 26 badge */
+const BES=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+function qrPath(str,x0,y0,sz){let h=2166136261;for(const ch of String(str))h=Math.imul(h^ch.charCodeAt(0),16777619);const R=()=>((h=Math.imul(h^(h>>>15),2246822507)^Math.imul(h^(h>>>13),3266489909))>>>0)/4294967296;
+ const N=25,m=sz/N,g=[];for(let y=0;y<N;y++)for(let x=0;x<N;x++){const f=(fx,fy)=>x>=fx-1&&x<=fx+7&&y>=fy-1&&y<=fy+7;let d;
+  const fin=[[0,0],[N-7,0],[0,N-7]].find(([fx,fy])=>f(fx,fy));if(fin){const dx=x-fin[0],dy=y-fin[1];d=dx>=0&&dx<7&&dy>=0&&dy<7&&(dx===0||dx===6||dy===0||dy===6||(dx>1&&dx<5&&dy>1&&dy<5))}
+  else if(x>=16&&x<=20&&y>=16&&y<=20){const dx=x-16,dy=y-16;d=dx===0||dx===4||dy===0||dy===4||(dx===2&&dy===2)}else if(y===6||x===6)d=(x+y)%2===0;else d=R()<.5;
+  if(d)g.push(`M${(x0+x*m).toFixed(2)} ${(y0+y*m).toFixed(2)}h${m.toFixed(2)}v${m.toFixed(2)}h-${m.toFixed(2)}z`)}return g.join('')}
+const LOGO=(x,y,dark)=>`<g transform="translate(${x} ${y})"><rect x="0" y="-9" width="13" height="13" rx="2.5" fill="#15161a"/><path d="M3.5 -6v7h3a3.5 3.5 0 0 0 0-7z" fill="#fff"/><path d="M5 -3l2-2.5 2 2.5" stroke="#15161a" stroke-width="1.2" fill="none"/><text x="16" y="-6" font-size="5" font-style="italic" fill="#333">the</text><text x="16" y="1" font-size="8.5" font-weight="800" fill="#15161a" letter-spacing="-.2">DesignUp</text><text x="16" y="8" font-size="7" font-weight="500" fill="#333">Decade</text></g>`;
+let BSN=0;function badgeSVG(b,side){const u='b'+(++BSN);const font=`font-family="Outfit,Inter,sans-serif"`;
+ const holes=`<g><circle cx="22" cy="15" r="5.5" fill="#2a2a2e"/><circle cx="22" cy="15" r="5.5" fill="none" stroke="#c9cdd3" stroke-width="1.4"/><circle cx="218" cy="15" r="5.5" fill="#2a2a2e"/><circle cx="218" cy="15" r="5.5" fill="none" stroke="#c9cdd3" stroke-width="1.4"/></g>`;
+ if(side==='back'){const PK='#e2307f',PU='#8b4fd6';let st='';for(let o=0;o<=10;o+=5)st+=`<path d="M${8+o} 0V92A${20-o} ${20-o} 0 0 0 28 ${112-o}H212A${10+o} ${10+o} 0 0 1 ${222+o} 122V300" stroke="${PK}" stroke-width="2.6" fill="none"/>`;
+  for(let o=0;o<=10;o+=5)st+=`<path d="M0 ${118+o}L24 ${136+o}L0 ${154+o}" stroke="${PU}" stroke-width="2.6" fill="none"/>`;
+  const sp=[['SAP',56,196,'900',13,'#1c4fa1'],['JPMorganChase',120,196,'500',9.5,'#222'],['dentsu',186,196,'700',11,'#222'],['rubrik',56,218,'500',11,'#222'],['Adobe',120,218,'800',11.5,'#222'],['ATLASSIAN',186,218,'800',8.5,'#222'],['Jar',56,240,'700',11,'#222'],['figr',120,240,'500',12,'#222'],['ATLAS',186,238,'800',9,'#222'],['CHITKARA',56,262,'800',8.5,'#222'],['NN/g',120,262,'500',12,'#222']]
+   .map(([t,x,y,w,f,c])=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${f}" font-weight="${w}" fill="${c}">${t}</text>`).join('')+`<text x="186" y="246" text-anchor="middle" font-size="5" font-weight="600" fill="#444" letter-spacing=".4">SKILLTECH UNIVERSITY</text><text x="56" y="269" text-anchor="middle" font-size="4.6" fill="#444" letter-spacing=".5">UNIVERSITY</text>`;
+  return `<svg viewBox="0 0 240 340" xmlns="http://www.w3.org/2000/svg" ${font}><defs><clipPath id="bkc${u}"><rect width="240" height="340" rx="12"/></clipPath></defs><g clip-path="url(#bkc${u})"><rect width="240" height="340" fill="#f7efdf"/>${st}
+   <text x="120" y="30" text-anchor="middle" font-size="12" font-weight="500" fill="#1d1d1f" letter-spacing=".5">OCTOBER</text>
+   <text x="70" y="63" text-anchor="middle" font-size="28" font-weight="700" fill="${PK}">02</text><text x="70" y="77" text-anchor="middle" font-size="7.5" fill="${PK}">WORKSHOPS</text>
+   <line x1="104" y1="44" x2="104" y2="80" stroke="#444" stroke-width="1"/><text x="160" y="63" text-anchor="middle" font-size="28" font-weight="700" fill="${PK}">03-04</text><text x="160" y="77" text-anchor="middle" font-size="7.5" fill="${PK}">CONFERENCE DAYS</text>
+   <g transform="translate(83 146)"><path d="M0-8l10 10M10-8L0 2" stroke="${PK}" stroke-width="3.2"/><path d="M0-8l10 10" stroke="${PU}" stroke-width="3.2"/></g>${LOGO(98,147)}
+   <text x="120" y="172" text-anchor="middle" font-size="14" font-weight="700" fill="${PK}">Special thanks to</text><rect x="98" y="177" width="44" height="2" rx="1" fill="${PK}"/>
+   ${sp}<rect x="164" y="252" width="46" height="46" rx="4" fill="#fff"/><path d="${qrPath('26.designup.io/schedule',168,256,38)}" fill="#15161a"/>
+   <rect y="300" width="240" height="40" fill="#5a1f33"/><text x="14" y="316" font-size="8.5" fill="#f27cb3">26.designup.io</text><text x="14" y="330" font-size="8.5" fill="#f27cb3">#DUp26 #DesignAtCrossroads</text>
+   <text x="187" y="320" text-anchor="middle" font-size="5" fill="#f27cb3">Scan this QR for</text><text x="187" y="327" text-anchor="middle" font-size="5" fill="#f27cb3">the Conf Schedule</text>${holes}</g></svg>`}
+ const B='#3a55c8',BD='#24389c',G='#3fbf86';const nm=(b&&b.name||'Your name').trim().split(/\s+/),fn=nm[0],ln=nm.slice(1).join(' '),co=b&&(b.co||'').trim()||(b&&b.role)||'Attendee';
+ const fs=(t,mx)=>Math.min(mx,124/(Math.max(4,t.length)*.56)).toFixed(1);const id=(()=>{let h=0;for(const c of (b&&b.name)||'x')h=(h*31+c.charCodeAt(0))%999983;return 'DUP26-'+String(h%1000000).padStart(6,'0')+'-1'})();
+ let st='';for(let o=0;o<=10;o+=5)st+=`<path d="M${6+o} 0V130A${30-o} ${30-o} 0 0 0 36 ${160-o}H70" stroke="${B}" stroke-width="2.6" fill="none"/>`;
+ for(let o=0;o<=10;o+=5)st+=`<path d="M0 ${196+o}H70" stroke="${G}" stroke-width="2.6" fill="none"/>`;
+ for(let o=0;o<=10;o+=5)st+=`<path d="M${224+o} 0V340" stroke="${B}" stroke-width="2.6" fill="none"/>`;
+ for(let o=0;o<=10;o+=5)st+=`<path d="M${208+o} 0V${168-o}A${10+o} ${10+o} 0 0 1 ${198} ${178}" stroke="${G}" stroke-width="2.6" fill="none"/>`;
+ for(let o=0;o<=10;o+=5)st+=`<path d="M170 ${226+o}A${30-o} ${30-o} 0 0 1 ${200-o} 256V285" stroke="${B}" stroke-width="2.6" fill="none"/>`;
+ return `<svg viewBox="0 0 240 340" xmlns="http://www.w3.org/2000/svg" ${font}><defs><clipPath id="frc${u}"><rect width="240" height="340" rx="12"/></clipPath><linearGradient id="frg${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9f6ee"/><stop offset="1" stop-color="#dcefe5"/></linearGradient></defs><g clip-path="url(#frc${u})"><rect width="240" height="340" fill="url(#frg${u})"/>${st}
+  ${LOGO(90,38)}<text x="121" y="84" text-anchor="middle" font-size="37" font-weight="900" fill="${BD}" letter-spacing="-1.2" textLength="200" lengthAdjust="spacingAndGlyphs">DesignUp26</text><text x="120" y="82.5" text-anchor="middle" font-size="37" font-weight="900" fill="${B}" letter-spacing="-1.2" textLength="200" lengthAdjust="spacingAndGlyphs">DesignUp26</text>
+  <rect x="52" y="94" width="136" height="174" rx="2" fill="#fbfcfa" stroke="#d5e5dc"/>
+  <text x="120" y="117" text-anchor="middle" font-size="${fs(fn,18)}" font-weight="700" fill="#1a1a1c">${BES(fn)}</text>
+  <text x="120" y="136" text-anchor="middle" font-size="${fs(ln||' ',15)}" font-weight="400" fill="#55575c">${BES(ln)}</text>
+  <text x="120" y="${ln?155:136}" text-anchor="middle" font-size="${fs(co,15)}" font-weight="700" fill="#1a1a1c">${BES(co)}</text>
+  <rect x="76" y="${ln?162:146}" width="88" height="88" fill="#fff"/><path d="${qrPath((b&&b.name||'')+co,80,ln?166:150,80)}" fill="#111"/>
+  <text x="120" y="${ln?259:243}" text-anchor="middle" font-size="6" font-weight="500" fill="#333" letter-spacing=".3">${id}</text>
+  <text x="120" y="314" text-anchor="middle" font-size="34" font-weight="800" fill="${B}" letter-spacing="-.8">Attendee</text>
+  <text transform="translate(27 300) rotate(-90)" font-size="9.5" font-weight="700" fill="${B}" letter-spacing=".3">DUp26 / LINE-A</text>
+  <text transform="translate(213 230) rotate(90)" font-size="8.5" font-weight="500" fill="${B}" letter-spacing=".2">Design At Cross-Roads</text>${holes}</g></svg>`}
+function fillBadge(el,b){el.querySelector('.fr').innerHTML=badgeSVG(b,'front');el.querySelector('.bk').innerHTML=badgeSVG(b,'back')}
+let BTX=null;function badgeTex(){if(BTX)return BTX;BTX=tex(120,170,(x,W,H)=>{const B='#3a55c8',G='#3fbf86';x.fillStyle='#e3f3ea';x.fillRect(0,0,W,H);x.lineWidth=2;
+  x.strokeStyle=B;for(let o=0;o<9;o+=4){x.beginPath();x.moveTo(5+o,0);x.lineTo(5+o,70);x.stroke()}for(let o=0;o<9;o+=4){x.beginPath();x.moveTo(111+o,0);x.lineTo(111+o,H);x.stroke()}
+  x.strokeStyle=G;for(let o=0;o<9;o+=4){x.beginPath();x.moveTo(0,98+o);x.lineTo(30,98+o);x.stroke();x.beginPath();x.moveTo(101+o,0);x.lineTo(101+o,80);x.stroke()}
+  x.fillStyle=B;x.font='900 18px Outfit, Inter, sans-serif';x.textAlign='center';x.fillText('DesignUp26',W/2,36,98);
+  x.fillStyle='#fbfcfa';x.fillRect(27,46,66,86);x.fillStyle='#222';x.fillRect(40,52,40,6);x.fillStyle='#888';x.fillRect(44,62,32,4);x.fillStyle='#222';x.fillRect(42,70,36,5);
+  x.fillStyle='#111';x.fillRect(42,82,36,36);x.fillStyle='#fff';for(let i=0;i<40;i++)x.fillRect(44+((i*7)%32),84+((i*11)%32),4,4);[[42,82],[66,82],[42,106]].forEach(([a,c])=>{x.fillStyle='#fff';x.fillRect(a+2,c+2,8,8);x.fillStyle='#111';x.fillRect(a+4,c+4,4,4)});
+  x.fillStyle=B;x.font='800 19px Outfit, Inter, sans-serif';x.fillText('Attendee',W/2,156)});
+ if(document.fonts&&document.fonts.load)document.fonts.load('900 20px Outfit').then(()=>BTX.redraw()).catch(()=>{});return BTX}
+
 let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
 const SHIRTS=['#e8e2d6','#30343d','#7a8fa6','#b5523b','#3f6b57','#d8b45a','#5b4a8a','#c96f8a','#2f5d8a','#eeeeee','#e07b39'],SKINS=['#8a5a3c','#a8714d','#c48d65','#6e452d','#d9a882','#b98262'],PANTS=['#2b2e36','#3b4a63','#5a4a3a','#6b6f78','#c9b99a','#1f2a3a'],HAIRS=['#1e1a18','#2b1d14','#3a2a1e','#5a5550','#141210','#6b4a2e'];
 const pick=a=>a[Math.floor(rnd()*a.length)];
@@ -655,7 +720,7 @@ function person(o){o=o||{};
  hm.side=THREE.DoubleSide;
  const style=o.style||pick(['shirt','shirt','kurta','dress','shirt','tee']),hs=o.hs||pick(['short','short','long','bun','crop','long']);
  const g=new THREE.Group(),body=new THREE.Group();g.add(body);
- const mk=(gm,mat,x,y,z,sh)=>{const m=new THREE.Mesh(gm,mat);m.position.set(x,y,z);m.castShadow=!!sh;return m};
+ const mats2=[];const mk=(gm,mat,x,y,z,sh)=>{const m=new THREE.Mesh(gm,mat);m.position.set(x,y,z);m.castShadow=!!sh;return m};
  const legM=style==='dress'?km:pm;
  /* short, rounded legs with dome shoes */
  const legs=[-1,1].map(sd=>{const th=limb(.3,.058,.052,legM);th.position.set(sd*.078,.66,0);th.add(mk(geo('mknee0',()=>new THREE.SphereGeometry(.058,10,8)),legM,0,0,0));const sn=limb(.29,.052,.046,legM);sn.position.y=-.3;th.add(sn);sn.add(mk(geo('mknee',()=>new THREE.SphereGeometry(.052,10,8)),legM,0,0,0));
@@ -687,13 +752,13 @@ function person(o){o=o||{};
   const fa=limb(.22,.042,.038,bare?km:sm);fa.position.y=-.24;fa.add(mk(geo('melb',()=>new THREE.SphereGeometry(.042,8,6)),bare?km:sm,0,0,0));ua.add(fa);fa.add(mk(geo('mhand2',()=>new THREE.SphereGeometry(.062,12,10)),km,0,-.245,0));return {ua,fa}});
  /* lanyard + badge */
  if(!o.noLan)[-1,1].forEach(sd=>{const s=mk(geo('mstrap',()=>new THREE.BoxGeometry(.03,.22,.012)),lm,sd*.07,1.06,.138);s.rotation.z=sd*.42;s.rotation.x=-.12;body.add(s)});
- if(!o.noLan){const card=mk(geo('mcard',()=>new THREE.BoxGeometry(.13,.16,.02)),cm,0,.93,.146);body.add(card);
- body.add(mk(geo('mcardb',()=>new THREE.BoxGeometry(.13,.045,.022)),lm,0,.985,.147))}
+ if(!o.noLan){const bm=M('#ffffff',Object.assign({roughness:.55},op));bm.map=badgeTex();const card=mk(geo('mcard2',()=>new THREE.BoxGeometry(.12,.17,.012)),[cm,cm,cm,cm,bm,cm],0,.925,.146);body.add(card);mats2.push(bm);
+ body.add(mk(geo('mcardb2',()=>new THREE.BoxGeometry(.06,.014,.016)),lm,0,1.016,.146))}
  /* props */
  const cup=new THREE.Group();cup.add(mk(geo('cup',()=>new THREE.CylinderGeometry(.05,.038,.12,10)),M('#f4efe6'),0,0,0),mk(geo('sleeve',()=>new THREE.CylinderGeometry(.052,.045,.05,10)),M('#b5523b'),0,-.005,0));cup.position.set(0,-.27,.07);cup.visible=false;arms[1].fa.add(cup);
  const plate=new THREE.Group();plate.add(mk(geo('plate',()=>new THREE.CylinderGeometry(.17,.13,.025,16)),M('#ffffff'),0,0,0),mk(geo('food',()=>new THREE.SphereGeometry(.09,10,6,0,Math.PI*2,0,1.2)),M('#d89a3a'),.04,.01,0));plate.position.set(0,-.27,.1);plate.visible=false;arms[0].fa.add(plate);
  const bag=new THREE.Group();bag.add(mk(geo('bag',()=>new THREE.BoxGeometry(.3,.34,.08)),M('#16171b',{roughness:.95}),0,0,0,1));bag.add(mk(geo('bagl',()=>new THREE.BoxGeometry(.14,.14,.005)),M('#e8a33d',{emissive:'#e2367a',emissiveIntensity:.25}),0,-.03,-.043));const bs=mk(geo('mbstrap',()=>new THREE.BoxGeometry(.025,.5,.012)),M('#16171b'),.1,.34,0);bs.rotation.z=-.3;bag.add(bs);bag.position.set(-.29,.8,-.04);bag.visible=false;body.add(bag);bag.userData.strap=bs;
- g.userData={legs,arms,head,body,cup,plate,bag,lan:lm,ph:rnd()*6,pose:'stand',carry:null,mats:[sm,km,pm,hm,lm,shm,em,cm]};
+ g.userData={legs,arms,head,body,cup,plate,bag,lan:lm,ph:rnd()*6,pose:'stand',carry:null,mats:[sm,km,pm,hm,lm,shm,em,cm].concat(mats2)};
  return g}
 const DMV={
  jump:(p,u,L,A,B,t,ph)=>{const b=t*3.3+ph*.3,h=Math.pow(Math.abs(Math.sin(b)),.8),lift=h*.38,k=Math.floor(b/Math.PI);B.position.y=lift;
@@ -1273,29 +1338,109 @@ const GPH=[{src:'photos/g-kit.jpg',nm:'The flat lay',alt:'Everything in the kit 
 const GIT=[
  {id:'tee',g:1,nm:'The DesignUp Decade tee',c:'#16171b',ph:0,x:16,y:27,d:'Black tee with the rainbow D, the mark of ten years of DesignUp.'},
  {id:'tote',g:1,nm:'The DesignUp Decade tote',c:'#2b2e36',ph:2,x:52,y:66,d:'Black canvas tote with the rainbow D and “the DesignUp decade” across the front.'},
- {id:'box',g:1,nm:'The kit box',c:'#9c9d99',ph:1,x:42,y:22,d:'Everything arrives in a grey box with a typewriter on the lid.'},
- {id:'mugs',g:1,nm:'D-logo mugs',c:'#8fc7b0',ph:0,x:48,y:22,d:'A pair of matte mugs with the D logo, for the morning filter kaapi back home.'},
- {id:'tag',g:1,nm:'“This is mine!” luggage tag',c:'#e8a33d',ph:0,x:63,y:33,d:'A grey tag with a yellow loop, so your bag never goes home with someone else.'},
+ {id:'box',g:1,nm:'The kraft kit sleeve',c:'#b88d5e',ph:1,x:42,y:22,d:'A kraft sleeve printed with the D maze and “theDesignUpdecade”. Everything else slides out of it.'},
+ {id:'mugs',g:1,nm:'D-logo mug',c:'#8ea3a9',ph:0,x:48,y:22,d:'A speckled stone-blue mug with the D logo, for the morning filter kaapi back home.'},
+ {id:'cup',g:1,nm:'D-logo tumbler',c:'#7d9ca4',ph:-1,d:'The mug’s handle-less twin, in the same speckled stone blue.'},
+ {id:'tag',g:1,nm:'Design luggage tag',c:'#f2b331',ph:0,x:63,y:33,d:'A sunny yellow tag with the Design D and a stone-blue leather loop, so your bag never goes home with someone else.'},
  {id:'note',g:1,nm:'DesignUp Decade notebook',c:'#a8743f',ph:0,x:45,y:82,d:'Tan cover with the nested-square mark. Room for all the notes from sixteen talks.'},
- {id:'stk',g:1,nm:'Community sticker sheet',c:'#f06b3c',ph:0,x:45,y:55,d:'Stickers from the community: “Prompt. Tokenize. Ship.”, “Designer mood” and more.'},
- {id:'figr',g:2,nm:'figr',c:'#5b8def',ph:0,x:17,y:58,d:'A “figr it out” sticker sheet and a “Try your luck” card.'},
- {id:'rsk',g:2,nm:'Rubrik stickers',c:'#22b383',ph:0,x:71,y:72,d:'“Rubrik ♥ Design”, “Design is my super power” and other stickers for your laptop.'},
+ {id:'stk',g:1,nm:'DesignUp sticker sheet',c:'#e8399a',ph:0,x:45,y:55,d:'“Taste is not an Algorithm”, “Form follows friction”, “Design Agent Inside”, the DUP26 dots and more.'},
+ {id:'xmark',g:1,nm:'Crossroads sticker',c:'#c0399c',ph:-1,d:'A chunky yellow sticker with the woven X of “Design at Crossroads”, this year’s theme.'},
+ {id:'figr',g:2,nm:'figr sticker sheet',c:'#5b8def',ph:0,x:17,y:58,d:'“figr it out”, “Can you make it… POP!”, “Gogh for it”, “Supafast!” and a pixel heart.'},
+ {id:'figrcard',g:2,nm:'figr lucky draw card',c:'#3ba55c',ph:-1,d:'“AI took 60 seconds. Fixing it, took all afternoon?” Scan the QR to enter the lucky draw.'},
+ {id:'pin',g:2,nm:'figr.design pin',c:'#ff3f8e',ph:-1,d:'A glossy black pin: a wireframe hand reaching for a neon one.'},
+ {id:'rsk',g:2,nm:'Rubrik sticker sheet',c:'#22b383',ph:0,x:71,y:72,d:'“Rubrik ♥ Design”, “Design is my super power”, “I ♥ BLR”, “Cool designers club” and more for your laptop.'},
  {id:'btl',g:2,nm:'Rubrik bottle',c:'#3d8af0',ph:0,x:91,y:70,d:'A white steel bottle that says “I’m a design agent”.'},
  {id:'koi',g:2,nm:'“Flow with the flow” tote',c:'#e2b98a',ph:0,x:82,y:24,d:'A canvas tote with two koi circling each other.'}];
-let gSel=0,gPh=0;
+/* clean close-ups of each goodie, drawn from the real kit */
+const DLG=(x,y,s,f,a,dot)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0H52A48 48 0 0 1 52 96H30Q8 96 0 118Z" fill="${f}"/><path d="M48 74V34M31 51L48 34L65 51" stroke="${a}" stroke-width="11" fill="none" stroke-linecap="square"/>${dot!==false?`<circle cx="104" cy="-4" r="6" fill="${f}"/>`:''}</g>`;
+const SPK=(x0,y0,w,h,n,c)=>{let r='',k=7;for(let i=0;i<n;i++){k=(k*16807)%2147483647;const a=k/2147483647;k=(k*16807)%2147483647;const b=k/2147483647;r+=`<circle cx="${(x0+a*w).toFixed(1)}" cy="${(y0+b*h).toFixed(1)}" r="${(.5+((i*7)%5)/5).toFixed(2)}" fill="${c}"/>`}return r};
+const SH=(cx,cy,rx)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${rx*.12}" fill="#000" opacity=".22" filter="url(#gblur)"/>`;
+const GART={
+ box:()=>`${SH(200,282,110)}<g transform="rotate(-3 200 150)"><path d="M108 22H178A22 22 0 0 0 222 22H292V280H108Z" fill="#b88d5e"/><path d="M108 22H178A22 22 0 0 0 222 22H292V280H108Z" fill="url(#kraft)" opacity=".5"/><rect x="286" y="22" width="6" height="258" fill="#a47b4f"/>
+  <text x="200" y="58" text-anchor="middle" font-size="15" font-weight="800" fill="#2a2522" letter-spacing="-.4">DesignUp</text><text x="214" y="69" text-anchor="middle" font-size="9" fill="#2a2522">2026</text>
+  <g stroke="#2a2522" stroke-width="2.6" fill="none">${[0,9,18,27].map(o=>`<path d="M${162+o} ${96+o}H${200} A${46-o} ${46-o} 0 0 1 ${200} ${188-o}H${162+o}Z"/>`).join('')}<path d="M188 78V112M200 196V276M140 142H162M226 104L262 82M228 180L262 206"/></g>
+  <path d="M200 160V132M190 142L200 132L210 142" stroke="#2a2522" stroke-width="4" fill="none"/><text x="282" y="266" text-anchor="end" font-size="10" fill="#2a2522"><tspan font-style="italic">the</tspan><tspan font-weight="800">DesignUp</tspan><tspan font-style="italic">decade</tspan></text></g>`,
+ mugs:()=>`${SH(205,272,92)}<path d="M118 120C70 112 66 200 128 206" stroke="#7f9399" stroke-width="20" fill="none" stroke-linecap="round"/><path d="M118 120C78 116 78 192 128 200" stroke="#94a8ae" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <path d="M122 70H288L276 252Q275 266 260 266H150Q135 266 134 252Z" fill="#8ea3a9"/><path d="M122 70H288L276 252Q275 266 260 266H150Q135 266 134 252Z" fill="url(#mshade)"/>${SPK(130,76,150,186,170,'#56656a')}
+  <ellipse cx="205" cy="70" rx="83" ry="13" fill="#a7c0c6"/><ellipse cx="205" cy="71" rx="77" ry="9.5" fill="#7d9ca4"/>${DLG(178,128,.58,'#5a676b','#c2ced1')}`,
+ cup:()=>`${SH(200,272,84)}<path d="M128 84H272V196Q272 266 200 266Q128 266 128 196Z" fill="#8ea3a9"/><path d="M128 84H272V196Q272 266 200 266Q128 266 128 196Z" fill="url(#mshade)"/>${SPK(132,90,136,170,150,'#56656a')}
+  <ellipse cx="200" cy="84" rx="72" ry="16" fill="#a9c3c9"/><ellipse cx="200" cy="86" rx="66" ry="12" fill="#6f98a3"/>${DLG(172,138,.56,'#5a676b','#c2ced1')}`,
+ tag:()=>`${SH(200,276,90)}<g transform="rotate(-22 200 150)"><path d="M150 70Q118 40 132 30Q148 24 160 60L170 250" stroke="#8fa3a6" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M156 68Q128 36 140 34Q150 34 164 64" stroke="#a9bcbf" stroke-width="4" fill="none"/>
+  <path d="M172 52H268L300 84V244Q300 254 290 254H172Q162 254 162 244V62Q162 52 172 52Z" fill="#f2b331"/><rect x="176" y="62" width="22" height="10" rx="3" fill="#c98f1d"/><path d="M172 52H268L300 84V244Q300 254 290 254H172Q162 254 162 244V62Q162 52 172 52Z" fill="url(#gloss)"/>
+  <text x="182" y="136" font-size="26" font-weight="800" fill="#2f5d6b" letter-spacing="-1">Design</text>${DLG(232,150,.56,'#2f5d6b','#f2b331')}</g>`,
+ xmark:()=>`${SH(200,274,96)}<path d="M108 60H200A96 96 0 1 1 108 152Z" fill="#f3e94e"/><path d="M108 60H200A96 96 0 1 1 108 152Z" fill="url(#gloss)"/>
+  <g transform="rotate(38 200 152)"><rect x="118" y="124" width="164" height="22" fill="#33408f"/><rect x="118" y="152" width="164" height="22" fill="#33408f"/><rect x="172" y="70" width="22" height="164" fill="#c0399c"/><rect x="200" y="70" width="22" height="164" fill="#c0399c"/><rect x="200" y="124" width="22" height="22" fill="#33408f"/><rect x="172" y="152" width="22" height="22" fill="#33408f"/></g>`,
+ pin:()=>`${SH(200,276,96)}<circle cx="200" cy="150" r="112" fill="#0d0d10"/><circle cx="200" cy="150" r="112" fill="url(#pgloss)"/>
+  <g stroke="#e9eef6" stroke-width="1.3" fill="none" opacity=".95"><path d="M90 150Q118 128 150 130L188 134Q196 138 186 142L152 144M150 130Q160 122 176 124M108 156Q124 170 144 168L162 166M118 162L122 182M128 164L132 186M140 166L144 186"/><path d="M96 140L100 166M108 136L112 162M120 133L124 160M132 131L136 158M144 130L148 156M98 146H150M100 156H150"/></g>
+  <defs><linearGradient id="neon" x1="0" x2="1"><stop offset="0" stop-color="#ff3f8e"/><stop offset=".5" stop-color="#ffb347"/><stop offset="1" stop-color="#22c4ff"/></linearGradient></defs>
+  <path d="M310 136Q282 126 252 128L214 130Q204 134 214 138L246 140Q236 150 238 162Q250 170 266 164Q290 160 312 150Z" fill="url(#neon)"/><path d="M246 140L262 142M240 152L262 154" stroke="#22c4ff" stroke-width="2"/>
+  <path id="pinarc" d="M110 186A100 100 0 0 0 290 186" fill="none"/><text font-size="21" font-weight="500" fill="#cfe3ef"><textPath href="#pinarc" startOffset="58%" text-anchor="middle">figr.design</textPath></text>`,
+ figrcard:()=>`${SH(200,250,170)}<g transform="rotate(-4 200 150)"><rect x="22" y="78" width="356" height="150" rx="4" fill="#3ba55c"/><rect x="30" y="86" width="340" height="134" fill="#fbf8f0"/>
+  <rect x="38" y="94" width="92" height="118" rx="10" fill="#f39a3c"/><rect x="45" y="101" width="78" height="104" rx="6" fill="#fff"/><path d="${qrPath('figr-draw',56,106,56)}" fill="#111"/><text x="84" y="180" text-anchor="middle" font-size="8.5" font-weight="600" fill="#222">Scan to enter</text><text x="84" y="190" text-anchor="middle" font-size="5" fill="#555" letter-spacing="1" font-family="monospace">THE LUCKY DRAW</text>
+  ${[0,1,2,3,4].map(i=>`<rect x="140" y="${96+i*23.6}" width="222" height="23.6" fill="${i%2?'#3b6fd6':'#e04563'}"/>`).join('')}<rect x="150" y="104" width="202" height="102" rx="48" fill="#fbf8f0"/>
+  <text x="172" y="124" font-size="5.5" font-family="monospace" fill="#333" letter-spacing="1.2">WHILE YOU WAIT FOR THE DRAW</text><text x="330" y="132" font-size="11" fill="#222">figr</text>
+  <text x="170" y="145" font-size="13" font-weight="700" fill="#1a1a1c">AI took 60 seconds.</text><text x="170" y="160" font-size="13" font-weight="700" fill="#1a1a1c">Fixing it, took all afternoon?</text>
+  <text x="170" y="172" font-size="5.2" fill="#444">Figr designs inside your product and design system.</text><text x="170" y="179" font-size="5.2" fill="#444">Lands editable in Figma with real auto layout, real tokens attached.</text>
+  <text x="182" y="195" font-size="7" font-weight="700" fill="#222">figr.design</text><line x1="226" y1="194" x2="320" y2="194" stroke="#333" stroke-width=".6"/><text x="232" y="201" font-size="5" fill="#666" font-style="italic">Try it on your own product</text></g>`,
+ stk:()=>`${SH(200,284,170)}<g transform="rotate(-2 200 150)"><rect x="22" y="22" width="356" height="256" rx="6" fill="#fdfcf8"/>
+  ${DLG(38,42,.34,'#f39a3c','#fff')}<text x="82" y="52" font-size="12" font-style="italic" fill="#e04580" font-family="Georgia,serif">the</text><text x="82" y="67" font-size="16" font-weight="800" fill="#d8458a" letter-spacing="-.5">DesignUp</text><text x="82" y="82" font-size="15" fill="#d8458a">Decade</text>
+  ${[['D','#e8399a',176,52],['U','#3b6fd6',202,52],['P','#f5b332',176,78],['26','#5a2d82',202,78]].map(([t,c,x,y])=>`<circle cx="${x}" cy="${y}" r="12.5" fill="${c}"/><text x="${x}" y="${y+5.5}" text-anchor="middle" font-size="${t.length>1?12:15}" font-weight="800" fill="#fff">${t}</text>`).join('')}
+  <g transform="translate(300 40) rotate(-6)"><rect x="-1" y="-12" width="4" height="74" fill="#7a4fc4"/><rect x="-30" y="-6" width="64" height="18" rx="5" fill="#f7a23a"/><text x="2" y="8" text-anchor="middle" font-size="11" font-weight="800" fill="#2a1f3a">Design</text><rect x="-8" y="16" width="30" height="14" rx="4" fill="#a45fe0"/><text x="7" y="27" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">at</text><rect x="-44" y="34" width="86" height="18" rx="5" fill="#3cb7e8"/><rect x="-44" y="34" width="86" height="18" rx="5" fill="url(#xg)"/><text x="0" y="47" text-anchor="middle" font-size="11" font-weight="800" fill="#1f2a3a">Crossroads</text></g>
+  <defs><linearGradient id="xg" x1="0" x2="1"><stop offset="0" stop-color="#3cb7e8"/><stop offset="1" stop-color="#4cd17a"/></linearGradient></defs>
+  <g transform="translate(36 102) rotate(3)"><rect width="88" height="70" rx="8" fill="#fff" stroke="#222" stroke-width="2"/><circle cx="10" cy="10" r="3" fill="#3cb7e8"/><circle cx="19" cy="10" r="3" fill="#e8399a"/><circle cx="28" cy="10" r="3" fill="#7a4fc4"/><text x="6" y="32" font-size="11" font-weight="800" fill="#111" letter-spacing="-.6">Taste</text><text x="6" y="43" font-size="11" font-weight="800" fill="#111" letter-spacing="-.6">is not an</text><text x="6" y="54" font-size="11" font-weight="800" fill="#111" letter-spacing="-.6">Algorithm.</text><text x="6" y="64" font-size="5" fill="#333">DesignUp: Putting humans first</text></g>
+  <g transform="translate(140 108) rotate(2)"><rect width="122" height="62" rx="9" fill="#fff" stroke="#222" stroke-width="2"/><circle cx="11" cy="10" r="3" fill="#3cb7e8"/><circle cx="20" cy="10" r="3" fill="#e8399a"/><circle cx="29" cy="10" r="3" fill="#f7a23a"/><text x="8" y="30" font-size="10" font-weight="800" letter-spacing="-.5" fill="#111">Not all who</text><text x="8" y="41" font-size="10" font-weight="800" letter-spacing="-.5" fill="#111">wander use</text><text x="8" y="52" font-size="10" font-weight="800" letter-spacing="-.5" fill="#111">default settings</text>${[['#e8399a',22],['#3cb7e8',34],['#bbb',46]].map(([c,y])=>`<rect x="94" y="${y}" width="18" height="9" rx="4.5" fill="${c}" stroke="#222"/><circle cx="${c==='#bbb'?99:107}" cy="${y+4.5}" r="3" fill="#fff" stroke="#222" stroke-width=".8"/>`).join('')}</g>
+  <g transform="translate(320 140)"><path d="M0 -34L36 26H-36Z" fill="#fff" stroke="#222" stroke-width="3" stroke-linejoin="round"/><path d="M0 12V-8M-7 -1L0 -8L7 -1" stroke="#e8399a" stroke-width="4" fill="none"/><text x="-14" y="2" font-size="7" font-weight="800" fill="#222" transform="rotate(-60 -14 2)">Form</text><text x="9" y="-10" font-size="7" font-weight="800" fill="#222" transform="rotate(60 9 -10)">Follows</text><text x="0" y="22" text-anchor="middle" font-size="7.5" font-weight="800" fill="#222">Friction</text></g>
+  <g transform="translate(40 200)"><rect x="12" y="6" width="34" height="24" rx="7" fill="#3b6fd6" stroke="#222" stroke-width="2"/><rect x="18" y="12" width="22" height="12" rx="4" fill="#1f2a3a"/><path d="M23 18h4M31 18h4" stroke="#fff" stroke-width="2"/><path d="M6 18H-4M52 18H62M29 2V-6" stroke="#e8399a" stroke-width="2.5"/><text x="58" y="26" font-size="14" font-weight="800" fill="#1a1a1c" letter-spacing="-.6">Design</text><text x="30" y="44" font-size="14" font-weight="800" fill="#1a1a1c" letter-spacing="-.6">Agent Inside</text></g>
+  <path d="M190 252V214M176 228L190 214L204 228" stroke="#f7a23a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M236 238H276M262 224L276 238L262 252" stroke="#e8399a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M314 256L344 226M326 226H344V244" stroke="#3cb7e8" stroke-width="5" fill="none" stroke-linecap="round"/></g>`,
+ figr:()=>`${SH(200,290,110)}<g transform="rotate(-3 200 150)"><rect x="92" y="10" width="216" height="280" rx="5" fill="#fdfcfb"/>
+  <text x="104" y="40" font-size="19" font-family="ui-monospace,Menlo,monospace" font-weight="700" fill="#c4364a">&lt;div&gt;a</text>
+  <rect x="200" y="22" width="96" height="44" fill="none" stroke="#5b8de0" stroke-width="2"/>${[[200,22],[296,22],[200,66],[296,66]].map(([x,y])=>`<rect x="${x-3}" y="${y-3}" width="6" height="6" fill="#fff" stroke="#5b8de0" stroke-width="1.5"/>`).join('')}<text x="248" y="53" text-anchor="middle" font-size="24" fill="#1a1a1c">figr</text><rect x="226" y="72" width="44" height="12" rx="2" fill="#c8d6f2"/><text x="248" y="81" text-anchor="middle" font-size="8" fill="#3b6fd6">Design</text>
+  <rect x="104" y="58" width="44" height="20" rx="10" fill="#2a2d33"/><circle cx="136" cy="68" r="8" fill="#47c48b"/><text x="136" y="71" text-anchor="middle" font-size="7" fill="#1a1a1c" font-family="monospace">&lt;/&gt;</text>
+  <path d="M168 50L188 60L180 62L186 74L182 76L176 64L170 70Z" fill="#e8636f" stroke="#222" stroke-width="1"/>
+  <text x="150" y="106" text-anchor="middle" font-size="16" font-weight="900" font-style="italic" fill="#e8636f" font-family="Georgia,serif">·Untitled·</text>
+  <g fill="#e04b5a"><rect x="253" y="90" width="5.2" height="5.2"/><rect x="258" y="90" width="5.2" height="5.2"/><rect x="268" y="90" width="5.2" height="5.2"/><rect x="273" y="90" width="5.2" height="5.2"/><rect x="248" y="95" width="5.2" height="5.2"/><rect x="253" y="95" width="5.2" height="5.2"/><rect x="258" y="95" width="5.2" height="5.2"/><rect x="263" y="95" width="5.2" height="5.2"/><rect x="268" y="95" width="5.2" height="5.2"/><rect x="273" y="95" width="5.2" height="5.2"/><rect x="278" y="95" width="5.2" height="5.2"/><rect x="248" y="100" width="5.2" height="5.2"/><rect x="253" y="100" width="5.2" height="5.2"/><rect x="258" y="100" width="5.2" height="5.2"/><rect x="263" y="100" width="5.2" height="5.2"/><rect x="268" y="100" width="5.2" height="5.2"/><rect x="273" y="100" width="5.2" height="5.2"/><rect x="278" y="100" width="5.2" height="5.2"/><rect x="253" y="105" width="5.2" height="5.2"/><rect x="258" y="105" width="5.2" height="5.2"/><rect x="263" y="105" width="5.2" height="5.2"/><rect x="268" y="105" width="5.2" height="5.2"/><rect x="273" y="105" width="5.2" height="5.2"/><rect x="258" y="110" width="5.2" height="5.2"/><rect x="263" y="110" width="5.2" height="5.2"/><rect x="268" y="110" width="5.2" height="5.2"/><rect x="263" y="115" width="5.2" height="5.2"/></g>
+  <g transform="translate(104 120)"><rect width="84" height="58" rx="8" fill="#e8e3e6"/><rect x="6" y="6" width="50" height="46" rx="5" fill="#1a1a1c"/><text x="31" y="35" text-anchor="middle" font-size="13" fill="#fff" transform="rotate(-90 31 30)">figr</text><rect x="66" y="10" width="3" height="20" fill="#555"/><circle cx="68" cy="46" r="4" fill="url(#neon2)"/></g>
+  <defs><linearGradient id="neon2"><stop offset="0" stop-color="#e04b5a"/><stop offset=".5" stop-color="#f5b332"/><stop offset="1" stop-color="#3b6fd6"/></linearGradient></defs>
+  <g transform="translate(212 124) rotate(-4)"><path d="M0 0L70 -4L74 54L4 58Z" fill="#c45fb1"/><rect x="4" y="-2" width="44" height="18" fill="#f5d34a" stroke="#222"/><text x="26" y="6" text-anchor="middle" font-size="5.5" font-weight="700" fill="#222">CAN YOU</text><text x="26" y="13" text-anchor="middle" font-size="5.5" font-weight="700" fill="#222">MAKE IT…</text><text x="38" y="44" text-anchor="middle" font-size="26" font-weight="900" fill="#fff" stroke="#222" stroke-width="1.6" paint-order="stroke">POP!</text></g>
+  <g transform="translate(104 188)"><circle cx="30" cy="22" r="19" fill="#5a7bb0"/><circle cx="30" cy="18" r="9" fill="#e7b48a"/><path d="M21 18Q30 40 39 18" fill="#d4672e"/><path d="M21 14Q30 4 39 14" fill="#d4672e"/><text x="30" y="52" text-anchor="middle" font-size="11" font-weight="800" fill="#c8601f" stroke="#2a1a10" stroke-width=".6" font-family="Georgia,serif">GOGH FOR IT</text></g>
+  <g transform="translate(176 190)"><rect width="18" height="70" fill="#fff" stroke="#222" stroke-width="1.5"/><rect x="3" y="3" width="18" height="70" fill="none" stroke="#5b8de0" stroke-width="1.5"/><text x="11.5" y="64" font-size="6" font-family="monospace" fill="#222" transform="rotate(-90 10 56)">I DESIGN STUFF</text></g>
+  <path d="M246 238C210 214 214 186 236 190C242 191 246 198 246 202C246 198 250 191 256 190C278 186 282 214 246 238" stroke="#f0c04a" stroke-width="6" fill="none"/>${[[246,238],[246,202],[222,200],[270,200]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3" fill="#fff" stroke="#222"/>`).join('')}
+  <text x="106" y="268" font-size="17" fill="#3fa77a">figr it</text><text x="132" y="284" font-size="17" fill="#3fa77a">out</text><path d="M164 256l3 6l6 3l-6 3l-3 6l-3-6l-6-3l6-3z" fill="#f0c04a"/>
+  <text x="250" y="276" text-anchor="middle" font-size="22" font-weight="900" font-style="italic" fill="#f6a23a" stroke="#e04b5a" stroke-width="1.6" paint-order="stroke" font-family="Georgia,serif">Supafast!</text></g>`,
+ rsk:()=>`${SH(200,292,110)}<g transform="rotate(2 200 150)"><rect x="90" y="8" width="220" height="284" rx="5" fill="#f3f6dc"/>
+  <text x="104" y="30" font-size="8" fill="#333" font-family="Caveat,cursive">Win a special prize! Snap, post &amp; tag #RubrikDesign</text>
+  <rect x="122" y="42" width="98" height="20" rx="10" fill="#bfe7ea"/><text x="171" y="56" text-anchor="middle" font-size="11" font-weight="800" fill="#3a2a6a">Rubrik<tspan fill="#e04563">♥</tspan>Design</text>
+  <circle cx="268" cy="80" r="34" fill="#5ec7c0"/><path d="M244 98Q250 56 268 72Q282 92 292 60" stroke="#c4307a" stroke-width="12" fill="none" stroke-linecap="round"/><text x="268" y="84" text-anchor="middle" font-size="10" font-weight="900" fill="#fff">DESIGN</text><text x="270" y="96" text-anchor="middle" font-size="9" fill="#fff">@rubrik</text>
+  <rect x="160" y="72" width="66" height="16" fill="#fff" stroke="#3a2a6a"/><text x="193" y="84" text-anchor="middle" font-size="8.5" font-weight="700" fill="#111">DESIGN VIBES</text>
+  <circle cx="132" cy="122" r="28" fill="#e04563"/><circle cx="132" cy="122" r="19" fill="#f39a5c"/><text x="132" y="104" text-anchor="middle" font-size="5" font-weight="700" fill="#f5d34a">EAT · SLEEP</text><text x="132" y="146" text-anchor="middle" font-size="5" font-weight="700" fill="#f5d34a">DESIGN · REPEAT</text><path d="M122 128Q130 108 140 120Q146 130 132 134" stroke="#fff" stroke-width="5" fill="none"/>
+  <rect x="172" y="106" width="58" height="48" fill="#2f4a3a"/><text x="178" y="118" font-size="8" font-weight="800" fill="#fff">ANTI</text><text x="178" y="128" font-size="8" font-weight="800" fill="#fff">SOCIAL</text><text x="178" y="138" font-size="8" font-weight="800" fill="#fff">BUT USER</text><text x="178" y="148" font-size="8" font-weight="800" fill="#fff">FRIENDLY</text>
+  <rect x="240" y="122" width="58" height="26" fill="#eef1fb" stroke="#5b6fb0"/><text x="244" y="133" font-size="8" fill="#3a3f7a">i'm a design</text><text x="244" y="143" font-size="8" fill="#3a3f7a">agent</text>
+  <rect x="104" y="166" width="60" height="38" fill="#d7d548"/><text x="110" y="179" font-size="9" font-weight="800" fill="#1a1a1c" font-family="Georgia,serif">COOL</text><text x="110" y="189" font-size="9" font-weight="800" fill="#1a1a1c" font-family="Georgia,serif">DESIGNERS</text><text x="110" y="199" font-size="9" font-weight="800" fill="#1a1a1c" font-family="Georgia,serif">CLUB</text>
+  <circle cx="272" cy="182" r="22" fill="#2b2a5a"/><text x="272" y="180" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">I <tspan fill="#e04563">♥</tspan></text><text x="272" y="193" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">BLR</text>
+  <text x="112" y="230" font-size="16" font-weight="900" fill="#f07ab0" stroke="#3a1f4a" stroke-width="1" paint-order="stroke">Design</text><text x="122" y="246" font-size="16" font-weight="900" fill="#f07ab0" stroke="#3a1f4a" stroke-width="1" paint-order="stroke">is my</text><text x="114" y="264" font-size="16" font-weight="900" font-style="italic" fill="#b989e8" stroke="#3a1f4a" stroke-width="1" paint-order="stroke">Super Power!</text>
+  <rect x="210" y="222" width="90" height="36" rx="6" fill="#f6b3c4"/><text x="255" y="231" text-anchor="middle" font-size="6.5" fill="#c4364a" text-decoration="line-through" font-family="Caveat,cursive">design engineer</text><text x="255" y="243" text-anchor="middle" font-size="9" font-weight="900" fill="#d1344c">STRATEGIC</text><text x="255" y="254" text-anchor="middle" font-size="9" font-weight="900" fill="#d1344c">DESIGNER</text>
+  <text x="104" y="284" font-size="7" fill="#333" font-family="Caveat,cursive">We are hiring!</text></g>`
+};
+function gArt(id){const f=GART[id];if(!f)return '';return `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" font-family="Outfit,Inter,sans-serif" role="img"><defs><filter id="gblur" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="5"/></filter>
+ <linearGradient id="mshade" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".18"/><stop offset=".35" stop-color="#fff" stop-opacity=".12"/><stop offset=".7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient>
+ <linearGradient id="gloss" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient>
+ <radialGradient id="pgloss" cx=".35" cy=".25" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/></radialGradient>
+ <pattern id="kraft" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".6" fill="#7a5a36"/><circle cx="4" cy="4" r=".4" fill="#d8b488"/></pattern></defs>${f()}</svg>`}
+let gSel=0,gPh=0,gZoom=false,gArtId='';
 function gDone(){return state.unpacked||(state.unpacked=[])}
-function gRender(){const done=gDone(),it=GIT[gSel];
+function gRender(){const done=gDone(),it=GIT[gSel];const art=gZoom&&GART[it.id];$('#gview').hidden=!!art;const gc=$('#gclose');gc.hidden=!art;if(art&&gArtId!==it.id){gArtId=it.id;const a=gc.querySelector('.gart');a.innerHTML=gArt(it.id);a.firstChild.setAttribute('aria-label',it.nm)}if(!art)gArtId='';
  $('#gimg2').src=GPH[gPh].src;$('#gimg2').alt=GPH[gPh].alt;
  const fr=$('#gframe');fr.querySelectorAll('.hs').forEach(e=>e.remove());GIT.forEach((q,i)=>{if(q.ph!==gPh)return;const b=document.createElement('button');b.className='hs'+(done.includes(q.id)?' done':'')+(i===gSel?' on':'');b.style.left=q.x+'%';b.style.top=q.y+'%';b.textContent=done.includes(q.id)?'✓':i+1;b.setAttribute('aria-label',q.nm);b.onclick=()=>gPick(i);fr.appendChild(b)});
- $('#gth').innerHTML=GPH.map((p,i)=>`<button class="${i===gPh?'on':''}" data-i="${i}"><img src="${p.src}" alt=""><span>${p.nm}</span></button>`).join('');
- $('#gth').querySelectorAll('button').forEach(b=>b.onclick=()=>{gPh=+b.dataset.i;const f=GIT.findIndex(q=>q.ph===gPh);if(f>=0)gSel=f;gRender()});
+ $('#gth').innerHTML=GPH.map((p,i)=>`<button class="${i===gPh&&!art?'on':''}" data-i="${i}"><img src="${p.src}" alt=""><span>${p.nm}</span></button>`).join('');
+ $('#gth').querySelectorAll('button').forEach(b=>b.onclick=()=>{gZoom=false;gPh=+b.dataset.i;const f=GIT.findIndex(q=>q.ph===gPh);if(f>=0)gSel=f;gRender()});
  const li=(q,i)=>`<li><button class="${done.includes(q.id)?'done':''} ${i===gSel?'on':''}" data-i="${i}"><span class="n">${done.includes(q.id)?'✓':i+1}</span>${q.nm}</button></li>`;
  $('#gl1').innerHTML=GIT.map((q,i)=>q.g===1?li(q,i):'').join('');$('#gl2').innerHTML=GIT.map((q,i)=>q.g===2?li(q,i):'').join('');
  document.querySelectorAll('#gl1 button,#gl2 button').forEach(b=>b.onclick=()=>gPick(+b.dataset.i));
  const dt=$('#gdet');dt.style.setProperty('--c',it.c);dt.innerHTML='';const sm=document.createElement('small');sm.textContent=(it.g===1?'From DesignUp':'From partners')+' · '+(gSel+1)+' of '+GIT.length;const bb=document.createElement('b');bb.textContent=it.nm;const pp=document.createElement('p');pp.textContent=it.d;dt.append(sm,bb,pp);
  const n=GIT.filter(q=>done.includes(q.id)).length,full=n===GIT.length;$('#gcnt').textContent=full?'All '+n:n+' of '+GIT.length;$('#gbari').style.width=(n/GIT.length*100)+'%';$('#gprog').classList.toggle('full',full)}
-function gPick(i){gSel=(i+GIT.length)%GIT.length;const it=GIT[gSel];gPh=it.ph;const done=gDone();if(!done.includes(it.id)){done.push(it.id);save();SFX.rustle&&SFX.rustle();if(done.length===GIT.length)toast('Kit fully unpacked. Enjoy the goodies!')}gRender()}
-function openGoody(){gPh=0;gSel=Math.max(0,GIT.findIndex(q=>!gDone().includes(q.id)));gPh=GIT[gSel].ph;gRender();$('#goody').classList.remove('hidden')}
+$('#gback').onclick=()=>{gZoom=false;gRender()};{const gc=$('#gclose');gc.addEventListener('pointermove',e=>{const sv=gc.querySelector('svg');if(!sv)return;const r=gc.getBoundingClientRect(),dx=(e.clientX-r.left)/r.width-.5,dy=(e.clientY-r.top)/r.height-.5;sv.style.transform=`rotateY(${dx*14}deg) rotateX(${-dy*10}deg)`});gc.addEventListener('pointerleave',()=>{const sv=gc.querySelector('svg');if(sv)sv.style.transform=''})}
+function gPick(i){gSel=(i+GIT.length)%GIT.length;const it=GIT[gSel];if(it.ph>=0)gPh=it.ph;gZoom=!!GART[it.id];const done=gDone();if(!done.includes(it.id)){done.push(it.id);save();SFX.rustle&&SFX.rustle();if(done.length===GIT.length)toast('Kit fully unpacked. Enjoy the goodies!')}gRender()}
+function openGoody(){gPh=0;gZoom=false;gSel=Math.max(0,GIT.findIndex(q=>!gDone().includes(q.id)));gPh=Math.max(0,GIT[gSel].ph);gRender();$('#goody').classList.remove('hidden')}
 function collectGoodies(){me.rotation.y=Math.PI;yaw=0;if(!state.badge){toast('Print your badge first, then collect your goodies');return}
  SFX.rustle();const first=!state.goodies;state.goodies=true;save();me.userData.bag.visible=true;stopWalk();setPrompt(null);openGoody();if(first)toast('Goodies collected. Thanks for coming!')}
 let seatC=null;
@@ -1454,7 +1599,8 @@ document.querySelectorAll('.ov').forEach(o=>o.addEventListener('pointerdown',e=>
 /* badge */
 const LAN=['#e2367a','#d6b25e','#3d8af0','#22b383','#8f72ff'];
 $('#sws').innerHTML=LAN.map((c,i)=>`<input type="radio" name="lan" id="lan${i}" value="${c}" ${i?'':'checked'}><label for="lan${i}" style="--c:${c}" aria-label="Lanyard ${i+1}"></label>`).join('');
-function updPrev(){const n=$('#badge-name').value.trim()||'Your name',c=(document.querySelector('[name=lan]:checked')||{}).value||LAN[0];$('#bpn').textContent=n;$('#bpr').textContent=$('#badge-role').value;$('#bprev').style.setProperty('--c',c)}
+function updPrev(){fillBadge($('#bprev'),{name:$('#badge-name').value.trim()||'Your name',co:$('#badge-co').value.trim(),role:$('#badge-role').value})}
+$('#bprev').onclick=()=>$('#bprev').classList.toggle('flip');$('#bprev').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();$('#bprev').classList.toggle('flip')}};
 ['input','change'].forEach(ev=>$('#bform').addEventListener(ev,updPrev));
 $('#lrows').innerHTML=[['skin','Skin','c'],['hs','Hair','t'],['hair','Hair colour','c'],['style','Outfit','t'],['shirt','Top colour','c'],['pants','Bottoms','c']].map(([k,lb,ty])=>
  `<div class="lrow">${lb}<div class="${ty==='c'?'sws':'seg'}">`+LOOKSET[k].map((v,i)=>ty==='c'?`<input type="radio" name="lk-${k}" id="lk-${k}${i}" value="${v}"><label for="lk-${k}${i}" style="--c:${v}" aria-label="${lb} ${i+1}"></label>`:`<input type="radio" name="lk-${k}" id="lk-${k}${i}" value="${v[0]}"><label for="lk-${k}${i}">${v[1]}</label>`).join('')+'</div></div>').join('')
@@ -1475,17 +1621,17 @@ const scr=(x,y,z)=>{const v=new THREE.Vector3(x,y,z).project(cam);return{x:(v.x+
 function confettiAt(x,y,n){const cc=['#e2367a','#ffd36b','#3d8af0','#22b383','#8f72ff','#ffffff'];for(let i=0;i<(n||46);i++){const d=document.createElement('i');d.className='cfx';d.style.background=cc[i%cc.length];document.body.appendChild(d);
  const a=Math.random()*Math.PI*2,v=90+Math.random()*170,dx=Math.cos(a)*v,dy=Math.sin(a)*v-120,r=Math.random()*720-360;
  d.animate([{transform:`translate(${x}px,${y}px) rotate(0)`,opacity:1},{transform:`translate(${x+dx}px,${y+dy}px) rotate(${r/2}deg)`,opacity:1,offset:.45},{transform:`translate(${x+dx*1.25}px,${y+dy+230}px) rotate(${r}deg)`,opacity:0}],{duration:1300+Math.random()*500,easing:'cubic-bezier(.2,.7,.4,1)'}).onfinish=()=>d.remove()}}
-function badgePrint(b,done){const w=document.createElement('div');w.id='bprt';w.innerHTML='<div class="prn"><small>Badge printer</small><i class="led"></i></div><div class="clip"><div class="card"><i class="hole"></i><small>DesignUp 2026 · Delegate</small><b></b><span></span></div></div>';
- const c=w.querySelector('.card');c.style.setProperty('--c',b.col);c.querySelector('b').textContent=b.name;c.querySelector('span').textContent=b.role;document.body.appendChild(w);SFX.printer();
+function badgePrint(b,done){const w=document.createElement('div');w.id='bprt';w.innerHTML='<div class="prn"><small>Badge printer</small><i class="led"></i></div><div class="clip"><div class="card"></div></div>';
+ const c=w.querySelector('.card');c.innerHTML=badgeSVG(b,'front');document.body.appendChild(w);SFX.printer();
  setTimeout(()=>{w.querySelector('.clip').style.overflow='visible';c.style.animation='none';c.style.transform='none';
   const a1=c.animate([{transform:'none'},{transform:'translateY(46px) rotate(-9deg) scale(1.08)'}],{duration:480,easing:'cubic-bezier(.2,.8,.3,1.35)',fill:'forwards'});
   w.querySelector('.prn').animate([{opacity:1},{opacity:0}],{duration:350,delay:700,fill:'forwards'});
   a1.onfinish=()=>setTimeout(()=>{const s=scr(me.position.x,1.05,me.position.z),r2=c.getBoundingClientRect(),dx=s.x-(r2.left+r2.width/2),dy=s.y-(r2.top+r2.height/2);
    const a2=c.animate([{transform:'translateY(46px) rotate(-9deg) scale(1.08)'},{transform:`translate(${dx*.45}px,${46+dy*.3-50}px) rotate(10deg) scale(.55)`,offset:.45},{transform:`translate(${dx}px,${46+dy}px) rotate(0deg) scale(.07)`,opacity:.85}],{duration:780,easing:'cubic-bezier(.5,0,.8,.6)',fill:'forwards'});
    a2.onfinish=()=>{w.remove();confettiAt(s.x,s.y);done()}},700)},1300)}
-function openBadge(){if(mode!=='walk')return;const b=state.badge;if(b){$('#badge-name').value=b.name;$('#badge-role').value=b.role;const i=LAN.indexOf(b.col);if(i>=0)$('#lan'+i).checked=true}setLook(lookOf(b));updPrev();$('#badge').classList.remove('hidden');lookPreview();setTimeout(()=>$('#badge-name').focus(),30)}
+function openBadge(){if(mode!=='walk')return;const b=state.badge;if(b){$('#badge-name').value=b.name;$('#badge-co').value=b.co||'';$('#badge-role').value=b.role;const i=LAN.indexOf(b.col);if(i>=0)$('#lan'+i).checked=true}setLook(lookOf(b));updPrev();$('#badge').classList.remove('hidden');lookPreview();setTimeout(()=>$('#badge-name').focus(),30)}
 $('#bform').addEventListener('submit',e=>{e.preventDefault();const name=$('#badge-name').value.trim();if(!name)return;
- const first=!state.badge;state.badge={name:name.slice(0,24),role:$('#badge-role').value,col:document.querySelector('[name=lan]:checked').value,look:readLook()};save();closeOv();badgePrint(state.badge,()=>{applyBadge();const u=me.userData;if(!u.seated){u.pose='wave';setTimeout(()=>{if(u.pose==='wave')u.pose='stand'},1500)}confBurst(me.position.x,me.position.z,.9,2.3,3);toast(first?'Badge printed. People can see you now.':'Badge updated.')})});
+ const first=!state.badge;state.badge={name:name.slice(0,24),co:$('#badge-co').value.trim().slice(0,22),role:$('#badge-role').value,col:document.querySelector('[name=lan]:checked').value,look:readLook()};save();closeOv();badgePrint(state.badge,()=>{applyBadge();const u=me.userData;if(!u.seated){u.pose='wave';setTimeout(()=>{if(u.pose==='wave')u.pose='stand'},1500)}confBurst(me.position.x,me.position.z,.9,2.3,3);toast(first?'Badge printed. People can see you now.':'Badge updated.')})});
 $('#bget').onclick=openBadge;$('#badgechip').onclick=openBadge;
 $('#bfs').onclick=()=>{try{const d=document;(d.fullscreenElement?d.exitFullscreen():d.documentElement.requestFullscreen()).catch(()=>{})}catch(e){}};
 let tt;function toast(t){const el=$('#toast');el.textContent=t;el.classList.remove('hidden');el.style.opacity=1;clearTimeout(tt);tt=setTimeout(()=>{el.style.opacity=0;setTimeout(()=>el.classList.add('hidden'),300)},2600)}
