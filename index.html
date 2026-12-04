@@ -197,11 +197,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 #badge .sheet{width:min(820px,100%)!important}
 #bform{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:start;overflow:auto}
 #bform .bcol{display:grid;gap:14px}
-.look{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:start}
-#lookcv{width:150px;height:200px;border-radius:12px;background:radial-gradient(circle at 50% 35%,#3a2f45,#14161b 70%);touch-action:none;cursor:grab}
-.lrows{display:grid;gap:9px}
+.lhead{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--mute)}
+.lhead .glink{border:1px solid var(--line);background:#0e1014;color:var(--ink);font:600 14px "Barlow Condensed",sans-serif;text-transform:uppercase;padding:6px 12px;border-radius:8px;cursor:pointer}.lhead .glink:hover{border-color:#e2367a}
+.look{display:grid;grid-template-columns:170px 1fr;gap:16px;align-items:start}
+#lookcv{width:170px;height:226px;border-radius:12px;background:radial-gradient(circle at 50% 35%,#3a2f45,#14161b 70%);touch-action:none;cursor:grab}
+.lrows{display:grid;gap:14px}
 .lrow{display:grid;gap:5px;font-size:12px;color:var(--mute)}
-.lrow .sws{gap:7px;flex-wrap:wrap}.lrow .sws label{width:24px;height:24px;border-width:2px}
+.lrow .sws{gap:8px;flex-wrap:wrap}.lrow .sws label{width:28px;height:28px;border-width:2px}
 .lrow .seg{gap:5px}.lrow .seg label{padding:5px 9px;font-size:13px}
 .look small{grid-column:1/-1;color:var(--mute);font-size:12px}
 @media(max-width:700px){#bform{grid-template-columns:1fr}.look{grid-template-columns:110px 1fr}#lookcv{width:110px;height:150px}}
@@ -373,7 +375,7 @@ button{font:inherit;color:inherit;cursor:pointer}
       <label>Lanyard<div class="sws" id="sws"></div></label>
       <button class="cta" type="submit" style="justify-content:center;font-size:19px;padding:12px">Print badge and walk in</button>
       </div>
-      <div class="bcol"><div style="font-size:13px;color:var(--mute)">Make your avatar</div>
+      <div class="bcol"><div class="lhead"><span>Make your avatar</span><button type="button" class="glink" id="lshuf">Surprise me</button></div>
        <div class="look"><canvas id="lookcv" width="300" height="400" aria-label="Avatar preview"></canvas><div class="lrows" id="lrows"></div><small>Drag the preview to turn it. Pick anything; it’s how people will see you.</small></div>
       </div>
     </form>
@@ -942,7 +944,7 @@ function cluster(cx,cz,n,cupP,rad){rad=rad||.95;for(let i=0;i<n;i++){const a=i/n
  npc(px,pz,Math.atan2(cx-px,cz-pz),rnd()<cupP?'cup':(rnd()<.55?'talk':'stand'))}}
 [[-10,-2,3],[9,-3,3],[-4,-5.5,2],[5,2.6,2],[-11,1.5,3],[2,-7,2]].forEach(([x,z,n])=>cluster(x,z,n,.25));
 [[[-17,5],[17,5],[17,-6.5],[-17,-6.5]],[[16,-6],[-16,-6],[-16,5],[16,5]],[[-8,0],[8,0]]].forEach((rt,i)=>{const p=npc(rt[0][0],rt[0][1],0,'stand');p.userData.route=rt;p.userData.ri=1});
-const STY={w:{style:'kurta',hs:'long'},m:{style:'shirt',hs:'short'},n:{style:'shirt',hs:'crop'}};
+const STY={w:{style:'kurta',hs:'long'},m:{style:'shirt',hs:'short'},n:{style:'tee',hs:'short'}};
 let me=person(Object.assign({ghost:true,shirt:'#ffffff',skin:'#ffffff',pants:'#ffffff',hair:'#ffffff'},STY.n));me.userData.g='n';me.position.set(0,0,19);me.rotation.y=Math.PI;scene.add(me);
 /* speakers: an avatar for each one, at a podium with a mic */
 const SPK_LOOK={
@@ -1638,12 +1640,16 @@ $('#sws').innerHTML=LAN.map((c,i)=>`<input type="radio" name="lan" id="lan${i}" 
 function updPrev(){fillBadge($('#bprev'),{name:$('#badge-name').value.trim()||'Your name',co:$('#badge-co').value.trim(),role:$('#badge-role').value})}
 $('#bprev').onclick=()=>$('#bprev').classList.toggle('flip');$('#bprev').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();$('#bprev').classList.toggle('flip')}};
 ['input','change'].forEach(ev=>$('#bform').addEventListener(ev,updPrev));
-$('#lrows').innerHTML=[['g','You are','t'],['skin','Skin','c'],['hs','Hair','t'],['hair','Hair colour','c'],['style','Outfit','t'],['shirt','Top colour','c'],['pants','Bottoms','c']].map(([k,lb,ty])=>
- `<div class="lrow">${lb}<div class="${ty==='c'?'sws':'seg'}">`+LOOKSET[k].map((v,i)=>ty==='c'?`<input type="radio" name="lk-${k}" id="lk-${k}${i}" value="${v}"><label for="lk-${k}${i}" style="--c:${v}" aria-label="${lb} ${i+1}"></label>`:`<input type="radio" name="lk-${k}" id="lk-${k}${i}" value="${v[0]}"><label for="lk-${k}${i}">${v[1]}</label>`).join('')+'</div></div>').join('')
+const LUI={skin:['#f3d3b5','#e2b48c','#c48d65','#a8714d','#8a5a3c','#6e452d'],hs:[['short','Short'],['long','Long'],['bun','Bun'],['bald','Bald']],shirt:['#e8e2d6','#30343d','#e2367a','#d8b45a','#3f6b57','#2f5d8a']};
+$('#lrows').innerHTML=[['g','You are','t'],['skin','Skin','c'],['hs','Hair','t'],['shirt','Top','c']].map(([k,lb,ty])=>
+ `<div class="lrow">${lb}<div class="${ty==='c'?'sws':'seg'}">`+(LUI[k]||LOOKSET[k]).map((v,i)=>ty==='c'?`<input type="radio" name="lk-${k}" id="lk-${k}${i}" value="${v}"><label for="lk-${k}${i}" style="--c:${v}" aria-label="${lb} ${i+1}"></label>`:`<input type="radio" name="lk-${k}" id="lk-${k}${i}" value="${v[0]}"><label for="lk-${k}${i}">${v[1]}</label>`).join('')+'</div></div>').join('')
  +`<div class="lrow">Extras<div class="seg"><input type="checkbox" id="lk-glasses"><label for="lk-glasses">Glasses</label><input type="checkbox" id="lk-beard"><label for="lk-beard">Beard</label></div></div>`;
-$('#lrows').addEventListener('change',e=>{const t=e.target;if(t.name!=='lk-g')return;const p=STY[t.value];if(!p)return;[['hs',p.hs],['style',p.style]].forEach(([k,v])=>{const r=document.querySelector(`[name=lk-${k}][value="${v}"]`);if(r)r.checked=true});if(t.value!=='m')$('#lk-beard').checked=false});
-function readLook(){const l={};['g','skin','hs','hair','style','shirt','pants'].forEach(k=>{const e=document.querySelector(`[name=lk-${k}]:checked`);l[k]=e?e.value:LOOKDEF[k]});l.glasses=$('#lk-glasses').checked;l.beard=$('#lk-beard').checked;return l}
-function setLook(l){['g','skin','hs','hair','style','shirt','pants'].forEach(k=>{const e=document.querySelector(`[name=lk-${k}][value="${l[k]}"]`);if(e)e.checked=true});$('#lk-glasses').checked=!!l.glasses;$('#lk-beard').checked=!!l.beard}
+$('#lrows').addEventListener('change',e=>{const t=e.target;if(t.name!=='lk-g')return;const p=STY[t.value];if(!p)return;curLook.style=p.style;[['hs',p.hs]].forEach(([k,v])=>{const r=document.querySelector(`[name=lk-${k}][value="${v}"]`);if(r)r.checked=true});if(t.value!=='m')$('#lk-beard').checked=false});
+let curLook=Object.assign({},LOOKDEF);
+$('#lshuf').onclick=()=>{const pk=a=>a[Math.floor(Math.random()*a.length)],g=pk(['w','m','n']);curLook.style=pk(g==='w'?['kurta','dress','tee']:['shirt','tee','kurta']);curLook.hair=pk(LOOKSET.hair.slice(0,6));curLook.pants=pk(LOOKSET.pants);
+ [['g',g],['skin',pk(LUI.skin)],['hs',g==='m'?pk(['short','bald','short']):pk(['long','bun','short'])],['shirt',pk(LUI.shirt)]].forEach(([k,v])=>{const r=document.querySelector(`[name=lk-${k}][value="${v}"]`);if(r)r.checked=true});$('#lk-glasses').checked=Math.random()<.3;$('#lk-beard').checked=g==='m'&&Math.random()<.4;SFX.tick&&SFX.tick()};
+function readLook(){const l={};['g','skin','hs','hair','style','shirt','pants'].forEach(k=>{const e=document.querySelector(`[name=lk-${k}]:checked`);l[k]=e?e.value:(curLook[k]!==undefined?curLook[k]:LOOKDEF[k])});l.glasses=$('#lk-glasses').checked;l.beard=$('#lk-beard').checked;return l}
+function setLook(l){curLook=Object.assign({},LOOKDEF,l);document.querySelectorAll('#lrows input[type=radio]').forEach(r=>r.checked=false);['g','skin','hs','hair','style','shirt','pants'].forEach(k=>{const e=document.querySelector(`[name=lk-${k}][value="${l[k]}"]`);if(e)e.checked=true});$('#lk-glasses').checked=!!l.glasses;$('#lk-beard').checked=!!l.beard}
 let LP=null;
 function lookPreview(){const cv2=$('#lookcv');if(!LP){const r=new THREE.WebGLRenderer({canvas:cv2,antialias:true,alpha:true});r.setPixelRatio(Math.min(2,devicePixelRatio));r.setSize(cv2.clientWidth||150,cv2.clientHeight||200,false);
   const sc=new THREE.Scene();sc.add(new THREE.HemisphereLight('#ffffff','#6a5a50',.95));const dl=new THREE.DirectionalLight('#fff',.75);dl.position.set(1.5,2.5,3);sc.add(dl);
