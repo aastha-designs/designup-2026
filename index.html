@@ -208,6 +208,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .ltabs button[aria-selected=true]{background:#2a2d35;color:var(--ink)}
 .ltabs button:focus-visible{outline:2px solid #fff;outline-offset:1px}
 .lrows{display:grid;gap:16px}
+.lrow.off{opacity:.35;pointer-events:none}
 .lgrp{display:none;gap:16px}.lgrp.on{display:grid}
 .lrow{display:grid;gap:7px;font-size:12px;color:var(--mute)}
 .lrow .sws{gap:6px;flex-wrap:wrap}.lrow .sws label{width:26px;height:26px;border-width:2px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
@@ -777,6 +778,7 @@ function person(o){o=o||{};
  const plate=new THREE.Group();plate.add(mk(geo('plate',()=>new THREE.CylinderGeometry(.17,.13,.025,16)),M('#ffffff'),0,0,0),mk(geo('food',()=>new THREE.SphereGeometry(.09,10,6,0,Math.PI*2,0,1.2)),M('#d89a3a'),.04,.01,0));plate.position.set(0,-.27,.1);plate.visible=false;arms[0].fa.add(plate);
  const bag=new THREE.Group();bag.add(mk(geo('bag',()=>new THREE.BoxGeometry(.3,.34,.08)),M('#16171b',{roughness:.95}),0,0,0,1));bag.add(mk(geo('bagl',()=>new THREE.BoxGeometry(.14,.14,.005)),M('#e8a33d',{emissive:'#e2367a',emissiveIntensity:.25}),0,-.03,-.043));const bs=mk(geo('mbstrap',()=>new THREE.BoxGeometry(.025,.5,.012)),M('#16171b'),.1,.34,0);bs.rotation.z=-.3;bag.add(bs);bag.position.set(-.29,.8,-.04);bag.visible=false;body.add(bag);bag.userData.strap=bs;
  g.userData={legs,arms,head,body,cup,plate,bag,lan:lm,ph:rnd()*6,pose:'stand',carry:null,mats:[sm,km,pm,hm,lm,shm,em,cm].concat(mats2)};
+ if(o.mx)addMx(g,o.fig);
  return g}
 const DMV={
  jump:(p,u,L,A,B,t,ph)=>{const b=t*3.3+ph*.3,h=Math.pow(Math.abs(Math.sin(b)),.8),lift=h*.38,k=Math.floor(b/Math.PI);B.position.y=lift;
@@ -1201,12 +1203,12 @@ const inParty=(x,z)=>x>36.15&&x<=53.7&&z>-9.7&&z<9.7;
 drawGateSign();
 const ring=add(new THREE.RingGeometry(.55,.68,32).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:'#e2367a',transparent:true,opacity:.85}),0,.02,0,false);
 /* your look: picked on the badge form */
-const LOOKDEF={g:'n',skin:'#c48d65',hs:'short',hair:'#1e1a18',style:'shirt',shirt:'#e8e2d6',pants:'#2b2e36',glasses:false,beard:false};
+const LOOKDEF={g:'n',skin:'#c48d65',hs:'short',hair:'#1e1a18',style:'shirt',shirt:'#e8e2d6',pants:'#2b2e36',glasses:false,beard:false,mx:false};
 const LOOKSET={skin:['#f3d3b5','#e8b994','#d9a882','#c48d65','#a8714d','#8a5a3c','#6e452d'],hair:['#1e1a18','#3a2a1e','#6b4428','#a8763e','#d9b36a','#9a9a9a','#e2367a','#3d8af0'],
  shirt:['#e8e2d6','#30343d','#e2367a','#d8b45a','#3f6b57','#2f5d8a','#8f72ff','#e07b39','#b5523b','#7a8fa6'],pants:['#2b2e36','#3b4a63','#6b6f78','#c9b99a','#5a4a3a','#e8e2d6'],
  g:[['w','Woman'],['m','Man'],['n','Rather not say']],hs:[['short','Short'],['crop','Crop'],['long','Long'],['bun','Bun'],['bald','Bald']],style:[['shirt','Shirt'],['tee','Tee'],['kurta','Kurta'],['dress','Dress']]};
 const lookOf=b=>Object.assign({},LOOKDEF,b&&b.g&&!b.look?{g:b.g,style:STY[b.g].style,hs:STY[b.g].hs}:{},b&&b.look||{});
-const lookOpts=l=>({fig:l.g,style:l.style,hs:l.hs,shirt:l.shirt,skin:l.skin,pants:l.pants,hair:l.hair,glasses:!!l.glasses,beard:l.beard?l.hair:undefined});
+const lookOpts=l=>({fig:l.g,mx:!!l.mx,style:l.mx?'tee':l.style,hs:l.hs,shirt:l.mx?'#ffffff':l.shirt,skin:l.skin,pants:l.pants,hair:l.hair,glasses:!!l.glasses,beard:l.beard?l.hair:undefined});
 function buildMe(l){const o=me,u=o.userData,n=person(lookOpts(l));
  n.position.copy(o.position);n.rotation.y=o.rotation.y;n.visible=o.visible;const v=n.userData;['pose','carry','seated'].forEach(k=>v[k]=u[k]);
  if(u.held&&u.cup.visible)setHeld(n,'drink',u.held);else if(u.held&&u.plate.visible)setHeld(n,'food',u.held);v.cup.visible=v.carry==='cup';v.plate.visible=v.carry==='plate';
@@ -1650,14 +1652,16 @@ $('#bprev').onclick=()=>$('#bprev').classList.toggle('flip');$('#bprev').onkeydo
 const LUI={};
 {const row=([k,lb,ty])=>`<div class="lrow">${lb}<div class="${ty==='c'?'sws':'seg'}">`+LOOKSET[k].map((v,i)=>ty==='c'?`<input type="radio" name="lk-${k}" id="lk-${k}${i}" value="${v}"><label for="lk-${k}${i}" style="--c:${v}" aria-label="${lb} ${i+1}"></label>`:`<input type="radio" name="lk-${k}" id="lk-${k}${i}" value="${v[0]}"><label for="lk-${k}${i}">${v[1]}</label>`).join('')+'</div></div>';
  const G=[[['g','You are','t'],['skin','Skin','c']],[['hs','Style','t'],['hair','Colour','c']],[['style','Outfit','t'],['shirt','Top','c'],['pants','Bottoms','c']]];
- $('#lrows').innerHTML=G.map((rs,i)=>`<div class="lgrp${i?'':' on'}" role="tabpanel">`+rs.map(row).join('')+(i===0?`<div class="lrow">Extras<div class="seg"><input type="checkbox" id="lk-glasses"><label for="lk-glasses">Glasses</label><input type="checkbox" id="lk-beard"><label for="lk-beard">Beard</label></div></div>`:'')+'</div>').join('');
+ $('#lrows').innerHTML=G.map((rs,i)=>`<div class="lgrp${i?'':' on'}" role="tabpanel">`+rs.map(row).join('')+(i===2?`<div class="lrow">Team tee<div class="seg"><input type="checkbox" id="lk-mx"><label for="lk-mx">Multiplier tee</label></div></div>`:'')+(i===0?`<div class="lrow">Extras<div class="seg"><input type="checkbox" id="lk-glasses"><label for="lk-glasses">Glasses</label><input type="checkbox" id="lk-beard"><label for="lk-beard">Beard</label></div></div>`:'')+'</div>').join('');
  document.querySelectorAll('.ltabs button').forEach(bt=>bt.onclick=()=>{document.querySelectorAll('.ltabs button').forEach(x=>x.setAttribute('aria-selected',x===bt));document.querySelectorAll('.lgrp').forEach((g,i)=>g.classList.toggle('on',i==bt.dataset.t))})}
 $('#lrows').addEventListener('change',e=>{const t=e.target;if(t.name!=='lk-g')return;const p=STY[t.value];if(!p)return;curLook.style=p.style;[['hs',p.hs],['style',p.style]].forEach(([k,v])=>{const r=document.querySelector(`[name=lk-${k}][value="${v}"]`);if(r)r.checked=true});if(t.value!=='m')$('#lk-beard').checked=false});
 let curLook=Object.assign({},LOOKDEF);
 $('#lshuf').onclick=()=>{const pk=a=>a[Math.floor(Math.random()*a.length)],g=pk(['w','m','n']);curLook.style=pk(g==='w'?['kurta','dress','tee']:['shirt','tee','kurta']);curLook.hair=pk(LOOKSET.hair.slice(0,6));curLook.pants=pk(LOOKSET.pants);
  [['g',g],['skin',pk(LOOKSET.skin)],['hs',g==='m'?pk(['short','crop','bald','short']):pk(['long','bun','short','crop'])],['hair',curLook.hair],['style',curLook.style],['shirt',pk(LOOKSET.shirt)],['pants',curLook.pants]].forEach(([k,v])=>{const r=document.querySelector(`[name=lk-${k}][value="${v}"]`);if(r)r.checked=true});$('#lk-glasses').checked=Math.random()<.3;$('#lk-beard').checked=g==='m'&&Math.random()<.4;SFX.tick&&SFX.tick()};
-function readLook(){const l={};['g','skin','hs','hair','style','shirt','pants'].forEach(k=>{const e=document.querySelector(`[name=lk-${k}]:checked`);l[k]=e?e.value:(curLook[k]!==undefined?curLook[k]:LOOKDEF[k])});l.glasses=$('#lk-glasses').checked;l.beard=$('#lk-beard').checked;return l}
-function setLook(l){curLook=Object.assign({},LOOKDEF,l);document.querySelectorAll('#lrows input[type=radio]').forEach(r=>r.checked=false);['g','skin','hs','hair','style','shirt','pants'].forEach(k=>{const e=document.querySelector(`[name=lk-${k}][value="${l[k]}"]`);if(e)e.checked=true});$('#lk-glasses').checked=!!l.glasses;$('#lk-beard').checked=!!l.beard}
+function readLook(){const l={};['g','skin','hs','hair','style','shirt','pants'].forEach(k=>{const e=document.querySelector(`[name=lk-${k}]:checked`);l[k]=e?e.value:(curLook[k]!==undefined?curLook[k]:LOOKDEF[k])});l.glasses=$('#lk-glasses').checked;l.beard=$('#lk-beard').checked;l.mx=$('#lk-mx').checked;return l}
+function setLook(l){curLook=Object.assign({},LOOKDEF,l);document.querySelectorAll('#lrows input[type=radio]').forEach(r=>r.checked=false);['g','skin','hs','hair','style','shirt','pants'].forEach(k=>{const e=document.querySelector(`[name=lk-${k}][value="${l[k]}"]`);if(e)e.checked=true});$('#lk-glasses').checked=!!l.glasses;$('#lk-beard').checked=!!l.beard;$('#lk-mx').checked=!!l.mx;mxRows()}
+function mxRows(){const on=$('#lk-mx').checked;['style','shirt'].forEach(k=>{const r=document.querySelector(`[name=lk-${k}]`);if(r)r.closest('.lrow').classList.toggle('off',on)})}
+$('#lrows').addEventListener('change',e=>{if(e.target.id==='lk-mx')mxRows()});
 let LP=null;
 function lookPreview(){const cv2=$('#lookcv');if(!LP){const r=new THREE.WebGLRenderer({canvas:cv2,antialias:true,alpha:true});r.setPixelRatio(Math.min(2,devicePixelRatio));r.setSize(cv2.clientWidth||150,cv2.clientHeight||200,false);
   const sc=new THREE.Scene();sc.add(new THREE.HemisphereLight('#ffffff','#6a5a50',.95));const dl=new THREE.DirectionalLight('#fff',.75);dl.position.set(1.5,2.5,3);sc.add(dl);
@@ -1947,14 +1951,14 @@ $('#enter').onclick=()=>{mode='walk';$('#landing').classList.add('hidden');$('#h
  if(ARR.v){const o=ARR.v;o.st='idle';o.g.visible=false;Object.assign(o.box,{x0:1e4,x1:1e4});ARR.v=null}
  const v=launchVeh(rnd()<.6?'auto':'car',0,true);ARR.riding=true;ARR.ry=v.type==='auto'?.1:-.06;me.visible=v.type==='auto';ring.visible=false;me.userData.pose='sit';me.position.set(v.x-.6,ARR.ry,LZ);ARR.cool=9;compReset()};
 
+function addMx(n,fig){const sx=fig==='w'?.9:fig==='m'?1.08:1;const dm=new THREE.Mesh(geo('mxdecal',()=>new THREE.CylinderGeometry(.177,.177,.32,20,1,true,Math.PI-.88,1.76).translate(0,.92,0)),new THREE.MeshStandardMaterial({map:mxTex,transparent:true,alphaTest:.35,roughness:.8}));dm.scale.set(sx,1,.78);n.userData.body.add(dm)}
 /* Raj and Aastha: teammates from Multiplier who come along, wander off now and then, and chat */
 const MXO='#F76918';
 const mxTex=tex(512,512,(x,W,H)=>{x.clearRect(0,0,W,H);const cx=W/2,cy=170,r=62;x.strokeStyle=MXO;x.lineWidth=46;x.lineCap='round';x.lineJoin='round';x.beginPath();
  x.moveTo(cx-2*r,cy+100);x.lineTo(cx-2*r,cy);x.arc(cx-r,cy,r,Math.PI,0);x.lineTo(cx,cy+100);x.moveTo(cx,cy);x.arc(cx+r,cy,r,Math.PI,0);x.lineTo(cx+2*r,cy+100);x.stroke();
  x.fillStyle=MXO;x.font='700 104px Outfit, Inter, sans-serif';x.textAlign='center';x.fillText('multiplier',cx,440,500)});
 const COMP=[],COMPN=[],TRAIL=[];
-function mkComp(nm,look,col){const n=person(look);n.userData.lan.color.set(MXO);const sx=look.fig==='w'?.9:look.fig==='m'?1.08:1;
- const dm=new THREE.Mesh(new THREE.CylinderGeometry(.177,.177,.32,20,1,true,Math.PI-.88,1.76).translate(0,.92,0),new THREE.MeshStandardMaterial({map:mxTex,transparent:true,alphaTest:.35,roughness:.8}));dm.scale.set(sx,1,.78);n.userData.body.add(dm);
+function mkComp(nm,look,col){const n=person(Object.assign({mx:true},look));n.userData.lan.color.set(MXO);
  n.visible=false;scene.add(n);const mk=k=>{const d=document.createElement('div');d.className=k;d.style.display='none';d.style.setProperty('--c',col);$('#labels').appendChild(d);return d};
  const c={n,u:n.userData,nm,col,bub:mk('bub cbub'),tag:mk('ctag'),st:'off',path:[],rt:0,stuck:0,lastD:0,sayEnd:0,q:[],sp:3.2,said:[]};c.tag.textContent=nm;COMP.push(c);COMPN.push(n);return c}
 const RAJ=mkComp('Raj',{fig:'m',style:'tee',shirt:'#ffffff',skin:'#b98059',hs:'short',hair:'#1e1a18',pants:'#2f3e5c',beard:'#1e1a18',glasses:true},'#F76918');
