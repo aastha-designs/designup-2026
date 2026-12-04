@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Design Up 2026</title>
+<title>DesignUp 2026</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -85,6 +85,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 #labels{position:fixed;inset:0;pointer-events:none;z-index:4;overflow:hidden}
 .lbl{position:absolute;left:0;top:0;transform:translate(-50%,-100%);text-align:center;pointer-events:auto;cursor:pointer;white-space:nowrap;background:rgba(20,22,27,.86);border-radius:8px;padding:6px 10px 7px;border-bottom:3px solid var(--c)}
 .lbl:hover{background:rgba(20,22,27,.97)}
+.bub{position:absolute;left:0;top:0;transform:translate(-50%,-100%);max-width:230px;width:max-content;background:#fff;color:#14161b;border-radius:14px;padding:8px 12px;font:500 14px/1.3 Inter,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.25);pointer-events:none;transition:opacity .2s}
+.bub::after{content:'';position:absolute;left:50%;bottom:-7px;margin-left:-7px;border:7px solid transparent;border-bottom:0;border-top-color:#fff}
+.bub b{display:block;font:700 13px/1.1 "Barlow Condensed",sans-serif;text-transform:uppercase;color:var(--c,#e2367a);margin-bottom:2px}
+.bub.me{background:#14161b;color:#fff}.bub.me::after{border-top-color:#14161b}
 .lbl b{display:block;font:700 19px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;color:#fff}
 .lbl span{display:block;font-size:12px;color:#e9e6df}
 .lbl i{display:inline-block;margin-bottom:4px;font:600 11px "Barlow Condensed",sans-serif;text-transform:uppercase;font-style:normal;padding:0 6px;border-radius:3px;background:var(--c);color:#14161b;text-shadow:none}
@@ -219,7 +223,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <section id="landing">
   <div class="in">
     <div class="stk">02 Days · 16 Talks</div>
-    <h1>Design Up <span>2026</span></h1>
+    <h1>DesignUp <span>2026</span></h1>
     <div class="tl">The year <em>judgment</em> became the craft</div>
     <p>Walk the venue again. Step into each session room for what we took away.</p>
     <button class="cta" id="enter" disabled>Setting up the venue…</button>
@@ -228,7 +232,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </section>
 
 <div id="hud" class="hidden">
-  <div id="place" class="hud panel"><small>Design Up 2026</small><b id="pname">Lobby</b><i id="ptrack" class="hidden"></i></div>
+  <div id="place" class="hud panel"><small>DesignUp 2026</small><b id="pname">Lobby</b><i id="ptrack" class="hidden"></i></div>
   <div id="tr" class="hud">
     <button class="hb hidden" id="badgechip"><span></span><em id="bname" style="font-style:normal"></em></button>
     <button class="hb" id="bfind"><span class="kc">F</span>Find a session</button>
@@ -254,17 +258,17 @@ button{font:inherit;color:inherit;cursor:pointer}
 </div>
 <button id="pleave" class="hud hb hidden"><span class="kc">Esc</span>Leave room</button>
 
-<div id="photo" class="ov hidden"><div class="pol" role="dialog" aria-label="Your photo"><div class="gstack"><img id="polimg" alt="Your Design Up 2026 photo booth picture"></div><div class="polbar"><button id="polsave" class="cta x hidden">Save photo</button><button class="cta x" data-close style="background:#2b2e36">Back to the lobby</button></div></div></div>
+<div id="photo" class="ov hidden"><div class="pol" role="dialog" aria-label="Your photo"><div class="gstack"><img id="polimg" alt="Your DesignUp 2026 photo booth picture"></div><div class="polbar"><button id="polsave" class="cta x hidden">Save photo</button><button class="cta x" data-close style="background:#2b2e36">Back to the lobby</button></div></div></div>
 <div id="flash"></div>
 <div id="chat" class="ov hidden"><div class="ch panel" role="dialog" aria-label="Order"><div class="chh"><i id="chav"></i><div><b id="chn"></b><span id="chr"></span></div><button class="chx" id="chx" aria-label="Close">×</button></div><div class="chl" id="chl" aria-live="polite"></div><div class="cho" id="cho"></div></div></div>
-<div id="finale" class="hidden" role="dialog" aria-label="Design Up 2026 wrap-up"></div>
-<div id="partyov" class="ov hidden"><div class="pt panel" role="dialog" aria-label="After party"><small>Design Up 2026 · That’s a wrap</small><h2>Two days. Sixteen talks. One party.</h2><p>You made it through every session. Everyone is heading to the terrace for the after party: a DJ set, dinner, a mocktail bar and time to meet the people behind the talks. Grab a drink, take a seat at the long table and swap cards with someone new.</p><div class="ptb"><button class="cta" id="ptgo">Take me to the party</button><button class="cta x" data-close style="background:#2b2e36">Later</button></div></div></div>
+<div id="finale" class="hidden" role="dialog" aria-label="DesignUp 2026 wrap-up"></div>
+<div id="partyov" class="ov hidden"><div class="pt panel" role="dialog" aria-label="After party"><small>DesignUp 2026 · That’s a wrap</small><h2>Two days. Sixteen talks. One party.</h2><p>You made it through every session. Everyone is heading to the terrace for the after party: a DJ set, dinner, a mocktail bar and time to meet the people behind the talks. Grab a drink, take a seat at the long table and swap cards with someone new.</p><div class="ptb"><button class="cta" id="ptgo">Take me to the party</button><button class="cta x" data-close style="background:#2b2e36">Later</button></div></div></div>
 <div id="goody" class="ov hidden"><div class="gk panel" role="dialog" aria-label="Your goodies">
  <div class="gkm" id="gkm">
   <figure class="gpin p1"><i class="pin"></i><img src="photos/gp-box.jpg" alt="The kit box open: typewriter lid, D-logo mugs, luggage tag and stickers"><figcaption>Unboxing the kit</figcaption></figure>
   <figure class="gpin p2"><i class="pin"></i><img src="photos/gp-tote.jpg" alt="The DesignUp Decade tote on a bench at the venue"><figcaption>The Decade tote</figcaption></figure>
  </div>
- <div class="gkb"><header><div><small>Design Up 2026 · Delegate kit</small><h2>Your goodies</h2></div><button class="x kc" data-close>Esc</button></header>
+ <div class="gkb"><header><div><small>DesignUp 2026 · Delegate kit</small><h2>Your goodies</h2></div><button class="x kc" data-close>Esc</button></header>
   <p class="gki">Small things, big memories. A box with a typewriter on the lid typing <em>The DesignUp Decade</em>, packed with merch from DesignUp and its partners.</p>
   <h3>From DesignUp</h3><ul>
    <li style="--c:#16171b"><i></i><div><b>The DesignUp Decade tote and tee</b><span>Black, rainbow D, “Design at crossroads”</span></div></li>
@@ -278,7 +282,7 @@ button{font:inherit;color:inherit;cursor:pointer}
    <li style="--c:#e2b98a"><i></i><div><b>“Flow with the flow” tote</b><span>Canvas, with two koi</span></div></li>
    <li style="--c:#f4f1ea"><i></i><div><b>Climate Kundli × DesignUp Decade card</b><span>Illustrated card</span></div></li></ul>
   <button class="cta x" data-close style="justify-content:center;margin-top:auto">Back to the lobby</button></div></div></div>
-<div id="gal" class="ov hidden"><div class="gbox" role="dialog" aria-label="Moments from Design Up 2026"><div class="gstack"><figure class="gpol" id="gpol"><img id="gimg" alt=""><figcaption><b id="gcap"></b></figcaption></figure></div><div class="gbar"><button class="nb" id="gprev" aria-label="Previous photo">◀</button><span id="gcount"></span><button class="nb" id="gnext" aria-label="Next photo">▶</button><button class="cta x" data-close style="background:#2b2e36">Back to the lobby</button></div></div></div>
+<div id="gal" class="ov hidden"><div class="gbox" role="dialog" aria-label="Moments from DesignUp 2026"><div class="gstack"><figure class="gpol" id="gpol"><img id="gimg" alt=""><figcaption><b id="gcap"></b></figcaption></figure></div><div class="gbar"><button class="nb" id="gprev" aria-label="Previous photo">◀</button><span id="gcount"></span><button class="nb" id="gnext" aria-label="Next photo">▶</button><button class="cta x" data-close style="background:#2b2e36">Back to the lobby</button></div></div></div>
 <div id="find" class="ov hidden">
   <div class="sheet panel" role="dialog" aria-label="Find a session">
     <header><h2>Find a session</h2><button class="x kc" data-close>Esc</button></header>
@@ -302,7 +306,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="sheet panel" role="dialog" aria-label="Registration" style="width:min(440px,100%)">
     <header><h2>Registration</h2><button class="x kc" data-close>Esc</button></header>
     <form id="bform">
-      <div class="bcol"><div class="bprev" id="bprev"><div class="strap"></div><div><small>Design Up 2026 · Delegate</small><b id="bpn">Your name</b><small id="bpr">Product designer</small></div></div>
+      <div class="bcol"><div class="bprev" id="bprev"><div class="strap"></div><div><small>DesignUp 2026 · Delegate</small><b id="bpn">Your name</b><small id="bpr">Product designer</small></div></div>
       <label>Name on your badge<input id="badge-name" maxlength="24" autocomplete="off" required></label>
       <label>What you do<select id="badge-role"><option>Product designer</option><option>Senior product designer</option><option>Design lead</option><option>UX researcher</option><option>Content designer</option><option>Design engineer</option><option>Guest</option></select></label>
       <label>Lanyard<div class="sws" id="sws"></div></label>
@@ -471,7 +475,7 @@ const marble=tex(2048,1024,(x,W,H)=>{x.fillStyle='#e9e1d3';x.fillRect(0,0,W,H);c
  x.strokeStyle='#b8933f';x.lineWidth=8;x.strokeRect(t*.8,t*.8,W-t*1.6,H-t*1.6);
  x.translate(W/2,H/2);[3.6,3.1].forEach((r,i)=>{x.beginPath();x.arc(0,0,r*t,0,7);x.lineWidth=i?4:10;x.strokeStyle='#b8933f';x.stroke()});
  x.fillStyle='#2a1520';x.beginPath();x.arc(0,0,2.9*t,0,7);x.fill();x.fillStyle='#e2367a';x.beginPath();x.arc(0,0,2.5*t,0,7);x.fill();
- x.fillStyle='#fff';x.textAlign='center';x.font='700 96px "Barlow Condensed", sans-serif';x.fillText('DESIGN UP',0,-4);x.font='700 64px "Barlow Condensed", sans-serif';x.fillText('2026',0,62)});
+ x.fillStyle='#fff';x.textAlign='center';x.font='700 96px "Barlow Condensed", sans-serif';x.fillText('DESIGNUP',0,-4);x.font='700 64px "Barlow Condensed", sans-serif';x.fillText('2026',0,62)});
 const lobbyFloor=add(new THREE.PlaneGeometry(40,20).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({map:marble,roughness:.7}),0,0,0);lobbyFloor.castShadow=false;
 ROOMS.forEach(r=>{
  const t=tex(256,256,(x,W)=>{x.fillStyle=r.carpet;x.fillRect(0,0,W,W);x.fillStyle=r.col;x.globalAlpha=.22;for(let i=0;i<4;i++)for(let j=0;j<4;j++){const cx=i*64+32,cy=j*64+32;x.beginPath();x.moveTo(cx,cy-12);x.lineTo(cx+12,cy);x.lineTo(cx,cy+12);x.lineTo(cx-12,cy);x.fill()}});
@@ -526,7 +530,7 @@ const entDoors=[-1,1].map(sd=>{const g=new THREE.Group(),DH=WH-.2;const pn=new T
   for(let i=0;i<7;i++){const a=i/7*Math.PI*2+.3,f=add(new THREE.BoxGeometry(1.6,.04,.34),M(i%2?'#3f7a4a':'#4d8f57',{flatShading:true}),px+Math.cos(a)*.72,2.92,pz+Math.sin(a)*.72);f.rotation.set(0,-a,-.42)}};
  [[-5.3,12.6],[5.3,12.6],[-5.3,17.2],[5.3,17.2]].forEach(([x,z])=>{palm(x,z);boxes.push({x0:x-.25,x1:x+.25,z0:z-.25,z1:z+.25})});boxes.push({x0:-7,x1:-2,z0:21.1,z1:22},{x0:2,x1:7,z0:21.1,z1:22},{x0:-2.5,x1:-2.3,z0:11.3,z1:11.5},{x0:2.3,x1:2.5,z0:11.3,z1:11.5});
  [-2.4,2.4].forEach(x=>{add(new THREE.CylinderGeometry(.05,.07,2.6,8),M('#2a2c31'),x,1.3,11.4);add(new THREE.SphereGeometry(.17,12,8),new THREE.MeshStandardMaterial({color:'#fff4dc',emissive:'#ffe2a8',emissiveIntensity:.9}),x,2.7,11.4,false)});
- const es=tex(1024,192,(x,W,H)=>{x.fillStyle='#14161b';x.fillRect(0,0,W,H);x.fillStyle='#d6b25e';x.font='700 96px "Barlow Condensed", sans-serif';x.textAlign='center';x.fillText('WELCOME TO DESIGN UP 2026',W/2,128)});
+ const es=tex(1024,192,(x,W,H)=>{x.fillStyle='#14161b';x.fillRect(0,0,W,H);x.fillStyle='#d6b25e';x.font='700 96px "Barlow Condensed", sans-serif';x.textAlign='center';x.fillText('WELCOME TO DESIGNUP 2026',W/2,128)});
  const eb=add(new THREE.PlaneGeometry(4.2,.78),new THREE.MeshStandardMaterial({map:es,roughness:.6}),0,WH+.5,10.03,false);
  add(new THREE.BoxGeometry(4.3,.86,.06),M('#14161b'),0,WH+.5,9.98,false);}
 
@@ -564,7 +568,7 @@ add(new THREE.BoxGeometry(DESK.w,1.1,DESK.d),M('#3b2a20'),DESK.x,.55,DESK.z);
 add(new THREE.BoxGeometry(DESK.w+.2,.08,DESK.d+.2),M('#e2367a'),DESK.x,1.14,DESK.z);
 boxes.push({x0:DESK.x-DESK.w/2,x1:DESK.x+DESK.w/2,z0:DESK.z-DESK.d/2,z1:DESK.z+DESK.d/2},{x0:DESK.x-DESK.w/2-.3,x1:DESK.x+DESK.w/2+.3,z0:DESK.z-1.35,z1:DESK.z});
 function standee(x,z,draw){boxes.push({x0:x-1.65,x1:x+1.65,z0:z-.15,z1:z+.15});const t=tex(800,560,draw);add(new THREE.BoxGeometry(3.2,2.24,.12),[M('#222'),M('#222'),M('#222'),M('#222'),new THREE.MeshStandardMaterial({map:t,roughness:.6}),M('#222')],x,1.75,z);[-1.3,1.3].forEach(o=>add(new THREE.CylinderGeometry(.04,.04,.7,6),brassM,x+o,.35,z));}
-standee(-6.75,-9.3,(x,W,H)=>{x.fillStyle='#e2367a';x.fillRect(0,0,W,H);x.fillStyle='#fff';x.font='700 150px "Barlow Condensed", sans-serif';x.fillText('DESIGN UP',44,190);x.fillStyle='#14161b';x.fillText('2026',44,330);x.font='600 40px "Barlow Condensed", sans-serif';x.fillStyle='#fff';x.fillText('SHERATON GRAND BENGALURU',48,450);x.fillText('WHITEFIELD · 3–4 OCTOBER',48,500)});
+standee(-6.75,-9.3,(x,W,H)=>{x.fillStyle='#e2367a';x.fillRect(0,0,W,H);x.fillStyle='#fff';x.font='700 150px "Barlow Condensed", sans-serif';x.fillText('DESIGNUP',44,190);x.fillStyle='#14161b';x.fillText('2026',44,330);x.font='600 40px "Barlow Condensed", sans-serif';x.fillStyle='#fff';x.fillText('SHERATON GRAND BENGALURU',48,450);x.fillText('WHITEFIELD · 3–4 OCTOBER',48,500)});
 standee(6.75,-9.3,(x,W,H)=>{x.fillStyle='#14161b';x.fillRect(0,0,W,H);x.fillStyle='#d6b25e';x.font='700 60px "Barlow Condensed", sans-serif';x.fillText("TODAY'S THEMES",40,80);ROOMS.forEach((r,i)=>{const y=112+i*66;x.fillStyle=r.col;x.fillRect(40,y,12,44);x.fillStyle='#fff';x.font='600 36px "Barlow Condensed", sans-serif';x.fillText(r.title.toUpperCase(),68,y+26);x.fillStyle='#9aa0ab';x.font='500 24px "Barlow Condensed", sans-serif';x.fillText(r.name.toUpperCase()+(r.speakers.length?'  ·  '+r.speakers.length+(r.speakers.length>1?' SPEAKERS':' SPEAKER'):''),68,y+52)})});
 [[-18.6,-8.6],[18.6,-8.6],[-18.6,8.6],[18.6,8.6],[-3,8.8],[3,8.8]].forEach(([x,z])=>{boxes.push({x0:x-.5,x1:x+.5,z0:z-.5,z1:z+.5});add(new THREE.CylinderGeometry(.45,.35,.8,12),M('#d8cfc0'),x,.4,z);add(new THREE.IcosahedronGeometry(.85,0),M('#3f7a4a',{flatShading:true}),x,1.5,z);add(new THREE.IcosahedronGeometry(.6,0),M('#4d8f57',{flatShading:true}),x+.3,2.1,z-.2)});
 [[-14,-1.6],[14,1.6]].forEach(([x,z],i)=>{boxes.push({x0:x-2,x1:x+2,z0:z-.75,z1:z+.75});const g=add(new THREE.BoxGeometry(4,.5,1.2),M('#7d2b3d'),x,.35,z);add(new THREE.BoxGeometry(4,.8,.3),M('#6a2433'),x,.75,z+(i?.5:-.5))});
@@ -594,7 +598,7 @@ const MOM={x:8.4,z:9.72,w:6.4},PC=[['a51','Catching up with design friends','Sat
  ['a0','The DesignUp Decade','Main stage'],['c-crew','The crew behind DesignUp ’26',''],['c-2036','What’s the designer’s role of the future?',''],['m14','AI is my intern, not my art director','Main stage'],['m16','Making is cheap. Trusted judgment isn’t.','Main stage'],['m19','A wall of illustrations','Main stage'],['m23','Trusted judgment is slow','Main stage'],['m24','My stories for my people','Main stage']],PH=PC.map(c=>`photos/${c[0]}.jpg`);
 add(new THREE.BoxGeometry(MOM.w,2.5,.1),M('#2b2522'),MOM.x,2.05,MOM.z);add(new THREE.BoxGeometry(MOM.w+.12,.06,.16),brassM,MOM.x,.82,MOM.z-.02);
 boxes.push({x0:MOM.x-MOM.w/2,x1:MOM.x+MOM.w/2,z0:MOM.z-.25,z1:MOM.z+.1});
-const msign=tex(1024,96,(x,W,H)=>{x.fillStyle='#2b2522';x.fillRect(0,0,W,H);x.fillStyle='#d6b25e';x.font='700 64px "Barlow Condensed", sans-serif';x.fillText('MOMENTS',24,70);x.fillStyle='#c9c2b5';x.font='500 40px "Barlow Condensed", sans-serif';x.fillText('DESIGN UP 2026  ·  WHAT WE SAW',290,68)});
+const msign=tex(1024,96,(x,W,H)=>{x.fillStyle='#2b2522';x.fillRect(0,0,W,H);x.fillStyle='#d6b25e';x.font='700 64px "Barlow Condensed", sans-serif';x.fillText('MOMENTS',24,70);x.fillStyle='#c9c2b5';x.font='500 40px "Barlow Condensed", sans-serif';x.fillText('DESIGNUP 2026  ·  WHAT WE SAW',290,68)});
 function photoTex(src,cr){const c=document.createElement('canvas');c.width=512;c.height=324;const x=c.getContext('2d');x.fillStyle='#3a3431';x.fillRect(0,0,512,324);const t=new THREE.CanvasTexture(c);t.anisotropy=MAXA;
  const im=new Image();im.onload=()=>{if(cr){x.drawImage(im,cr[0]*im.width,cr[1]*im.height,cr[2]*im.width,cr[3]*im.height,0,0,512,324)}else{const r=Math.max(512/im.width,324/im.height),w=im.width*r,h=im.height*r;x.drawImage(im,(512-w)/2,(324-h)/2,w,h)}t.needsUpdate=true};im.src=src;return t}
 [[-1,[6,0,1,2,3,4,5,7,8,10,12,14]]].forEach(([sd,ids])=>{const z=MOM.z+sd*.055,ry=sd<0?Math.PI:0;
@@ -787,10 +791,10 @@ function netTick(){if(!partyOn)return;npcs.forEach(n=>{const u=n.userData,N=u.ne
 /* greetings: people who meet wave, then chat for a moment */
 let gAcc=0;
 function greetFree(n){const u=n.userData;return n.visible&&n.parent===scene&&n.position.y>-.1&&n.position.y<.2&&!u.net&&!u.arr&&!u.into&&!u.gEnd&&!(u.gCool>t)&&!['dj','barista','dance','sit','eat','ride','pillion'].includes(u.pose)}
-function greet(n,o,dur,brief){const u=n.userData;u.gPrev=u.pose;u.gRy=n.rotation.y;u.pose='wave';u.gWave=brief?t+dur:t+1.4;u.gEnd=t+dur;u.gCool=t+dur+(brief?30:20);u.gTurn=Math.atan2(o.position.x-n.position.x,o.position.z-n.position.z);if(u.route)u.wait=Math.max(u.wait||0,dur)}
+function greet(n,o,dur,brief){const u=n.userData;u.gTo=o;u.gPrev=u.pose;u.gRy=n.rotation.y;u.pose='wave';u.gWave=brief?t+dur:t+1.4;u.gEnd=t+dur;u.gCool=t+dur+(brief?30:20);u.gTurn=Math.atan2(o.position.x-n.position.x,o.position.z-n.position.z);if(u.route)u.wait=Math.max(u.wait||0,dur)}
 function greetTick(dt){npcs.forEach(n=>{const u=n.userData;
   if(u.gWave&&t>u.gWave){u.gWave=0;if(u.gEnd&&t<u.gEnd)u.pose='talk'}
-  if(u.gEnd&&t>u.gEnd){u.gEnd=0;u.pose=u.gPrev;if(!u.route&&u.gRy!==undefined)u.gTurn=u.gRy;u.gRy=undefined}
+  if(u.gEnd&&t>u.gEnd){u.gEnd=0;u.gTo=null;u.pose=u.gPrev;if(!u.route&&u.gRy!==undefined)u.gTurn=u.gRy;u.gRy=undefined}
   if(u.gTurn!==undefined&&!(u.route&&!(u.wait>0))){let dy=u.gTurn-n.rotation.y;dy=Math.atan2(Math.sin(dy),Math.cos(dy));n.rotation.y+=dy*Math.min(1,dt*5);if(Math.abs(dy)<.02)u.gTurn=undefined}});
  gAcc+=dt;if(gAcc<.3)return;gAcc=0;
  for(const a of npcs){const ua=a.userData;if(!ua.route||ua.wait>0||!greetFree(a))continue;
@@ -1021,9 +1025,9 @@ const inParty=(x,z)=>x>36.15&&x<=53.7&&z>-9.7&&z<9.7;
   tiles.forEach(tl=>{const [i,j]=tl.userData.ij;tl.material.color.set(cols[(i*3+j*5+B)%cols.length]).multiplyScalar(((i+j+B)%3===0)?1:.35)});
   let x=ledCv.getContext('2d');const W=1024,H=368;x.fillStyle='#0b0c0f';x.fillRect(0,0,W,H);
   for(let i=0;i<40;i++){const h=(.25+.75*Math.abs(Math.sin(i*.7+beat*3.1)*Math.cos(i*.23+beat*1.3)))*H*.62;x.fillStyle=cols[Math.floor(i/7+B)%cols.length];x.fillRect(12+i*25,H-20-h,18,h)}
-  x.fillStyle='#fff';x.font='700 92px "Barlow Condensed", sans-serif';x.textAlign='center';x.fillText('DESIGN UP 2026',W/2,108);x.fillStyle='#e2367a';x.font='600 46px "Barlow Condensed", sans-serif';x.fillText('AFTER PARTY  ·  THANK YOU',W/2,164);x.textAlign='left';ledTex.needsUpdate=true;
+  x.fillStyle='#fff';x.font='700 92px "Barlow Condensed", sans-serif';x.textAlign='center';x.fillText('DESIGNUP 2026',W/2,108);x.fillStyle='#e2367a';x.font='600 46px "Barlow Condensed", sans-serif';x.fillText('AFTER PARTY  ·  THANK YOU',W/2,164);x.textAlign='left';ledTex.needsUpdate=true;
   x=djCv.getContext('2d');x.fillStyle='#14161b';x.fillRect(0,0,1024,288);const g=x.createLinearGradient(0,0,1024,0);g.addColorStop(0,cols[B%6]);g.addColorStop(1,cols[(B+2)%6]);x.fillStyle=g;x.fillRect(0,236,1024,52);
-  x.fillStyle='#fff';x.font='700 112px "Barlow Condensed", sans-serif';x.textAlign='center';x.fillText('DJ · DESIGN UP',512,160);x.textAlign='left';djTex.needsUpdate=true};
+  x.fillStyle='#fff';x.font='700 112px "Barlow Condensed", sans-serif';x.textAlign='center';x.fillText('DJ · DESIGNUP',512,160);x.textAlign='left';djTex.needsUpdate=true};
 }
 /* party fun: disco ball, beams, floor spots, fireworks, evening light */
 {const DJ={x:51.6,z:-1.6},FX={x:47,z:-1.6};
@@ -1073,7 +1077,7 @@ function wrap(x,t,X,Y,mw,lh,max){let ln='',n=0;for(const w of t.split(' ')){cons
 function drawSlide(r){const x=r.cv.getContext('2d'),W=1600,Hh=900,i=r.slide,s=r.slides[i];x.textAlign='left';
  x.fillStyle='#121419';x.fillRect(0,0,W,Hh);x.fillStyle=r.col;x.fillRect(0,0,26,Hh);
  x.globalAlpha=.08;x.beginPath();x.arc(W-120,140,380,0,7);x.fill();x.globalAlpha=1;
- {const ht='DESIGN UP 2026   ·   '+r.name.toUpperCase()+'   ·   '+r.title.toUpperCase();let hf=36;x.font=`600 ${hf}px "Barlow Condensed", sans-serif`;while(x.measureText(ht).width>W-160&&hf>20){hf-=2;x.font=`600 ${hf}px "Barlow Condensed", sans-serif`}x.fillStyle='#9aa0ab';x.fillText(ht,96,96)}
+ {const ht='DESIGNUP 2026   ·   '+r.name.toUpperCase()+'   ·   '+r.title.toUpperCase();let hf=36;x.font=`600 ${hf}px "Barlow Condensed", sans-serif`;while(x.measureText(ht).width>W-160&&hf>20){hf-=2;x.font=`600 ${hf}px "Barlow Condensed", sans-serif`}x.fillStyle='#9aa0ab';x.fillText(ht,96,96)}
  const k=s.k.toUpperCase();let kf=42;x.font=`700 ${kf}px "Barlow Condensed", sans-serif`;while(x.measureText(k).width>W-260&&kf>24){kf-=2;x.font=`700 ${kf}px "Barlow Condensed", sans-serif`}const kw=x.measureText(k).width;x.fillStyle=r.col;x.fillRect(96,150,kw+44,64);x.fillStyle='#121419';x.fillText(k,118,182+kf*.36);
  const nl=(t,mw)=>{let ln='',n=1;for(const w of t.split(' ')){const q=ln?ln+' '+w:w;if(x.measureText(q).width>mw&&ln){n++;ln=w}else ln=q}return n};
   const fitF=(fam,base,min,t,mw)=>{let f=base;x.font=fam.replace('#',f);while(x.measureText(t).width>mw&&f>min){f-=2;x.font=fam.replace('#',f)}return f};
@@ -1155,7 +1159,7 @@ function plan(tx,tz,troom){const p=me.position,z=zoneAt(p.x,p.z),pts=[];
  pts.push({x:tx,z:tz});return pts.map(q=>({x:q.x,z:q.z}))}
 function goToPoint(x,z){if(!partyOn&&inParty(x,z)){toast('The after party opens once you have attended every talk');return}const tr=zoneAt(x,z);path=plan(x,z,tr==='lobby'?null:tr);onArrive=null;walkLabel='';stuck=0}
 function goTo(r){path=plan(r.seat.x,r.seat.z,r);walkLabel=r.name;onArrive=()=>present(r);stuck=0;$('#walkbar').classList.remove('hidden');$('#ghost').classList.add('hidden')}
-const SPOTS={coffee:{x:27,z:-6.75,ry:Math.PI,lx:27,ly:3.9,lz:-8.1,col:'#d6b25e',tag:'Break',name:'Tea & Coffee',sub:'Filter kaapi, chai, cookies'},lunch:{x:33,z:3,ry:Math.PI/2,lx:34.2,ly:3.8,lz:3,col:'#22b383',tag:'1:00 – 2:00',name:'Lunch',sub:'Grab a plate, then take a free chair'},booth:{x:BOOTH.x,z:BOOTH.z,ry:Math.PI,lx:BOOTH.x,ly:3.7,lz:9.5,col:'#e2367a',tag:'Say cheese',name:'Photo booth',sub:'Get your Design Up snap'},goodies:{x:GOOD.x,z:GOOD.z+1.05,ry:Math.PI,lx:GOOD.x,ly:3.5,lz:GOOD.z-.4,col:'#d6b25e',tag:'Thank you',name:'Goodies',sub:'The DesignUp Decade kit'},bar:{x:43,z:-7.55,ry:Math.PI,lx:43,ly:3.5,lz:-8.7,col:'#e2367a',tag:'Bar is open',name:'Mocktails',sub:'Grab a drink, then say hi'},moments:{x:MOM.x,z:MOM.z-1.3,ry:0,lx:MOM.x,ly:4.1,lz:MOM.z-.2,col:'#3d8af0',tag:'Photos',name:'Moments',sub:'What we saw at Design Up'}};
+const SPOTS={coffee:{x:27,z:-6.75,ry:Math.PI,lx:27,ly:3.9,lz:-8.1,col:'#d6b25e',tag:'Break',name:'Tea & Coffee',sub:'Filter kaapi, chai, cookies'},lunch:{x:33,z:3,ry:Math.PI/2,lx:34.2,ly:3.8,lz:3,col:'#22b383',tag:'1:00 – 2:00',name:'Lunch',sub:'Grab a plate, then take a free chair'},booth:{x:BOOTH.x,z:BOOTH.z,ry:Math.PI,lx:BOOTH.x,ly:3.7,lz:9.5,col:'#e2367a',tag:'Say cheese',name:'Photo booth',sub:'Get your DesignUp snap'},goodies:{x:GOOD.x,z:GOOD.z+1.05,ry:Math.PI,lx:GOOD.x,ly:3.5,lz:GOOD.z-.4,col:'#d6b25e',tag:'Thank you',name:'Goodies',sub:'The DesignUp Decade kit'},bar:{x:43,z:-7.55,ry:Math.PI,lx:43,ly:3.5,lz:-8.7,col:'#e2367a',tag:'Bar is open',name:'Mocktails',sub:'Grab a drink, then say hi'},moments:{x:MOM.x,z:MOM.z-1.3,ry:0,lx:MOM.x,ly:4.1,lz:MOM.z-.2,col:'#3d8af0',tag:'Photos',name:'Moments',sub:'What we saw at DesignUp'}};
 /* action areas: anywhere inside the box shows the prompt */
 const AREA={coffee:[CNT.x-CNT.w/2-.4,CNT.x+CNT.w/2+.4,CNT.z+CNT.d/2-.1,CNT.z+3.1],lunch:[BUF.x-BUF.w/2-2.7,BUF.x-BUF.w/2+.05,BUF.z-BUF.d/2-.4,BUF.z+BUF.d/2+.4],
  booth:[BOOTH.x-2.5,BOOTH.x+2.4,BOOTH.z-2.2,9.5],goodies:[GOOD.x-GOOD.w/2-.5,GOOD.x+GOOD.w/2+.5,GOOD.z+GOOD.d/2-.05,GOOD.z+2.7],desk:[DESK.x-DESK.w/2-.5,DESK.x+DESK.w/2+.5,DESK.z+DESK.d/2-.05,DESK.z+2.7],bar:[39.6,46.4,-8.35,-5.6]};
@@ -1171,7 +1175,7 @@ function snap(){if(snapping)return;snapping=true;const u=me.userData;stopWalk();
  setTimeout(async()=>{try{await document.fonts.load('600 64px Caveat')}catch(e){}const fl=$('#flash');ring.visible=false;const fv0=cam.fov,nr0=cam.near;cam.fov=40;cam.near=1;cam.updateProjectionMatrix();cam.position.set(BOOTH.x,1.45,5.3);cam.lookAt(BOOTH.x,1.3,BOOTH.z);cam.updateMatrixWorld();ren.render(scene,cam);cam.fov=fv0;cam.near=nr0;cam.updateProjectionMatrix();
   const w=cv.width,h=cv.height,sq=Math.min(w,h),c=document.createElement('canvas');c.width=900;c.height=1080;const x=c.getContext('2d');
   x.fillStyle='#fbf8f2';x.fillRect(0,0,900,1080);x.drawImage(cv,(w-sq)/2,(h-sq)/2,sq,sq,40,40,820,820);x.strokeStyle='rgba(0,0,0,.08)';x.strokeRect(40.5,40.5,819,819);
-  x.fillStyle='#2b2522';x.font='600 64px Caveat, cursive';x.fillText(state.badge?state.badge.name+' at Design Up':'Me at Design Up',52,975);
+  x.fillStyle='#2b2522';x.font='600 64px Caveat, cursive';x.fillText(state.badge?state.badge.name+' at DesignUp':'Me at DesignUp',52,975);
   const url=c.toDataURL('image/jpeg',.9);ring.visible=true;
   SFX.shutter();fl.style.transition='none';fl.style.opacity=1;requestAnimationFrame(()=>{fl.style.transition='opacity .6s';fl.style.opacity=0});
   const pi=$('#polimg');pi.style.animation='none';void pi.offsetWidth;pi.style.animation='';pi.src=url;polBlob=null;c.toBlob(b=>{polBlob=b},'image/jpeg',.92);setTimeout(()=>{$('#photo').classList.remove('hidden');snapping=false},350)},900)}
@@ -1265,7 +1269,7 @@ const SFX={
  popper(){if(!sndOn||!AC||AC.state!=='running')return;const t=now();nz(t,.06,.07,'lowpass',1400,.7,.9);nz(t+.005,.03,.05,'bandpass',2600,1.5,1.4);for(let i=0;i<26;i++){const tt=.05+Math.pow(Math.random(),1.6)*1.1;nz(t+tt,.012+Math.random()*.02,.018*(1-tt/1.2),'highpass',3000+Math.random()*3500,.7,1.3)}},
  applause(){if(!sndOn||!AC||AC.state!=='running')return;
   /* a real recording: audience applause, public domain (Wikimedia Commons, "Applause ii.ogg" by thore, via pdsounds.org) */
-  const play=()=>{const src=AC.createBufferSource();src.buffer=AC._clap;const g=AC.createGain();g.gain.value=.38;src.connect(g).connect(AC.destination);src.start(now())};
+  const play=()=>{const src=AC.createBufferSource();src.buffer=AC._clap;src.playbackRate.value=.8;const g=AC.createGain();g.gain.value=.2;src.connect(g).connect(AC.destination);src.start(now())};
   if(AC._clap)return play();clapLoad().then(ok=>{if(ok)play()})
  },
 
@@ -1388,7 +1392,7 @@ let cueT=0,cueN=0;function partyCue(dt){if(!partyOn||mode!=='walk'||!inParty(me.
  if(cueN===0){cueN=1;cueT=0;toast('The bar is open. Grab a mocktail and meet someone new')}
  else if(cueN===1&&cueT>22&&!me.userData.cup.visible){cueN=2;toast('Kabir is pouring kokum coolers at the bar. Walk up and press E')}
  else if(cueN>=1&&cueN<3&&cueT>55&&!me.userData.seated){cueN=3;toast('Free seats at the long table. Walk to an empty chair and press E')}}
-/* easter egg: dance on the Design Up floor medallion */
+/* easter egg: dance on the DesignUp floor medallion */
 let eggT=0;const eggGlow=add(new THREE.RingGeometry(.2,2.5,48).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:'#ff4f9a',transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false}),0,.015,0,false);
 const eggRings=[0,1,2].map(i=>add(new THREE.RingGeometry(2.45,2.6,64).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:'#ffd36b',transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false}),0,.016,0,false));
 const CONF=160,conf=new THREE.InstancedMesh(new THREE.PlaneGeometry(.07,.11),new THREE.MeshBasicMaterial({side:THREE.DoubleSide,toneMapped:false}),CONF);conf.visible=false;conf.frustumCulled=false;scene.add(conf);
@@ -1397,7 +1401,7 @@ function eggGo(){const u=me.userData;if(u.seated)return;eggT=6.5;u.pose='dance';
  confD.forEach(d=>{const a=Math.random()*6.28,r=Math.random()*2.2;d.x=Math.cos(a)*r;d.z=Math.sin(a)*r;d.y=3.2+Math.random()*1.6;d.vx=(Math.random()-.5)*.6;d.vz=(Math.random()-.5)*.6;d.vy=-.6-Math.random()*.7;d.r=Math.random()*6;d.s=2+Math.random()*4});conf.visible=true;
  if(sndOn&&AC&&AC.state==='running'){const t0=now();[523,659,784,1047,1319].forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t0+i*.09);g.gain.linearRampToValueAtTime(.045,t0+i*.09+.02);g.gain.exponentialRampToValueAtTime(.0005,t0+i*.09+.6);o.connect(g);g.connect(AC.destination);o.start(t0+i*.09);o.stop(t0+i*.09+.7)})}
  npcs.forEach(n=>{if(n.position.distanceTo(me.position)<10&&greetFree(n))greet(n,me,3.5,true)});
- toast(state.egg?'Encore! The floor remembers you':'You found the Design Up easter egg. Ten years of DesignUp, and you’re dancing on it');if(!state.egg){state.egg=true;save()}}
+ toast(state.egg?'Encore! The floor remembers you':'You found the DesignUp easter egg. Ten years in, and you’re dancing on it');if(!state.egg){state.egg=true;save()}}
 const eggM=new THREE.Object3D();
 function eggTick(dt){if(eggT<=0&&!conf.visible)return;eggT=Math.max(0,eggT-dt);const on=Math.min(1,eggT/1.2),hue=(t*.35)%1;
  eggGlow.material.color.setHSL(hue,.9,.6);eggGlow.material.opacity=.35*on*(.7+.3*Math.sin(t*8));
@@ -1405,12 +1409,41 @@ function eggTick(dt){if(eggT<=0&&!conf.visible)return;eggT=Math.max(0,eggT-dt);c
  if(eggT<=0&&me.userData.pose==='dance'&&Math.hypot(me.position.x,me.position.z)<2.6)me.userData.pose='stand';
  let alive=0;confD.forEach((d,i)=>{if(d.y>0.02){d.x+=d.vx*dt+Math.sin(t*d.s+i)*.01;d.z+=d.vz*dt;d.y+=d.vy*dt;alive++}d.r+=dt*d.s;eggM.position.set(d.x,Math.max(.02,d.y),d.z);eggM.rotation.set(d.r,d.r*.7,d.r*.3);eggM.updateMatrix();conf.setMatrixAt(i,eggM.matrix)});conf.instanceMatrix.needsUpdate=true;
  if(!alive&&eggT<=0)conf.visible=false}
+/* saying hi: you wave, they wave back, then a short chat in speech bubbles */
+const HN=['Ananya','Rohan','Priya','Kabir','Meera','Arjun','Isha','Dev','Sana','Vikram','Neha','Rahul','Tara','Aditya','Zoya','Karan','Lena','Sam','Maya','Nikhil','Farah','Joel','Ritu','Omar'],
+ HR=['product designer at a fintech','UX researcher','content designer','design lead at a SaaS startup','design engineer','design student at NID','service designer','UX writer','design manager','researcher at a health startup'];
+function who(n){const u=n.userData;if(!u.nm){u.nm=HN[Math.floor(Math.random()*HN.length)];u.rl=HR[Math.floor(Math.random()*HR.length)]}return u}
+function hiTarget(p){if(!state.badge||me.userData.seated)return null;let b=null,bd=2.3;for(const n of npcs){const u=n.userData;if(!n.visible||n.parent!==scene||n.position.y>.2||u.stage||u.net||u.chat)continue;
+ if(['dj','barista','ride','pillion','dance'].includes(u.pose))continue;if(!(greetFree(n)||u.gTo===me||['sit','eat'].includes(u.pose)))continue;const d=n.position.distanceTo(p);if(d<bd&&d>.4){bd=d;b=n}}return b}
+const bubN=document.createElement('div'),bubM=document.createElement('div');bubN.className='bub';bubM.className='bub me';[bubN,bubM].forEach(b=>{b.style.display='none';$('#labels').appendChild(b)});
+let hi=null;
+function hiLines(n){const u=who(n),p=n.position,nm=state.badge.name.split(' ')[0],vis=ROOMS.filter(r=>state.visited.includes(r.id)),seen=vis.length?pick(vis):null,todo=ROOMS.filter(r=>!state.visited.includes(r.id)),next=todo.length?pick(todo):null;
+ const ctx=inParty(p.x,p.z)?[`This is the best part. Have you tried the kokum cooler at the bar?`,`Two days of talks and now a DJ. Let’s swap LinkedIns before we leave.`,`Did you get a seat at the long table? The food is great.`]
+  :p.x>20?[`The filter kaapi here is dangerously good.`,`I’m on my third cup. Don’t judge.`,`Grab a plate before the bisi bele bath runs out.`]
+  :[next?`I’m heading to “${next.title}” in ${next.name}. Coming?`:`I’ve seen every talk now. My notebook is full.`,seen?`What did you think of “${seen.title}”? I’m still thinking about it.`:`Which talk are you most excited about?`,`My team keeps asking what I learned. I’ll send them the notes.`];
+ const mine=[`Hi ${u.nm}, I’m ${nm}. Good to meet you!`,`Hey ${u.nm}! ${nm} here. First time at DesignUp?`,`Hi! I’m ${nm}. Loving it so far.`];
+ return [`Hi! I’m ${u.nm}, ${u.rl}.`,pick(mine),pick(ctx)]}
+function sayHi(n){if(hi)endHi();const u=me.userData,nu=who(n);stopWalk();setPrompt(null);const ang=Math.atan2(n.position.x-me.position.x,n.position.z-me.position.z);me.rotation.y=ang;
+ u.pose='wave';const dur=9;if(nu.gEnd&&nu.gTo!==me){nu.gEnd=0}
+ if(['sit','eat'].includes(nu.pose)){nu.chat=true;setTimeout(()=>{nu.chat=false},dur*1000)}else{greet(n,me,dur);nu.gWave=t+1.6}nu.chat=true;
+ hi={n,t0:t,lines:hiLines(n),step:-1};
+ npcs.forEach(o=>{if(o!==n&&o.position.distanceTo(me.position)<5&&greetFree(o)&&Math.random()<.6)greet(o,me,1.6,true)})}
+function endHi(){if(!hi)return;hi.n.userData.chat=false;bubN.style.display=bubM.style.display='none';if(['wave','talk'].includes(me.userData.pose))me.userData.pose='stand';hi=null}
+function hiTick(){if(!hi)return;const e=t-hi.t0,n=hi.n,u=me.userData;
+ if(mode!=='walk'||n.position.distanceTo(me.position)>3.5||path.length){endHi();return}
+ if(e>1.5&&u.pose==='wave')u.pose='talk';
+ const step=e<.7?-1:e<3.4?0:e<6?1:e<9.2?2:3;if(step===3){endHi();return}
+ if(step!==hi.step){hi.step=step;const nu=who(n);if(step===0||step===2){bubN.innerHTML=`<b style="--c:${'#e2367a'}">${nu.nm}</b>`;bubN.appendChild(document.createTextNode(hi.lines[step]));bubN.style.opacity=1}
+  if(step===1){bubM.innerHTML='<b style="color:#ff8fbf">You</b>';bubM.appendChild(document.createTextNode(hi.lines[1]))}}
+ const nh=n.position.y<-.05?1.9:2.15;
+ if(hi.step===0||hi.step===2)place(bubN,n.position.x,nh,n.position.z);else bubN.style.display='none';
+ if(hi.step===1)place(bubM,me.position.x,2.15,me.position.z);else bubM.style.display='none'}
 function checkParty(){if(!partyOn&&mode==='walk'&&state.visited.length>=ROOMS.length)setParty(!state.party)}
 let partyTime=0,finaleShown=false;
 function finale(){finaleShown=true;mode='finale';stopWalk();setPrompt(null);for(const k in keys)keys[k]=false;['#hud','#labels'].forEach(s=>$(s).classList.add('hidden'));
  const es=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
  const nm=state.badge&&state.badge.name?es(state.badge.name.split(' ')[0]):'';
- $('#finale').innerHTML=`<div><small>Design Up 2026 · Bengaluru</small><h2>That’s a wrap.</h2><p>Thanks for walking the venue with us${nm?', '+nm:''}.</p>
+ $('#finale').innerHTML=`<div><small>DesignUp 2026 · Bengaluru</small><h2>That’s a wrap.</h2><p>Thanks for walking the venue with us${nm?', '+nm:''}.</p>
  <div class="ftr">${ROOMS.map(r=>`<span style="color:${r.col}">${es(r.track)}</span>`).join('')}</div><div class="fnext">See you in 2027</div>
  <div class="ptb"><button id="fin-party">Back to the party</button><button id="fin-again">Walk the venue again</button></div></div>`;
  $('#finale').classList.remove('hidden');$('#fin-party').onclick=()=>endFinale('party');$('#fin-again').onclick=()=>endFinale('again');SFX.applause()}
@@ -1493,7 +1526,7 @@ function arrTick(dt){const v=ARR.v;
   else if(v.st==='stop'){v.wait-=dt;if(v.wait<=0&&!v.out){v.out=true;
     const side=23.95;
     if(v.me){me.position.set(v.x-(v.type==='car'?.4:.6),0,side);me.rotation.y=Math.PI;yaw=0;me.userData.pose='stand';ARR.riding=false;me.visible=true;ring.visible=true;applyBadge();
-     if(!state.badge){path=[{x:Math.max(-1.2,Math.min(1.2,me.position.x)),z:21.2},{x:DESK.x,z:DESK.z+1.6}];walkLabel='Registration desk';onArrive=()=>{me.rotation.y=Math.PI;yaw=0};stuck=0}toast('Welcome to Design Up 2026')}
+     if(!state.badge){path=[{x:Math.max(-1.2,Math.min(1.2,me.position.x)),z:21.2},{x:DESK.x,z:DESK.z+1.6}];walkLabel='Registration desk';onArrive=()=>{me.rotation.y=Math.PI;yaw=0};stuck=0}toast('Welcome to DesignUp 2026')}
     else{if(v.pp){v.pp.forEach(q=>v.g.remove(q));v.pp=null}v.pass.forEach((l,i)=>{const w=walker(v.x-.5+i*.9,side,Math.PI,l,[[Math.max(-1.2,Math.min(1.2,v.x-.5+i*.9)),23.1],[Math.max(-1.2,Math.min(1.2,v.x-.5+i*.9)),20.8]]);w.userData.wait=i*.5})}
     v.wait=v.me?1.2:2}
    else if(v.wait<=0){v.st='out';v.sp=0;v.out=false}}
@@ -1523,7 +1556,7 @@ function frame(){requestAnimationFrame(frame);const dt=Math.min(clock.getDelta()
    if(block){ax+=-vz*.9;az+=vx*.9}vx+=ax*1.6;vz+=az*1.6;const vl=Math.hypot(vx,vz)||1;vx/=vl;vz/=vl;
    const sp2=block?.75:1.3;n.position.x+=vx*sp2*dt;n.position.z+=vz*sp2*dt;collide(n.position);dx=vx;dz=vz;let dy=Math.atan2(dx,dz)-n.rotation.y;dy=Math.atan2(Math.sin(dy),Math.cos(dy));n.rotation.y+=dy*Math.min(1,dt*6);mv=true}}
   pose(n,t,mv,7)});
- greetTick(dt);netTick();partyCue(dt);eggTick(dt);
+ greetTick(dt);netTick();partyCue(dt);eggTick(dt);hiTick();
  if(mode==='landing'){camTarget.set(Math.sin(t*.08)*30,24,Math.cos(t*.08)*26);lookT.set(0,0,-4)}
  else if(mode==='finale'){camTarget.set(12+Math.sin(t*.05)*50,40,Math.cos(t*.05)*44);lookT.set(12,3,-2)}
  else if(mode==='present'){const r=cur,vf=cam.fov*Math.PI/180,hf=2*Math.atan(Math.tan(vf/2)*cam.aspect);
@@ -1569,7 +1602,7 @@ function frame(){requestAnimationFrame(frame);const dt=Math.min(clock.getDelta()
     else if(Math.abs(MOM.x-p.x)<MOM.w/2&&MOM.z-p.z<2.4&&MOM.z-p.z>0)setPrompt('See the moments',SPOTS.moments.col,()=>openGal(0));
     else if(Math.hypot(p.x,p.z)<2.3&&!eggT)setPrompt(state.egg?'Dance on the logo again':'Something about this logo…','#e2367a',eggGo);
     else if(IN(AREA.desk))setPrompt(state.badge?'Update your badge':'Pick up your badge','#e2367a',openBadge);
-    else setPrompt(null)}}
+    else{const h=hiTarget(p);if(h){const hu=who(h);setPrompt((hu.gTo===me&&hu.gEnd>t?'Wave back at ':'Say hi to ')+hu.nm,'#e2367a',()=>sayHi(h))}else setPrompt(null)}}}
   else if(path.length)setPrompt(null);
   ROOMS.forEach((r,i)=>place(lbls[i],r.door.x-r.dir.x*.3,WH+.9,r.door.z-r.dir.z*.3));Object.entries(SPOTS).forEach(([k,q])=>{if(k==='bar'&&!partyOn){spotL[k].style.display='none';return}place(spotL[k],q.lx,q.ly,q.lz)});place(deskL,DESK.x,2.4,DESK.z);
   updYou()}
@@ -1578,7 +1611,7 @@ function frame(){requestAnimationFrame(frame);const dt=Math.min(clock.getDelta()
  ren.render(scene,cam)}
 document.getElementById('bsnd').onclick=e=>{e.stopPropagation();setSnd(!sndOn)};setSnd(sndOn);
 frame();
-const ready=()=>{ROOMS.forEach(drawSlide);texs.forEach(t=>{seed=7;t.redraw()});const b=$('#enter');b.disabled=false;b.textContent='Enter Design Up ▸'};
+const ready=()=>{ROOMS.forEach(drawSlide);texs.forEach(t=>{seed=7;t.redraw()});const b=$('#enter');b.disabled=false;b.textContent='Enter DesignUp ▸'};
 (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(ready,300));
 }
 </script>
