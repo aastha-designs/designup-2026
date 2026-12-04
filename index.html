@@ -1294,12 +1294,12 @@ function polName(){const n=(state.badge&&state.badge.name||'me').toLowerCase().r
 $('#polsave').onclick=async()=>{if(!polBlob){toast('One moment, the photo is still developing');return}
  if(DL){try{await DL.save({filename:polName(),data:polBlob});toast('Photo saved')}catch(e){const c=e&&e.code;if(c==='rate_limited')toast('One moment, then try again');else if(c!=='declined'){toast('Saving isn’t available here');$('#polsave').classList.add('hidden')}}return}
  if(inClaude)return;const a=document.createElement('a'),u=URL.createObjectURL(polBlob);a.href=u;a.download=polName();document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('Photo saved')};
-function snap(){if(snapping)return;snapping=true;const u=me.userData;stopWalk();setPrompt(null);me.position.set(BOOTH.x,0,BOOTH.z);me.rotation.y=Math.PI;yaw=Math.PI;u.pose='wave';
- toast('3 · 2 · 1 · smile!');[0,300,600].forEach(ms=>setTimeout(SFX.tick,ms));
+function snap(team){if(snapping)return;snapping=true;team=team===true;const u=me.userData;stopWalk();setPrompt(null);me.position.set(BOOTH.x,0,BOOTH.z);me.rotation.y=Math.PI;yaw=Math.PI;u.pose='wave';
+ if(team)teamPose();toast(team?'Squeeze in, team! 3 · 2 · 1 · smile!':'3 · 2 · 1 · smile!');[0,300,600].forEach(ms=>setTimeout(SFX.tick,ms));
  setTimeout(async()=>{try{await document.fonts.load('600 64px Caveat')}catch(e){}const fl=$('#flash');ring.visible=false;const fv0=cam.fov,nr0=cam.near;cam.fov=40;cam.near=1;cam.updateProjectionMatrix();cam.position.set(BOOTH.x,1.45,5.3);cam.lookAt(BOOTH.x,1.3,BOOTH.z);cam.updateMatrixWorld();ren.render(scene,cam);cam.fov=fv0;cam.near=nr0;cam.updateProjectionMatrix();
   const w=cv.width,h=cv.height,sq=Math.min(w,h),c=document.createElement('canvas');c.width=900;c.height=1080;const x=c.getContext('2d');
   x.fillStyle='#fbf8f2';x.fillRect(0,0,900,1080);x.drawImage(cv,(w-sq)/2,(h-sq)/2,sq,sq,40,40,820,820);x.strokeStyle='rgba(0,0,0,.08)';x.strokeRect(40.5,40.5,819,819);
-  x.fillStyle='#2b2522';x.font='600 64px Caveat, cursive';x.fillText(state.badge?state.badge.name+' at DesignUp':'Me at DesignUp',52,975);
+  x.fillStyle='#2b2522';x.font='600 64px Caveat, cursive';x.fillText(team?'Team Multiplier at DesignUp':state.badge?state.badge.name+' at DesignUp':'Me at DesignUp',52,975);if(team)teamShot();
   const url=c.toDataURL('image/jpeg',.9);ring.visible=true;
   SFX.shutter();fl.style.transition='none';fl.style.opacity=1;requestAnimationFrame(()=>{fl.style.transition='opacity .6s';fl.style.opacity=0});
   const pi=$('#polimg');pi.style.animation='none';void pi.offsetWidth;pi.style.animation='';pi.src=url;polBlob=null;c.toBlob(b=>{polBlob=b},'image/jpeg',.92);setTimeout(()=>{$('#photo').classList.remove('hidden');snapping=false},350)},900)}
@@ -1861,7 +1861,7 @@ function cQA(c){const Q=[],todo=ROOMS.filter(r=>!state.visited.includes(r.id)&&r
  Q.push(['How are you finding it?',c===RAJ?pick(['Honestly? Best DesignUp yet. The talks are sharper this year.','My notes app is full. My brain is fuller.']):pick(['Loving it. So many ideas we can actually try.','It’s the corridor conversations for me.'])]);
  if(state.visited.length){const r=ROOMS.find(q=>q.id===pick(state.visited));Q.push([`What did you think of ${r.name}?`,aboutRoom(r)])}
  Q.push(['Coffee?',c===RAJ?'Always. Filter kaapi, no sugar.':'Chai for me. Strong, please.']);return pick(Q)}
-function cNear(){if(t-cMv<.7||t<yEnd||me.userData.seated)return null;let b=null,bd=2.3;COMP.forEach(c=>{if(!['own','walkin','seek'].includes(c.st)||c.path.length||t<c.sayEnd||c.q.length)return;const d=cDist(c);if(d<bd){bd=d;b=c}});return b}
+function cNear(){if(t-cMv<.7||t<yEnd||me.userData.seated)return null;let b=null,bd=2.3;COMP.forEach(c=>{if(!['own','walkin','seek'].includes(c.st)||c.path.length||t<c.sayEnd||c.q.length||(c.act&&c.act.k==='photo'))return;const d=cDist(c);if(d<bd){bd=d;b=c}});return b}
 function cChat(c){const [q,a]=cQA(c);yTxt(q);cQ(c,t+2.3,a);c.hold=t+7;me.rotation.y=Math.atan2(c.n.position.x-me.position.x,c.n.position.z-me.position.z);c.greetT=t}
 /* each of them keeps their own little agenda */
 const SEATS_USED=new Set();
@@ -1893,7 +1893,7 @@ function cOwn(c,dt){const a=c.act,u=c.u,n=c.n,P=n.position;
   if(a.dance)setDance(n,pick(['groove','step','bhangra']))}
  if(t>(c.hold||0)){const o=otherC(c),od=Math.hypot(o.n.position.x-P.x,o.n.position.z-P.z);
   if(a.who&&a.who.parent===scene)cFace(c,a.who.position.x,a.who.position.z,dt);
-  else if(od<2.4&&!c.sat&&!a.dance&&o.st==='own'&&o.act&&o.act.arr)cFace(c,o.n.position.x,o.n.position.z,dt);
+  else if(od<2.4&&!c.sat&&!a.dance&&a.k!=='photo'&&o.st==='own'&&o.act&&o.act.arr)cFace(c,o.n.position.x,o.n.position.z,dt);
   else if(a.face!==undefined&&!a.dance&&!c.sat){let dy=a.face-n.rotation.y;dy=Math.atan2(Math.sin(dy),Math.cos(dy));n.rotation.y+=dy*Math.min(1,dt*4)}}
  else if(!c.sat)cFace(c,me.position.x,me.position.z,dt);
  if(t>a.until&&t>(c.hold||0)){if(u.pose==='dance')stopDance(n);cBegin(c,cPlanNext(c))}
@@ -1908,6 +1908,7 @@ function cBumpLine(c){const a=c.act,n=nm1();if(!a)return ctxLine(c);
   case 'booth':return fresh(c,['Photo booth! Get in the frame.','I need a new profile picture. How’s this?']);
   case 'goodies':return fresh(c,['Did you get your kit? The stickers are so good.']);
   case 'friend':return fresh(c,['Come meet my old teammate!','Small world. We worked together years ago.']);
+  case 'photo':return fresh(c,['Get in, we saved you the middle!','Team photo! Stand between us.']);
   case 'catchup':return fresh(c,['Quick Multiplier catch-up. Join us!','We’re swapping notes. What did you see?']);
   case 'bar':return fresh(c,['Kokum cooler? Trust me.','The bar queue is wild.']);
   case 'dance':return fresh(c,['Get on the floor!','Okay, one more song.']);
@@ -1915,7 +1916,13 @@ function cBumpLine(c){const a=c.act,n=nm1();if(!a)return ctxLine(c);
  return ctxLine(c)}
 /* main tick */
 function compReset(){TRAIL.length=0;SEATS_USED.clear();COMP.forEach((c,i)=>{cStand(c);cDrop(c);c.st='wait';c.path=[];c.act=null;c.q=[];c.sayEnd=0;c.hold=0;c.greetT=0;c.vx=c.vz=0;c.started=false;c.n.position.set(2.3+i*.95,0,22.8-i*.12);c.n.rotation.y=-Math.PI/2;c.n.visible=true;c.u.pose='stand'});cNext=t+18;cSeek=t+170+rnd()*90}
-let cSeek=0,cBye=false;
+let cSeek=0,cBye=false,cPhotoT=0;
+/* team photo: both head to the booth and wait for you */
+function photoCall(free,pull){cPhotoT=t+420;free.forEach((c,i)=>{pull(c);c.st='own';cBegin(c,{k:'photo',x:BOOTH.x+(c===RAJ?-.8:.8),z:BOOTH.z-.25,face:Math.PI,dur:110})});
+ const n=nm1(),near=cDist(RAJ)<14;if(near)cSay(RAJ,`Team photo at the booth${n?', '+n:''}! Come on.`);else toast('Raj and Aastha are at the photo booth. Team photo!');cQ(AAS,t+2.8,'I’ll save you the middle spot.')}
+function teamReady(){return COMP.every(c=>c.st==='own'&&c.act&&c.act.k==='photo'&&c.act.arr&&Math.hypot(c.n.position.x-BOOTH.x,c.n.position.z-BOOTH.z)<3)}
+function teamPose(){COMP.forEach(c=>{cStand(c);cDrop(c);c.path=[];c.vx=c.vz=0;c.sat=false;c.n.position.set(BOOTH.x+(c===RAJ?-.64:.64),0,BOOTH.z+.04);c.n.rotation.y=Math.PI;c.u.pose='wave';c.waveEnd=t+3;c.hold=t+7;c.greetT=t;if(c.act){c.act.until=t+9;c.act.shot=true}})}
+function teamShot(){cPhotoT=t+600;state.teamPhoto=(state.teamPhoto||0)+1;save();cQ(RAJ,t+1.6,'Sending this to the team channel right now.');cQ(AAS,t+4.4,'That one’s going on the Multiplier wall.')}
 function cSplit(){if(!COMP.some(c=>c.st==='walkin'))return;const n=nm1();
  COMP.forEach(c=>{if(c.st!=='walkin')return;c.st='own';c.path=[];c.act=null;c.hold=t+(c===RAJ?2.5:5)});
  if(mode==='walk'){cSay(RAJ,'Right, I’m off to catch a talk. See you around!');cQ(AAS,t+2.6,`Coffee for me. Find me if you need me${n?', '+n:''}!`)}}
@@ -1932,7 +1939,8 @@ function compTick(dt){const mp=me.position;
  /* every few minutes the Multiplier folks meet up: one finds you, both find you, or the two of them catch up somewhere */
  if(ui&&t>cSeek&&!hi&&!me.userData.seated){const free=COMP.filter(c=>c.st==='own'&&!(c.act&&c.act.k==='talk'&&c.act.arr)),r=rnd();
   const pull=c=>{if(c.act&&c.act.seat)SEATS_USED.delete(c.act.seat);if(c.u.pose==='dance')stopDance(c.n);cStand(c);cDrop(c);c.act=null};
-  if(free.length===2&&r<.4&&free.some(c=>cDist(c)>6)){free.forEach(c=>{pull(c);c.st='seek';c.rt=0;c.hud=true})}
+  if(free.length===2&&!partyOn&&t>cPhotoT&&rnd()<.3)photoCall(free,pull);
+  else if(free.length===2&&r<.4&&free.some(c=>cDist(c)>6)){free.forEach(c=>{pull(c);c.st='seek';c.rt=0;c.hud=true})}
   else if(free.length===2&&r<.7){const sp=partyOn?{x:39.5+rnd()*3,z:4+rnd()*3}:pick([{x:SPOTS.coffee.x+(rnd()-.5)*3,z:SPOTS.coffee.z+1.2},{x:SPOTS.moments.x+(rnd()-.5)*2,z:SPOTS.moments.z+1},{x:SPOTS.goodies.x,z:SPOTS.goodies.z+1.2}]);
    const ry=rnd()*6.28;free.forEach((c,i)=>{pull(c);const sd=i?1:-1,x=sp.x+Math.sin(ry)*.55*sd,z=sp.z+Math.cos(ry)*.55*sd;const a={k:'catchup',x,z,dur:35};if(!okPt(a,null)){a.x=sp.x+sd*.6;a.z=sp.z}cBegin(c,a)})}
   else{const c=pick(free.filter(c=>cDist(c)>6));if(c){pull(c);c.st='seek';c.rt=0;c.hud=false}}
@@ -1940,7 +1948,7 @@ function compTick(dt){const mp=me.position;
  /* Raj and Aastha chatting when they’re together and you’re nearby */
  if(ui&&t>cNext&&!hi){const a=RAJ.n.position,b=AAS.n.position;if(RAJ.st==='own'&&AAS.st==='own'&&Math.hypot(a.x-b.x,a.z-b.z)<3&&cDist(RAJ)<10&&!RAJ.path.length&&!AAS.path.length&&t>RAJ.sayEnd&&t>AAS.sayEnd){const d=pick(DUO),s=d[0]==='R'?RAJ:AAS;cSay(s,d[1]);cQ(otherC(s),t+3.4,d[2]);cNext=t+30+rnd()*20}else cNext=t+4}
  COMP.forEach(c=>{const n=c.n,u=c.u,P=n.position;let mv=false;
-  if(c.q.length&&t>=c.q[0].at){const q=c.q.shift();if(ui)cSay(c,q.txt)}
+  if(c.q.length&&t>=c.q[0].at&&(ui||t>c.q[0].at+20)){const q=c.q.shift();if(ui)cSay(c,q.txt)}
   if(c.st==='wait'){if(!ARR.riding&&me.visible&&cDist(c)<10){c.st='walkin';c.walkT=t;u.pose='wave';c.waveEnd=t+1.8;const nm=nm1();
     if(c===RAJ)cSay(c,nm?`There you are, ${nm}! Let’s go in.`:'There you are! Let’s go in.');else cQ(c,t+2.6,state.badge?'Ten years of DesignUp. Can you believe it?':'Grab your badge first. We already have ours.')}}
   else if(c.st==='walkin'){const tg=trailAt(c===RAJ?1.5:2.4);if(tg){const gd=Math.hypot(tg.x-P.x,tg.z-P.z);if(gd>.8||(c.path.length&&gd>.25))c.path=segHits(P,tg)?c.path:[{x:tg.x,z:tg.z}];else c.path=[]}
@@ -2017,7 +2025,7 @@ function frame(){requestAnimationFrame(frame);const dt=Math.min(clock.getDelta()
     else if(partyOn&&p.x>44&&p.x<50&&p.z>-4.6&&p.z<1.4)setPrompt(me.userData.pose==='dance'?'Stop dancing':'Dance','#e2367a',()=>{const u=me.userData;if(u.pose==='dance')stopDance(me);else{me.rotation.y=Math.atan2(51.6-p.x,-1.6-p.z);setDance(me,'groove')}});
     else if(partyOn&&IN(AREA.bar))setPrompt(me.userData.carry==='cup'?'Another mocktail?':'Order a mocktail','#e2367a',()=>order('bar'));
     else if(nc)setPrompt(nc.sy!==undefined?'Sit on the couch':nc.party?'Grab this seat':'Sit down',nc.party?'#e2367a':SPOTS.lunch.col,()=>sitAt(nc));
-    else if(!snapping&&IN(AREA.booth))setPrompt('Strike a pose',SPOTS.booth.col,snap);
+    else if(!snapping&&IN(AREA.booth)){const tm=teamReady();setPrompt(tm?'Team photo with Raj & Aastha':'Strike a pose',SPOTS.booth.col,()=>snap(tm))}
     else if(IN(AREA.coffee))setPrompt('Order tea or coffee',SPOTS.coffee.col,()=>grab('coffee'));
     else if(IN(AREA.lunch))setPrompt('Get lunch',SPOTS.lunch.col,()=>grab('lunch'));
     else if(IN(AREA.goodies))setPrompt(state.goodies?'See your goodies':'Collect your goodies',SPOTS.goodies.col,()=>grab('goodies'));
