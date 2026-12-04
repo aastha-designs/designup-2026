@@ -206,48 +206,54 @@ button{font:inherit;color:inherit;cursor:pointer}
 .look small{grid-column:1/-1;color:var(--mute);font-size:12px}
 @media(max-width:700px){#bform{grid-template-columns:1fr}.look{grid-template-columns:110px 1fr}#lookcv{width:110px;height:150px}}
 /* goodies */
-#goody .gk{width:min(980px,100%);height:min(640px,100%);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);overflow:hidden}
-#goody .gst{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:0;background:#1d1a18 radial-gradient(rgba(255,255,255,.05) 1px,transparent 1.2px) 0 0/9px 9px}
-#goody .gclose{flex:1 1 auto;position:relative;min-height:0;display:flex;align-items:center;justify-content:center;padding:44px 18px 14px;background:radial-gradient(ellipse at 50% 38%,#fbf6ee 0,#e6dccd 55%,#c3b6a3 100%)}
-#goody .gclose[hidden],#goody .gview[hidden]{display:none}
-#goody .gart{width:100%;max-width:620px;aspect-ratio:4/3;max-height:100%;perspective:900px}
-#goody .gart svg{width:100%;height:100%;display:block;animation:gpop .5s cubic-bezier(.2,1.3,.4,1);transition:transform .25s ease-out;transform-style:preserve-3d}
+#goody .gk{width:min(1060px,100%);height:min(680px,100%);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);overflow:hidden}
+#goody .gst{position:relative;display:flex;flex-direction:column;min-height:0;background:radial-gradient(ellipse at 50% 34%,#fdf9f2 0,#ebe2d4 55%,#cdc1ae 100%);color:#14161b}
+#goody .gstage{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;padding:26px 60px 4px;perspective:900px}
+#goody .gstage .gart{width:100%;max-width:560px;aspect-ratio:4/3;max-height:100%}
+#goody .gstage .gart svg{width:100%;height:100%;display:block;animation:gpop .5s cubic-bezier(.2,1.3,.4,1);transition:transform .25s ease-out}
 @keyframes gpop{from{opacity:0;transform:translateY(18px) scale(.92) rotate(-3deg)}}
-#goody .gback{position:absolute;left:14px;top:12px;padding:6px 12px;border-radius:8px;border:0;background:rgba(20,22,27,.82);color:#fff;font:600 14px "Barlow Condensed",sans-serif;text-transform:uppercase;cursor:pointer}
-#goody .gback:focus-visible{outline:3px solid #ffd36b}
-#goody .gview{position:relative;flex:0 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;padding:18px}
-#goody .gframe{position:relative;max-width:100%;max-height:100%;line-height:0;box-shadow:0 18px 40px rgba(0,0,0,.5);border-radius:6px;overflow:visible}
-#goody .gframe img{max-width:100%;max-height:calc(min(640px,100vh) - 150px);border-radius:6px;display:block;animation:gfade .35s ease}
-@keyframes gfade{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:none}}
-#goody .hs{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;border:2px solid #fff;background:#e2367a;color:#fff;font:700 14px/24px "Barlow Condensed",sans-serif;text-align:center;cursor:pointer;padding:0;box-shadow:0 3px 10px rgba(0,0,0,.45);transition:transform .2s,background .2s}
-#goody .hs::before{content:'';position:absolute;inset:-8px;border-radius:50%;border:2px solid #e2367a;animation:hsp 1.8s ease-out infinite;opacity:0}
-@keyframes hsp{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.5);opacity:0}}
-#goody .hs.done{background:#22b383}#goody .hs.done::before{display:none}
-#goody .hs.on{transform:translate(-50%,-50%) scale(1.25);background:#fff;color:#e2367a;z-index:2}#goody .hs.on.done{color:#22b383}
-#goody .hs:focus-visible{outline:3px solid #ffd36b;outline-offset:3px}
-#goody .gth{display:flex;gap:10px;padding:0 18px 16px;justify-content:center}
-#goody .gth button{display:flex;align-items:center;gap:8px;padding:5px 10px 5px 5px;border-radius:10px;border:1px solid var(--line);background:#14161b;color:var(--mute);font:600 14px "Barlow Condensed",sans-serif;text-transform:uppercase;cursor:pointer}
-#goody .gth img{width:34px;height:34px;object-fit:cover;border-radius:6px}
-#goody .gth button.on{color:var(--ink);border-color:#e2367a;background:#241820}
-#goody .gkb{padding:16px 18px;display:flex;flex-direction:column;gap:10px;min-height:0;overflow:auto}
+#goody .gstage img{max-width:100%;max-height:100%;border-radius:10px;box-shadow:0 16px 34px rgba(0,0,0,.3);animation:gfade .3s ease}
+#goody .gcap{flex:none;padding:2px 32px 24px;text-align:center;min-height:118px}
+#goody .gcap small{display:inline-block;font:600 12px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#fff;background:var(--c,#e2367a);padding:3px 9px;border-radius:20px}
+#goody .gcap b{display:block;margin-top:8px;font:700 30px/1.05 "Barlow Condensed",sans-serif;text-transform:uppercase}
+#goody .gcap p{margin:6px auto 0;max-width:48ch;font-size:15px;line-height:1.45;color:#4a453e}
+#goody .gnav{position:absolute;top:40%;width:42px;height:42px;border-radius:50%;border:0;background:rgba(20,22,27,.78);color:#fff;font:400 26px/40px Inter,sans-serif;cursor:pointer;transition:transform .15s}
+#goody .gnav:hover{transform:scale(1.08)}#goody .gnav.l{left:14px}#goody .gnav.r{right:14px}#goody .gnav[hidden]{display:none}
+#goody .gnav:focus-visible,#goody .gt:focus-visible,#goody .gph button:focus-visible,#goody .glink:focus-visible{outline:3px solid #ffd36b;outline-offset:2px}
+#goody .gintro{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;width:100%;height:100%}
+#goody .gintro .gart{max-width:400px}
+#goody .gintro .gart.out{animation:sleeve .65s cubic-bezier(.5,0,.75,0) forwards}
+@keyframes sleeve{to{transform:translateY(-55%) rotate(-7deg);opacity:0}}
+#goody .gkb{padding:18px;display:flex;flex-direction:column;gap:10px;min-height:0;overflow:auto}
 #goody header{display:flex;align-items:flex-start;gap:12px}#goody header>div{flex:1}
 #goody header small{font:600 13px "Barlow Condensed",sans-serif;text-transform:uppercase;color:var(--brass)}
 #goody h2{margin:2px 0 0;font:700 34px/1 "Barlow Condensed",sans-serif;text-transform:uppercase}
+#goody h3{margin:6px 0 0;font:600 13px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
 #goody .gprog{display:grid;gap:6px;font:600 14px "Barlow Condensed",sans-serif;text-transform:uppercase;color:var(--mute)}
 #goody .gprog b{color:var(--ink)}#goody .gbar{height:6px;border-radius:3px;background:#2b2e36;overflow:hidden}#goody .gbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e2367a,#ffb347);transition:width .4s}
 #goody .gprog.full b{color:#22b383}#goody .gprog.full .gbar i{background:#22b383}
-#goody .gdet{border-radius:12px;padding:14px 16px;background:#f4f1ea;color:#14161b;min-height:96px;display:grid;align-content:start;gap:3px;border-left:6px solid var(--c,#e2367a)}
-#goody .gdet small{font:600 12px "Barlow Condensed",sans-serif;text-transform:uppercase;color:#6b6760;letter-spacing:.04em}
-#goody .gdet b{font:700 24px/1.05 "Barlow Condensed",sans-serif;text-transform:uppercase}
-#goody .gdet p{margin:2px 0 0;font-size:14px;line-height:1.45;color:#3b3833}
-#goody h3{margin:2px 0 0;font:600 13px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
-#goody ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px}
-#goody li button{width:100%;display:grid;grid-template-columns:22px 1fr;gap:8px;align-items:center;text-align:left;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);cursor:pointer;font:600 15px/1.1 "Barlow Condensed",sans-serif;text-transform:uppercase}
-#goody li button:hover{background:#1f2128}#goody li button.on{border-color:#e2367a;background:#241820}
-#goody li .n{width:22px;height:22px;border-radius:50%;background:#2b2e36;color:var(--mute);font-size:13px;line-height:22px;text-align:center}
-#goody li button.done .n{background:#22b383;color:#fff}
-#goody .gfoot{display:flex;gap:10px;margin-top:auto;align-items:center}#goody .gfoot small{flex:1;color:var(--mute);font-size:12px}
-@media(max-width:700px){#goody .gk{grid-template-columns:1fr;height:auto;max-height:100%;overflow:auto}#goody .gview{padding:12px}#goody .gframe img{max-height:52vh}#goody .gkb{overflow:visible}#goody .gth button span{display:none}#goody ul{grid-template-columns:1fr}}
+#goody .ggrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#goody .gt{position:relative;display:flex;flex-direction:column;gap:5px;padding:5px 5px 8px;border-radius:10px;border:2px solid transparent;background:#f4efe6;color:#14161b;cursor:pointer;text-align:left;transition:transform .15s,border-color .15s;overflow:hidden}
+#goody .gt:hover{transform:translateY(-2px)}#goody .gt.on{border-color:var(--c)}
+#goody .gt .ga{display:block;aspect-ratio:4/3;border-radius:7px;background:radial-gradient(ellipse at 50% 40%,#fffdf8,#e6dccd)}
+#goody .gt .ga svg{width:100%;height:100%;display:block}
+#goody .gt em{font:600 13px/1.1 "Barlow Condensed",sans-serif;text-transform:uppercase;font-style:normal;padding:0 3px}
+#goody .gt .gw{display:none;position:absolute;left:5px;right:5px;top:5px;aspect-ratio:4/3;border-radius:7px;background:#b98d5c radial-gradient(rgba(90,60,30,.35) 1px,transparent 1.3px) 0 0/6px 6px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+#goody .gt .gw::before,#goody .gt .gw::after{content:'';position:absolute;background:var(--c)}
+#goody .gt .gw::before{left:50%;top:0;bottom:0;width:9px;margin-left:-4.5px}#goody .gt .gw::after{top:50%;left:0;right:0;height:9px;margin-top:-4.5px}
+#goody .gt .gw i{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--c);box-shadow:-9px -6px 0 -3px var(--c),9px -6px 0 -3px var(--c);z-index:1}
+#goody .gt.wrapped .gw{display:block}#goody .gt.wrapped em{color:#7a7065}
+#goody .gt.unwrap .gw{display:block;animation:unwrap .45s cubic-bezier(.5,0,.6,1) forwards}
+@keyframes unwrap{to{transform:translateY(-115%) rotate(-9deg);opacity:0}}
+#goody .gph{display:flex;gap:8px;flex-wrap:wrap}
+#goody .gph button{display:flex;align-items:center;gap:8px;padding:4px 10px 4px 4px;border-radius:10px;border:1px solid var(--line);background:#14161b;color:var(--mute);font:600 14px "Barlow Condensed",sans-serif;text-transform:uppercase;cursor:pointer}
+#goody .gph button.on{color:var(--ink);border-color:#e2367a}#goody .gph img{width:36px;height:36px;object-fit:cover;border-radius:6px}
+#goody .gfoot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:6px}
+#goody .glink{border:0;background:none;color:var(--mute);font:600 14px Inter,sans-serif;text-decoration:underline;cursor:pointer;padding:4px 0}
+#goody .glink:hover{color:var(--ink)}
+@media(max-width:700px){#goody .gk{grid-template-columns:1fr;height:auto;max-height:100%;overflow:auto}#goody .gst{min-height:58vh}#goody .gstage{padding:18px 48px 0}#goody .gcap{padding:0 18px 16px;min-height:0}#goody .gcap b{font-size:24px}#goody .gkb{overflow:visible}#goody .gph button span{display:none}}
+@keyframes gfade{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:none}}
+@keyframes hsp{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.5);opacity:0}}
 /* moments */
 #gal .gbox{position:relative;display:grid;gap:22px;width:min(1100px,100%);justify-items:center}
 .gstack{position:relative;display:grid;place-items:center}
@@ -325,13 +331,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 <div id="finale" class="hidden" role="dialog" aria-label="DesignUp 2026 wrap-up"></div>
 <div id="partyov" class="ov hidden"><div class="pt panel" role="dialog" aria-label="After party"><small>DesignUp 2026 · That’s a wrap</small><h2>Two days. Sixteen talks. One party.</h2><p>You made it through every session. Everyone is heading to the terrace for the after party: a DJ set, dinner, a mocktail bar and time to meet the people behind the talks. Grab a drink, take a seat at the long table and swap cards with someone new.</p><div class="ptb"><button class="cta" id="ptgo">Take me to the party</button><button class="cta x" data-close style="background:#2b2e36">Later</button></div></div></div>
 <div id="goody" class="ov hidden"><div class="gk panel" role="dialog" aria-label="Your goodies">
- <div class="gst"><div class="gview" id="gview"><div class="gframe" id="gframe"><img id="gimg2" alt=""></div></div><div class="gclose" id="gclose" hidden><button class="gback" id="gback">← Back to the flat lay</button><div class="gart"></div></div><div class="gth" id="gth"></div></div>
+ <div class="gst" id="gst"><div class="gstage" id="gstage"></div><div class="gcap" id="gcap2"></div><button class="gnav l" id="gpv" aria-label="Previous goodie">‹</button><button class="gnav r" id="gnx" aria-label="Next goodie">›</button></div>
  <div class="gkb"><header><div><small>DesignUp 2026 · Delegate kit</small><h2>Unpack your goodies</h2></div><button class="x kc" data-close>Esc</button></header>
-  <div class="gprog" id="gprog"><span><b id="gcnt">0 of 0</b> unpacked</span><div class="gbar"><i id="gbari"></i></div></div>
-  <div class="gdet" id="gdet"></div>
-  <h3>From DesignUp</h3><ul id="gl1"></ul>
-  <h3>From partners</h3><ul id="gl2"></ul>
-  <div class="gfoot"><small>Tap a number, or use ← →</small><button class="cta x" data-close style="justify-content:center">Back to the lobby</button></div></div></div></div>
+  <div class="gprog" id="gprog"><span><b id="gcnt">0 of 0</b> unwrapped</span><div class="gbar"><i id="gbari"></i></div></div>
+  <h3>From DesignUp</h3><div class="ggrid" id="gl1"></div>
+  <h3>From partners</h3><div class="ggrid" id="gl2"></div>
+  <h3>Photos of the real kit</h3><div class="gph" id="gth"></div>
+  <div class="gfoot"><button class="glink" id="gall">Unwrap everything</button><button class="cta x" data-close style="justify-content:center">Back to the lobby</button></div></div></div></div>
 <div id="gal" class="ov hidden"><div class="gbox" role="dialog" aria-label="Moments from DesignUp 2026"><div class="gstack"><figure class="gpol" id="gpol"><img id="gimg" alt=""><figcaption><b id="gcap"></b></figcaption></figure></div><div class="gbar"><button class="nb" id="gprev" aria-label="Previous photo">◀</button><span id="gcount"></span><button class="nb" id="gnext" aria-label="Next photo">▶</button><button class="cta x" data-close style="background:#2b2e36">Back to the lobby</button></div></div></div>
 <div id="netov" class="ov hidden"><div class="sheet panel" role="dialog" aria-label="Your network"><header><h2>Your network</h2><button class="x kc" data-close>Esc</button></header><div id="netgrid"></div></div></div>
 <div id="rideov" class="ov hidden"><div class="sheet panel" role="dialog" aria-label="Ride home" style="width:min(520px,100%)"><header><h2>Ride home</h2><button class="x kc" data-close>Esc</button></header><p class="rsub">Thanks for coming. How are you getting back?</p><div id="ridelist"></div></div></div>
@@ -1256,7 +1262,7 @@ const zoneAt=(x,z)=>ROOMS.find(r=>x>r.x0&&x<r.x1&&z>r.z0&&z<r.z1)||((x>=LOBBY.x0
 const keys={};let yaw=0,camDist=9,mode='landing',path=[],onArrive=null,walkLabel='',stuck=0,lastD=0,cur=null;
 addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,select,textarea'))return;const k=e.key.toLowerCase();
  if(!$('#photo').classList.contains('hidden')){if(k==='escape'||k==='enter')closeOv();return}
- if(!$('#goody').classList.contains('hidden')){if(k==='escape')closeOv();else if(k==='arrowright'){e.preventDefault();gPick(gSel+1)}else if(k==='arrowleft'){e.preventDefault();gPick(gSel-1)}return}
+ if(!$('#goody').classList.contains('hidden')){if(k==='escape')closeOv();else if(k==='arrowright'){e.preventDefault();gMode==='intro'?gOpenKit():gPick(gSel+1)}else if(k==='arrowleft'){e.preventDefault();if(gMode!=='intro')gPick(gSel-1)}return}
  if(!$('#chat').classList.contains('hidden')){if(k==='escape')closeOv();else if(/^[1-5]$/.test(k)){e.preventDefault();chatPick(+k-1)}return}
  if(mode==='finale'){if(k==='escape')endFinale();return}
  if(!$('#partyov').classList.contains('hidden')){if(k==='escape')closeOv();else if(k==='enter')goParty();return}
@@ -1343,7 +1349,7 @@ const GPH=[{src:'photos/g-kit.jpg',nm:'The flat lay',alt:'Everything in the kit 
 const GIT=[
  {id:'tee',g:1,nm:'The DesignUp Decade tee',c:'#16171b',ph:0,x:16,y:27,d:'Black tee with the rainbow D, the mark of ten years of DesignUp.'},
  {id:'tote',g:1,nm:'The DesignUp Decade tote',c:'#2b2e36',ph:2,x:52,y:66,d:'Black canvas tote with the rainbow D and “the DesignUp decade” across the front.'},
- {id:'box',g:1,nm:'The kraft kit sleeve',c:'#b88d5e',ph:1,x:42,y:22,d:'A kraft sleeve printed with the D maze and “theDesignUpdecade”. Everything else slides out of it.'},
+ {id:'box',g:1,nm:'The kraft kit sleeve',c:'#6b4423',ph:1,x:42,y:22,d:'A kraft sleeve printed with the D maze and “theDesignUpdecade”. Everything else slides out of it.'},
  {id:'mugs',g:1,nm:'D-logo mug',c:'#8ea3a9',ph:0,x:48,y:22,d:'A speckled stone-blue mug with the D logo, for the morning filter kaapi back home.'},
  {id:'cup',g:1,nm:'D-logo tumbler',c:'#7d9ca4',ph:-1,d:'The mug’s handle-less twin, in the same speckled stone blue.'},
  {id:'tag',g:1,nm:'Design luggage tag',c:'#f2b331',ph:0,x:63,y:33,d:'A sunny yellow tag with the Design D and a stone-blue leather loop, so your bag never goes home with someone else.'},
@@ -1354,7 +1360,7 @@ const GIT=[
  {id:'pin',g:2,nm:'figr.design pin',c:'#ff3f8e',ph:-1,d:'A glossy black pin: a wireframe hand reaching for a neon one.'},
  {id:'rsk',g:2,nm:'Rubrik sticker sheet',c:'#22b383',ph:0,x:71,y:72,d:'“Rubrik ♥ Design”, “Design is my super power”, “I ♥ BLR”, “Cool designers club” and more for your laptop.'},
  {id:'btl',g:2,nm:'Rubrik bottle',c:'#3d8af0',ph:0,x:91,y:70,d:'A white steel bottle that says “I’m a design agent”.'},
- {id:'koi',g:2,nm:'“Flow with the flow” tote',c:'#e2b98a',ph:0,x:82,y:24,d:'A canvas tote with two koi circling each other.'}];
+ {id:'koi',g:2,nm:'“Flow with the flow” tote',c:'#d4573a',ph:0,x:82,y:24,d:'A canvas tote with two koi circling each other.'}];
 /* clean close-ups of each goodie, drawn from the real kit */
 const DLG=(x,y,s,f,a,dot)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0H52A48 48 0 0 1 52 96H30Q8 96 0 118Z" fill="${f}"/><path d="M48 74V34M31 51L48 34L65 51" stroke="${a}" stroke-width="11" fill="none" stroke-linecap="square"/>${dot!==false?`<circle cx="104" cy="-4" r="6" fill="${f}"/>`:''}</g>`;
 const SPK=(x0,y0,w,h,n,c)=>{let r='',k=7;for(let i=0;i<n;i++){k=(k*16807)%2147483647;const a=k/2147483647;k=(k*16807)%2147483647;const b=k/2147483647;r+=`<circle cx="${(x0+a*w).toFixed(1)}" cy="${(y0+b*h).toFixed(1)}" r="${(.5+((i*7)%5)/5).toFixed(2)}" fill="${c}"/>`}return r};
@@ -1448,19 +1454,29 @@ function gArt(id){const f=GART[id];if(!f)return '';return `<svg viewBox="0 0 400
  <pattern id="kraft" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".6" fill="#7a5a36"/><circle cx="4" cy="4" r=".4" fill="#d8b488"/></pattern></defs>${f()}</svg>`}
 let gSel=0,gPh=0,gZoom=false,gArtId='';
 function gDone(){return state.unpacked||(state.unpacked=[])}
-function gRender(){const done=gDone(),it=GIT[gSel];const art=gZoom&&GART[it.id];$('#gview').hidden=!!art;const gc=$('#gclose');gc.hidden=!art;if(art&&gArtId!==it.id){gArtId=it.id;const a=gc.querySelector('.gart');a.innerHTML=gArt(it.id);a.firstChild.setAttribute('aria-label',it.nm)}if(!art)gArtId='';
- $('#gimg2').src=GPH[gPh].src;$('#gimg2').alt=GPH[gPh].alt;
- const fr=$('#gframe');fr.querySelectorAll('.hs').forEach(e=>e.remove());GIT.forEach((q,i)=>{if(q.ph!==gPh)return;const b=document.createElement('button');b.className='hs'+(done.includes(q.id)?' done':'')+(i===gSel?' on':'');b.style.left=q.x+'%';b.style.top=q.y+'%';b.textContent=done.includes(q.id)?'✓':i+1;b.setAttribute('aria-label',q.nm);b.onclick=()=>gPick(i);fr.appendChild(b)});
- $('#gth').innerHTML=GPH.map((p,i)=>`<button class="${i===gPh&&!art?'on':''}" data-i="${i}"><img src="${p.src}" alt=""><span>${p.nm}</span></button>`).join('');
- $('#gth').querySelectorAll('button').forEach(b=>b.onclick=()=>{gZoom=false;gPh=+b.dataset.i;const f=GIT.findIndex(q=>q.ph===gPh);if(f>=0)gSel=f;gRender()});
- const li=(q,i)=>`<li><button class="${done.includes(q.id)?'done':''} ${i===gSel?'on':''}" data-i="${i}"><span class="n">${done.includes(q.id)?'✓':i+1}</span>${q.nm}</button></li>`;
- $('#gl1').innerHTML=GIT.map((q,i)=>q.g===1?li(q,i):'').join('');$('#gl2').innerHTML=GIT.map((q,i)=>q.g===2?li(q,i):'').join('');
- document.querySelectorAll('#gl1 button,#gl2 button').forEach(b=>b.onclick=()=>gPick(+b.dataset.i));
- const dt=$('#gdet');dt.style.setProperty('--c',it.c);dt.innerHTML='';const sm=document.createElement('small');sm.textContent=(it.g===1?'From DesignUp':'From partners')+' · '+(gSel+1)+' of '+GIT.length;const bb=document.createElement('b');bb.textContent=it.nm;const pp=document.createElement('p');pp.textContent=it.d;dt.append(sm,bb,pp);
- const n=GIT.filter(q=>done.includes(q.id)).length,full=n===GIT.length;$('#gcnt').textContent=full?'All '+n:n+' of '+GIT.length;$('#gbari').style.width=(n/GIT.length*100)+'%';$('#gprog').classList.toggle('full',full)}
-$('#gback').onclick=()=>{gZoom=false;gRender()};{const gc=$('#gclose');gc.addEventListener('pointermove',e=>{const sv=gc.querySelector('svg');if(!sv)return;const r=gc.getBoundingClientRect(),dx=(e.clientX-r.left)/r.width-.5,dy=(e.clientY-r.top)/r.height-.5;sv.style.transform=`rotateY(${dx*14}deg) rotateX(${-dy*10}deg)`});gc.addEventListener('pointerleave',()=>{const sv=gc.querySelector('svg');if(sv)sv.style.transform=''})}
-function gPick(i){gSel=(i+GIT.length)%GIT.length;const it=GIT[gSel];if(it.ph>=0)gPh=it.ph;gZoom=!!GART[it.id];const done=gDone();if(!done.includes(it.id)){done.push(it.id);save();SFX.rustle&&SFX.rustle();if(done.length===GIT.length)toast('Kit fully unpacked. Enjoy the goodies!')}gRender()}
-function openGoody(){gPh=0;gZoom=false;gSel=Math.max(0,GIT.findIndex(q=>!gDone().includes(q.id)));gPh=Math.max(0,GIT[gSel].ph);gRender();$('#goody').classList.remove('hidden')}
+let gMode='item';
+function gBuild(){const done=gDone(),tile=(q,i)=>`<button class="gt${done.includes(q.id)?'':' wrapped'}" data-i="${i}" style="--c:${q.c}"><span class="ga">${gArt(q.id)}</span><span class="gw" aria-hidden="true"><i></i></span><em>${q.nm}</em></button>`;
+ $('#gl1').innerHTML=GIT.map((q,i)=>q.g===1?tile(q,i):'').join('');$('#gl2').innerHTML=GIT.map((q,i)=>q.g===2?tile(q,i):'').join('');
+ document.querySelectorAll('#goody .gt').forEach(b=>b.onclick=()=>gPick(+b.dataset.i));
+ $('#gth').innerHTML=GPH.map((p,i)=>`<button data-i="${i}"><img src="${p.src}" alt=""><span>${p.nm}</span></button>`).join('');
+ $('#gth').querySelectorAll('button').forEach(b=>b.onclick=()=>{gMode='photo';gPh=+b.dataset.i;gRender()})}
+function gRender(){const done=gDone(),it=GIT[gSel],st=$('#gstage'),cp=$('#gcap2');
+ document.querySelectorAll('#goody .gt').forEach(b=>{const i=+b.dataset.i,q=GIT[i],w=!done.includes(q.id);b.classList.toggle('on',gMode==='item'&&i===gSel);if(!b.classList.contains('unwrap'))b.classList.toggle('wrapped',w);b.setAttribute('aria-label',q.nm+(w?', wrapped. Press to unwrap':''))});
+ $('#gth').querySelectorAll('button').forEach(b=>b.classList.toggle('on',gMode==='photo'&&+b.dataset.i===gPh));
+ $('#gpv').hidden=$('#gnx').hidden=gMode==='intro';
+ const key=gMode+':'+(gMode==='photo'?gPh:gMode==='item'?it.id:'');
+ if(st.dataset.k!==key){st.dataset.k=key;cp.innerHTML='';
+  if(gMode==='intro'){st.innerHTML=`<div class="gintro"><div class="gart">${gArt('box')}</div></div>`;const sm=document.createElement('small');sm.textContent='Your delegate kit';sm.style.setProperty('--c','#b88d5e');const bb=document.createElement('b');bb.textContent='Slide the sleeve open';const pp=document.createElement('p');pp.textContent=GIT.length+' goodies from DesignUp and its partners, each one wrapped. Tap a parcel to unwrap it.';const go=document.createElement('button');go.className='cta';go.style.cssText='margin:12px auto 0;justify-content:center';go.textContent='Open the kit';go.onclick=gOpenKit;cp.append(sm,bb,pp,go)}
+  else if(gMode==='photo'){const p=GPH[gPh];st.innerHTML='';const im=document.createElement('img');im.src=p.src;im.alt=p.alt;st.append(im);const sm=document.createElement('small');sm.textContent='Photo · the real kit';sm.style.setProperty('--c','#6b6760');const bb=document.createElement('b');bb.textContent=p.nm;const pp=document.createElement('p');pp.textContent=p.alt;cp.append(sm,bb,pp)}
+  else{st.innerHTML=`<div class="gart">${gArt(it.id)}</div>`;st.firstChild.firstChild.setAttribute('aria-label',it.nm);const sm=document.createElement('small');sm.textContent=(it.g===1?'From DesignUp':'From partners')+' · '+(gSel+1)+' of '+GIT.length;sm.style.setProperty('--c',it.c);const bb=document.createElement('b');bb.textContent=it.nm;const pp=document.createElement('p');pp.textContent=it.d;cp.append(sm,bb,pp)}}
+ const n=GIT.filter(q=>done.includes(q.id)).length,full=n===GIT.length;$('#gcnt').textContent=full?'All '+n:n+' of '+GIT.length;$('#gbari').style.width=(n/GIT.length*100)+'%';$('#gprog').classList.toggle('full',full);$('#gall').hidden=full}
+function gUnwrap(i){const q=GIT[i],done=gDone();if(done.includes(q.id))return false;done.push(q.id);const t=document.querySelector(`#goody .gt[data-i="${i}"]`);if(t){t.classList.add('unwrap');setTimeout(()=>t.classList.remove('wrapped','unwrap'),460)}return true}
+function gPick(i){gSel=(i+GIT.length)%GIT.length;gMode='item';if(gUnwrap(gSel)){save();SFX.rustle&&SFX.rustle();if(gDone().length===GIT.length)setTimeout(()=>toast('Kit fully unpacked. Enjoy the goodies!'),500)}gRender()}
+function gOpenKit(){state.kitOpen=true;save();SFX.slide&&SFX.slide();const a=$('#gstage .gart');if(a)a.classList.add('out');setTimeout(()=>gPick(Math.max(0,GIT.findIndex(q=>!gDone().includes(q.id)))),560)}
+$('#gpv').onclick=()=>gPick(gSel-1);$('#gnx').onclick=()=>gPick(gSel+1);
+$('#gall').onclick=()=>{let k=0;GIT.forEach((q,i)=>{if(!gDone().includes(q.id))setTimeout(()=>{gUnwrap(i);SFX.rustle&&SFX.rustle();if(gDone().length===GIT.length){save();gRender();toast('Kit fully unpacked. Enjoy the goodies!')}},k++*90)});if(gMode==='intro'){state.kitOpen=true;gMode='item'}save();gRender()};
+{const st=$('#gstage');st.addEventListener('pointermove',e=>{const sv=st.querySelector('.gart svg');if(!sv||gMode!=='item')return;const r=st.getBoundingClientRect(),dx=(e.clientX-r.left)/r.width-.5,dy=(e.clientY-r.top)/r.height-.5;sv.style.transform=`rotateY(${dx*14}deg) rotateX(${-dy*10}deg)`});st.addEventListener('pointerleave',()=>{const sv=st.querySelector('.gart svg');if(sv)sv.style.transform=''})}
+function openGoody(){gBuild();const done=gDone();gMode=(state.kitOpen||done.length)?'item':'intro';const last=done.length?GIT.findIndex(q=>q.id===done[done.length-1]):0;gSel=Math.max(0,last);$('#gstage').dataset.k='';gRender();$('#goody').classList.remove('hidden')}
 function collectGoodies(){me.rotation.y=Math.PI;yaw=0;if(!state.badge){toast('Print your badge first, then collect your goodies');return}
  SFX.rustle();const first=!state.goodies;state.goodies=true;save();me.userData.bag.visible=true;stopWalk();setPrompt(null);openGoody();if(first)toast('Goodies collected. Thanks for coming!')}
 let seatC=null;
